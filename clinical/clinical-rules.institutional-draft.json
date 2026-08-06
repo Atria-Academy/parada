@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "INSTITUCIONAL_DRAFT",
+  "generatedAt": "2026-08-06",
+  "profileNotes": {
+    "purpose": "Perfil de rascunho institucional. Contém a regra de bolus solicitada para o aplicativo e as regras suplementares extraídas do CREDD para fármacos e equipamentos que não estão nos algoritmos AHA. Nenhuma regra deste perfil está aprovada.",
+    "precedence": "Este perfil NUNCA sobrescreve AHA_2025 nem ANZCOR_2026. Regras aqui existem para fármacos e contextos não cobertos pelos algoritmos, ou como rascunho local a ser preenchido pela equipe.",
+    "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+    "presentationsWarning": "Todas as apresentações e concentrações abaixo são as do CREDD (Queensland, Austrália). NÃO são apresentações brasileiras. Devem ser substituídas pelas apresentações efetivamente disponíveis na instituição, conferidas com farmácia e enfermagem.",
+    "volumeRounding": "CREDD_3RD_EDITION",
+    "volumeRoundingRule": {
+      "belowOneMl": "duas casas decimais",
+      "oneToTwentyMl": "uma casa decimal",
+      "aboveTwentyMl": "arredondar para o mL mais próximo",
+      "source": {
+        "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+        "page": 5,
+        "section": "Rounding rules",
+        "extractedTextSummary": "the volume has been rounded to two decimal places for medication doses which are below 1 mL; single decimal place used for medication doses with volumes between 1–20 mL; dosing rounded to the nearest mL for medication doses with a volume above 20 mL."
+      },
+      "applicability": "Esta regra de arredondamento é do CREDD e só vale neste perfil. Não aplicar aos perfis AHA_2025 nem ANZCOR_2026."
+    },
+    "license": {
+      "credd": "CC BY-SA 3.0 AU",
+      "attribution": "Children's Health Queensland (CHQ) Hospital and Health Service",
+      "obligation": "Adaptação e redistribuição exigem atribuição e distribuição sob a mesma licença. A obrigação de ShareAlike sobre o material adaptado precisa de análise jurídica antes de publicar o aplicativo.",
+      "controlledCopy": "A versão online do CREDD é a cópia controlada; cópias baixadas são não controladas."
+    }
+  },
+  "rules": [
+    {
+      "id": "normal-saline-bolus-10mlkg",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Soro fisiológico 0,9% - bolus",
+      "indication": "Reposição volêmica em cenário definido pelo protocolo institucional",
+      "clinicalContext": ["definido-pelo-protocolo-institucional"],
+      "doseSteps": [
+        {
+          "step": "Bolus",
+          "dosePerKg": 10,
+          "dosePerKgRange": null,
+          "doseUnit": "mL/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": null,
+          "note": null,
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dosePerKg": 10,
+      "doseUnit": "mL/kg",
+      "presentations": [
+        {
+          "description": "Soro fisiológico 0,9%",
+          "concentrationValue": null,
+          "concentrationUnit": null,
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": "Reavaliar perfusão, sinais de sobrecarga e resposta clínica após cada bolus.",
+      "maxVolume": null,
+      "infusionRate": null,
+      "repeatInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "notUniversalConduct": true,
+      "notUniversalConductNote": "Não apresentar como conduta universal para toda emergência. Depende do cenário clínico e do perfil institucional. Deve ser configurável e desativável.",
+      "unsetFieldsNote": "maxVolume, infusionRate, repeatInstruction e contraindicationWarnings permanecem null/vazios por decisão explícita: não há limite máximo, velocidade, repetição ou contraindicação definidos pelo protocolo institucional nem por fonte escolhida e documentada.",
+      "sources": [
+        {
+          "organization": "Definido pelo pacote de fontes (PROMPT_COMPLEMENTAR_PARA_CLAUDE_CODE.md)",
+          "documentTitle": "Bolus solicitado para o aplicativo",
+          "documentFile": "PROMPT_COMPLEMENTAR_PARA_CLAUDE_CODE.md",
+          "publicationYear": 2026,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": null,
+          "section": "Bolus solicitado para o aplicativo",
+          "extractedTextSummary": "Regra especificada literalmente no pacote de fontes: dosePerKg 10, doseUnit mL/kg, reassessmentInstruction 'Reavaliar perfusão, sinais de sobrecarga e resposta clínica após cada bolus.', protocolStatus pending_review.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "relatedSourceStatements": [
+        {
+          "note": "Declarações de fontes que tratam de bolus de volume, registradas para contexto. NÃO foram combinadas com esta regra nem usadas para alterar seu valor.",
+          "statements": [
+            {
+              "documentFile": "05_AHA_2026_Mock_Code_Training_Guide.pdf",
+              "page": 22,
+              "text": "Give 10 to 20 mL/kg boluses of isotonic crystalloid over 5 to 20 minutes because of signs of septic shock; reassess after each bolus.",
+              "context": "cenário de choque séptico em material de simulação"
+            },
+            {
+              "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+              "page": 27,
+              "text": "IV or IO crystalloid (e.g. 0.9% Sodium Chloride) may be used initially for resuscitation as a bolus of 10 mL/kg.",
+              "context": "hipovolemia suspeita como causa da parada"
+            },
+            {
+              "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+              "page": 7,
+              "text": "Fluid Bolus | Hypovolaemia | 10 mL/kg | Sodium Chloride 0.9%  —  e  —  Fluid Bolus | Hypovolaemia | 20 mL/kg | Sodium Chloride 0.9% | IV",
+              "context": "hipovolemia; o CREDD lista as duas opções"
+            }
+          ]
+        }
+      ],
+      "conflictFlags": ["conflict-fluid-bolus-context-and-volume"]
+    },
+
+    {
+      "id": "credd-glucose-10-hypoglycaemia",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Glicose 10% — hipoglicemia",
+      "indication": "Hipoglicemia",
+      "clinicalContext": ["hypoglycaemia"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Bolus",
+          "dosePerKg": 2,
+          "dosePerKgRange": null,
+          "doseUnit": "mL/kg",
+          "maxDose": 150,
+          "maxDoseUnit": "mL",
+          "maxDoseNote": "150 mL repeat to effect",
+          "minDose": null,
+          "route": "IV",
+          "interval": "repeat to effect",
+          "administration": "Push",
+          "note": "O CREDD expressa a dose em volume por kg (mL/kg), não em massa por kg."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Glucose 10%",
+          "concentrationValue": 100,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Glucose 10% | 100 mg/mL",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 7,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Glucose 10% | Hypoglycaemia | 2 mL/kg | Glucose 10% | 150 mL repeat to effect | IV | APLS. Confirmado na página por peso (doc 09, p. 112, 12 kg): 2 mL/kg = 24 mL, concentração 100 mg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-calcium-gluconate",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Gluconato de cálcio — hipocalcemia / hiperpotassemia",
+      "indication": "Hipocalcemia, hiperpotassemia",
+      "clinicalContext": ["hypocalcaemia", "hyperkalaemia"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 0.11,
+          "dosePerKgRange": null,
+          "doseUnit": "mmol/kg",
+          "maxDose": 4.5,
+          "maxDoseUnit": "mmol",
+          "maxDoseNote": "4.5 mmol = 20 mL de solução a 10%",
+          "minDose": null,
+          "route": "IV",
+          "interval": null,
+          "administration": null,
+          "note": "O CREDD expressa esta dose em mmol/kg. Nenhuma dose em mg/kg é declarada em nenhuma fonte deste pacote."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Gluconato de cálcio, concentração final 0,2 mmol/mL",
+          "concentrationValue": 0.2,
+          "concentrationUnit": "mmol/mL",
+          "verbatim": "0.11 mmol/Kg | 0.2 mmol/mL | 4.5 mmol  20 mL 10% | IV | BNFc",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Calcium Gluconate | Hypocalcaemia, Hyperkalaemia | 0.11 mmol/Kg | 0.2 mmol/mL | 4.5 mmol  20 mL 10% | IV | BNFc.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-calcium-gluconate-unit"]
+    },
+
+    {
+      "id": "credd-sodium-bicarbonate-hyperkalaemia",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Bicarbonato de sódio 8,4% — hiperpotassemia",
+      "indication": "Hiperpotassemia",
+      "clinicalContext": ["hyperkalaemia"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 1,
+          "dosePerKgRange": null,
+          "doseUnit": "mmol/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": "IV",
+          "interval": null,
+          "administration": null,
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Bicarbonato de sódio 8,4%",
+          "concentrationValue": 1,
+          "concentrationUnit": "mmol/mL",
+          "verbatim": "Sodium bicarbonate 8.4% | Hyperkalaemia | 1 mmol/kg | 1 mmol/mL | IV | BNFc, RCH",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [
+        "Indicação distinta da parada cardiorrespiratória. Para parada, o ANZCOR 12.2 (p. 29) recomenda NÃO usar bicarbonato — ver a regra anzcor-2026-sodium-bicarbonate-cardiac-arrest. As duas regras não se sobrepõem e não podem ser mescladas."
+      ],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Sodium bicarbonate 8.4% | Hyperkalaemia | 1 mmol/kg | 1 mmol/mL | IV | BNFc, RCH.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-sodium-bicarbonate-indication"]
+    },
+
+    {
+      "id": "credd-midazolam-sedation-seizure-iv",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Midazolam IV — sedação / convulsão",
+      "indication": "Sedação e convulsão",
+      "clinicalContext": ["sedation", "seizure"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose IV",
+          "dosePerKg": 0.15,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 10,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV",
+          "interval": null,
+          "administration": "Push",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Ampolas de várias concentrações",
+          "concentrationValue": 1,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Midazolam – IV | Various strengths | 0.15 mg/kg | Dilute to 1 mg/mL regardless of ampoule strength | 1 mg/mL",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [
+        {
+          "instruction": "Dilute to 1 mg/mL regardless of ampoule strength",
+          "finalConcentrationValue": 1,
+          "finalConcentrationUnit": "mg/mL",
+          "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 }
+        }
+      ],
+      "warnings": ["O CREDD prescreve diluir para 1 mg/mL independentemente da concentração da ampola. Calcular o volume sobre a ampola não diluída produz um volume diferente."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 7,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Midazolam | Sedation/seizure | 0.15 mg/kg | 1 mg/mL | 10 mg | IV | AMHc. Confirmado no doc 09, p. 113 (12 kg): dose 1,8 mg, volume final 1,8 mL a 1 mg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-midazolam-seizure-im",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Midazolam IM — convulsão",
+      "indication": "Convulsão",
+      "clinicalContext": ["seizure"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose IM",
+          "dosePerKg": 0.2,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 10,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IM",
+          "interval": null,
+          "administration": "IM",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Midazolam 5 mg/mL",
+          "concentrationValue": 5,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Midazolam | Seizure | 0.2 mg/kg | 5 mg/mL | 10 mg | IM | AMHc",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [{ "instruction": "Undiluted", "finalConcentrationValue": 5, "finalConcentrationUnit": "mg/mL", "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 } }],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Midazolam | Seizure | 0.2 mg/kg | 5 mg/mL | 10 mg | IM | AMHc. Confirmado no doc 09, p. 113 (12 kg): dose 2,4 mg, volume final 0,48 mL a 5 mg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-midazolam-seizure-buccal-nasal",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Midazolam bucal/nasal — convulsão",
+      "indication": "Convulsão",
+      "clinicalContext": ["seizure"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose bucal/nasal",
+          "dosePerKg": 0.3,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 10,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "Nasal/buccal",
+          "interval": null,
+          "administration": "Drip dose into alternate nostrils or inside cheek",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Midazolam 5 mg/mL",
+          "concentrationValue": 5,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Midazolam | Seizure | 0.3 mg/kg | 5 mg/mL | 10 mg | Nasal/buccal | AMHc",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [{ "instruction": "Undiluted", "finalConcentrationValue": 5, "finalConcentrationUnit": "mg/mL", "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 } }],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Midazolam | Seizure | 0.3 mg/kg | 5 mg/mL | 10 mg | Nasal/buccal | AMHc. Confirmado no doc 09, p. 113 (12 kg): dose 3,6 mg, volume final 0,72 mL a 5 mg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-fentanyl-sedation",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Fentanil — sedação",
+      "indication": "Sedação",
+      "clinicalContext": ["sedation", "intubation"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": null,
+          "dosePerKgRange": [2, 5],
+          "doseUnit": "microgram/kg",
+          "maxDose": 100,
+          "maxDoseUnit": "microgram",
+          "minDose": null,
+          "route": "IV",
+          "interval": "Titrate to effect",
+          "administration": "Push over 1 - 3 mins",
+          "note": "O CREDD declara uma faixa, não um valor único. Não escolher um ponto da faixa sem decisão institucional documentada."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Fentanil 100 microg/2 mL (50 microg/mL), diluído",
+          "concentrationValue": 10,
+          "concentrationUnit": "microgram/mL",
+          "verbatim": "Fentanyl | Sedation | 2–5 microg/kg | 10 microg/mL | 100 microg | Titrate to effect | AMH",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [
+        {
+          "instruction": "Dilute 2 mL (100 microg) to 10 mL",
+          "finalConcentrationValue": 10,
+          "finalConcentrationUnit": "microgram/mL",
+          "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 112 }
+        }
+      ],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 7,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Fentanyl | Sedation | 2–5 microg/kg | 10 microg/mL | 100 microg | Titrate to effect | AMH. Confirmado no doc 09, p. 112 (12 kg): dose 24 microg, volume final 2,4 mL a 10 microg/mL (corresponde a 2 microg/kg).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-ketamine-sedation",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Cetamina — sedação / indução",
+      "indication": "Sedação e indução",
+      "clinicalContext": ["sedation", "intubation"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": null,
+          "dosePerKgRange": [1, 2],
+          "doseUnit": "mg/kg",
+          "maxDose": 200,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV",
+          "interval": "Titrate to effect",
+          "administration": "Push over 60 secs",
+          "note": "O CREDD declara uma faixa, não um valor único."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Cetamina 200 mg/2 mL (100 mg/mL), diluída",
+          "concentrationValue": 10,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Ketamine | Sedation | 1–2 mg/kg | 10 mg/mL | 200 mg | Titrate to effect | AMHc",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [
+        {
+          "instruction": "Dilute 2 mL (200 mg) to 20 mL",
+          "finalConcentrationValue": 10,
+          "finalConcentrationUnit": "mg/mL",
+          "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 112 }
+        }
+      ],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 7,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Ketamine | Sedation | 1–2 mg/kg | 10 mg/mL | 200 mg | Titrate to effect | AMHc. Confirmado no doc 09, p. 112 (12 kg): dose 12 mg, volume final 1,2 mL a 10 mg/mL (corresponde a 1 mg/kg).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-rocuronium",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Rocurônio — bloqueio neuromuscular",
+      "indication": "Relaxamento muscular / bloqueio neuromuscular",
+      "clinicalContext": ["intubation", "neuromuscular-blockade"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 1.2,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "maxDoseNote": "O CREDD não declara dose máxima para rocurônio.",
+          "minDose": null,
+          "route": "IV",
+          "interval": null,
+          "administration": "Push",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Rocurônio 50 mg/5 mL",
+          "concentrationValue": 10,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "Rocuronium | Muscle relaxation | 1.2 mg/kg | 10 mg/mL | IV | QCH, Shann",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [{ "instruction": "Undiluted", "finalConcentrationValue": 10, "finalConcentrationUnit": "mg/mL", "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 112 } }],
+      "warnings": ["Garantir sedação/analgesia e preparo de via aérea antes do bloqueio neuromuscular é prática institucional; não está declarado nas fontes deste pacote."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 7,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Rocuronium | Muscle relaxation | 1.2 mg/kg | 10 mg/mL | IV | QCH, Shann. Confirmado no doc 09, p. 112 (12 kg): dose 14,4 mg, volume final 1,4 mL a 10 mg/mL — exemplo do arredondamento CREDD (1,44 → 1,4).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-naloxone-opioid-reversal",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Naloxona — reversão de opioide",
+      "indication": "Reversão de opioide",
+      "clinicalContext": ["opioid-reversal", "antidote"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 10,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 400,
+          "maxDoseUnit": "microgram",
+          "minDose": null,
+          "route": "IV/IM",
+          "interval": "Every 2 - 3 mins",
+          "administration": "Push",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Naloxona 400 microg/mL",
+          "concentrationValue": 400,
+          "concentrationUnit": "microgram/mL",
+          "verbatim": "Naloxone | Opioid reversal | 10 microg/kg | 400 microg/mL | 400 microg | IV/IM | AMH, QCH",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [{ "instruction": "Undiluted", "finalConcentrationValue": 400, "finalConcentrationUnit": "microgram/mL", "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 } }],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Naloxone | Opioid reversal | 10 microg/kg | 400 microg/mL | 400 microg | IV/IM | AMH, QCH. Confirmado no doc 09, p. 113 (12 kg): dose 120 microg, volume final 0,3 mL a 400 microg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-flumazenil-benzodiazepine-reversal",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Flumazenil — reversão de benzodiazepínico",
+      "indication": "Reversão de benzodiazepínico",
+      "clinicalContext": ["benzodiazepine-reversal", "antidote"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 5,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 200,
+          "maxDoseUnit": "microgram",
+          "maxDoseScope": "single-dose",
+          "maxTotalDose": 2000,
+          "maxTotalDoseUnit": "microgram",
+          "minDose": null,
+          "route": "IV",
+          "interval": "Every 60 secs",
+          "administration": "Push",
+          "note": "Max single dose 200 microg; pode chegar a uma dose total de 2 mg."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Flumazenil 500 microg/5 mL",
+          "concentrationValue": 100,
+          "concentrationUnit": "microgram/mL",
+          "verbatim": "Flumazenil | Benzodiazepine reversal | 5 microg/kg | 100 microg/mL | Max single dose 200 microg can go up to total dose 2 mg | IV | AMHc, BNFc",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [{ "instruction": "Undiluted", "finalConcentrationValue": 100, "finalConcentrationUnit": "microgram/mL", "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 } }],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Flumazenil | Benzodiazepine reversal | 5 microg/kg | 100 microg/mL | Max single dose 200 microg can go up to total dose 2 mg | IV | AMHc, BNFc. Confirmado no doc 09, p. 113 (12 kg): dose 60 microg, volume final 0,6 mL a 100 microg/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-magnesium-sulfate",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Sulfato de magnésio — asma / TV polimórfica",
+      "indication": "Asma; taquicardia ventricular polimórfica",
+      "clinicalContext": ["asthma", "polymorphic-vt"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "doseSteps": [
+        {
+          "step": "Dose",
+          "dosePerKg": 0.2,
+          "dosePerKgRange": null,
+          "doseUnit": "mmol/kg",
+          "maxDose": 10,
+          "maxDoseUnit": "mmol",
+          "minDose": null,
+          "route": "IV",
+          "interval": null,
+          "administration": "Infuse over 20 mins",
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": "Sulfato de magnésio 10 mmol/5 mL, diluído",
+          "concentrationValue": 0.2,
+          "concentrationUnit": "mmol/mL",
+          "verbatim": "Magnesium Sulfate | Asthma Polymorphic VT | 0.2 mmol/kg | 0.2 mmol/mL | 10 mmol | IV | AMHc, QCH, PIG",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [
+        {
+          "instruction": "Dilute 5 mL (10 mmol) to 50 mL",
+          "finalConcentrationValue": 0.2,
+          "finalConcentrationUnit": "mmol/mL",
+          "source": { "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf", "page": 113 }
+        }
+      ],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 8,
+          "section": "Table 2. References to support medication recommendations",
+          "extractedTextSummary": "Magnesium Sulfate | Asthma / Polymorphic VT | 0.2 mmol/kg | 0.2 mmol/mL | 10 mmol | IV | AMHc, QCH, PIG. Confirmado no doc 09, p. 113 (12 kg): dose 2,4 mmol, volume final 12 mL a 0,2 mmol/mL.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+
+    {
+      "id": "credd-airway-equipment",
+      "profile": "INSTITUCIONAL_DRAFT",
+      "name": "Via aérea e materiais — fórmulas e tamanhos",
+      "indication": "Seleção de tubo endotraqueal, profundidade de inserção, máscara laríngea e cateteres",
+      "clinicalContext": ["airway", "equipment"],
+      "supplementarySource": "CREDD",
+      "developmentInterfaceBadge": "Fonte suplementar internacional - requer adaptação às apresentações e ao protocolo brasileiro.",
+      "therapyType": "equipment",
+      "doseSteps": [],
+      "equipmentFormulas": [
+        {
+          "item": "Tubo endotraqueal sem cuff — diâmetro interno",
+          "formula": "Age/4 + 4.0",
+          "unit": "mm",
+          "appliesTo": "children 1 year or older",
+          "verbatim": "ETT | Calculated as Age/4 + 4.0 for children 1 year or older. ETT with average weight for age represented",
+          "belowOneYear": null,
+          "belowOneYearNote": "A fórmula declarada vale para 1 ano ou mais. O CREDD não declara fórmula para menores de 1 ano — o livro é indexado por peso e traz o tamanho pronto por faixa."
+        },
+        {
+          "item": "Tubo endotraqueal com cuff — diâmetro interno",
+          "formula": null,
+          "unit": "mm",
+          "appliesTo": null,
+          "verbatim": null,
+          "note": "NENHUMA fonte deste pacote declara fórmula para tubo COM cuff. O doc 09 traz o valor por peso (ex.: 12 kg = microcuff 4,5 mm, p. 112), não uma fórmula.",
+          "requiresInstitutionalReview": true
+        },
+        {
+          "item": "Profundidade de inserção — lábios",
+          "formula": "Age/2 + 12",
+          "unit": "cm",
+          "appliesTo": "children 1 year or older",
+          "verbatim": "Depth at lips | Calculated as Age/2 + 12 for children 1 year or older. Newborn 8 cm, 6 months 10 cm, 1 year 12 cm",
+          "fixedValues": [
+            { "age": "Newborn", "value": 8, "unit": "cm" },
+            { "age": "6 months", "value": 10, "unit": "cm" },
+            { "age": "1 year", "value": 12, "unit": "cm" }
+          ]
+        },
+        {
+          "item": "Profundidade de inserção — narinas",
+          "formula": "Age/2 + 15",
+          "unit": "cm",
+          "appliesTo": "children 1 year or older",
+          "verbatim": "Depth at nose | Calculated as Age/2 + 15 for children 1 year or older. Newborn 10 cm, 6 months 13 cm, 1 year 14 cm",
+          "fixedValues": [
+            { "age": "Newborn", "value": 10, "unit": "cm" },
+            { "age": "6 months", "value": 13, "unit": "cm" },
+            { "age": "1 year", "value": 14, "unit": "cm" }
+          ]
+        },
+        {
+          "item": "Máscara laríngea (LMA)",
+          "formula": null,
+          "unit": "tamanho",
+          "verbatim": "LMA size | Under 5 kg = 1, 6–10 kg = 1.5, 11–20 kg = 2, 21–30 kg = 2.5, 31–50 kg = 3, 51–70 kg = 4",
+          "weightBands": [
+            { "maxWeightKg": 5, "comparator": "<", "size": 1 },
+            { "minWeightKg": 6, "maxWeightKg": 10, "size": 1.5 },
+            { "minWeightKg": 11, "maxWeightKg": 20, "size": 2 },
+            { "minWeightKg": 21, "maxWeightKg": 30, "size": 2.5 },
+            { "minWeightKg": 31, "maxWeightKg": 50, "size": 3 },
+            { "minWeightKg": 51, "maxWeightKg": 70, "size": 4 }
+          ],
+          "bandGapNote": "A tabela do CREDD deixa lacunas entre as faixas (entre 5 e 6 kg, entre 10 e 11 kg, etc.). As lacunas foram preservadas como estão; não foram fechadas por interpolação."
+        },
+        {
+          "item": "Sonda vesical (IDC) e sonda nasogástrica",
+          "formula": "2 × tubo endotraqueal sem cuff",
+          "unit": "Fr",
+          "verbatim": "IDC and Nasogastric tube | 2 x uncuffed ETT | Standard practice"
+        },
+        {
+          "item": "Dreno torácico (intercostal catheter)",
+          "formula": "4 × tubo endotraqueal sem cuff",
+          "unit": "Fr",
+          "verbatim": "Intercostal catheter | 4 x uncuffed ETT | Standard practice"
+        },
+        {
+          "item": "Cateter venoso central",
+          "formula": null,
+          "unit": null,
+          "verbatim": null,
+          "note": "NENHUMA fonte deste pacote declara tamanho de cateter venoso central por peso ou idade.",
+          "requiresInstitutionalReview": true
+        },
+        {
+          "item": "Lâmina de laringoscópio",
+          "formula": null,
+          "unit": null,
+          "verbatim": "Laryngoscope blade 2 (valor para 12 kg, doc 09 p. 112)",
+          "note": "O CREDD traz o tamanho da lâmina por peso nas páginas por peso, não como fórmula por idade.",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Intubation – prepare ONE size tube above and below recommended size (doc 09, p. 112)."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — How to Use and References",
+          "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 9,
+          "section": "Table 3. References to support equipment recommendations",
+          "extractedTextSummary": "ETT: Calculated as Age/4 + 4.0 for children 1 year or older. Depth at lips: Age/2 + 12 (Newborn 8 cm, 6 months 10 cm, 1 year 12 cm). Depth at nose: Age/2 + 15 (Newborn 10 cm, 6 months 13 cm, 1 year 14 cm). LMA size: Under 5 kg = 1, 6–10 kg = 1.5, 11–20 kg = 2, 21–30 kg = 2.5, 31–50 kg = 3, 51–70 kg = 4. IDC and Nasogastric tube: 2 x uncuffed ETT. Intercostal catheter: 4 x uncuffed ETT.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "Children's Health Queensland Hospital and Health Service",
+          "documentTitle": "CREDD 3rd Edition — Full Drug Dosage Guide",
+          "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf",
+          "publicationYear": 2024,
+          "protocolProfile": "INSTITUCIONAL_DRAFT",
+          "page": 112,
+          "section": "12 kg — Intubation",
+          "extractedTextSummary": "ETT size – microcuff 4.5 mm; Laryngoscope blade 2; ETT at lips – cm 12 cm; ETT at nose – cm 15 cm; NG tube 8 - 10 Fr; ICC tube 12 - 16 Fr; LMA 2; IDC 8 - 10 Fr.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-airway-formulas-vs-prototype"]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-08-06",
+  "packageManifest": "pacote_fontes_pals/source_manifest.json",
+  "packageOrganizedAt": "2026-07-25",
+  "extraction": {
+    "method": "pypdf 6.14.2 text layer; pypdfium2 render + leitura visual para PDF sem camada de texto",
+    "pageNumbering": "Páginas contadas a partir de 1 no arquivo PDF, não a numeração impressa no rodapé do documento.",
+    "note": "Somente valores explicitamente escritos nos documentos foram extraídos. Nenhum valor foi inferido, convertido entre unidades ou combinado entre documentos."
+  },
+  "documents": [
+    {
+      "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+      "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+      "organization": "American Heart Association / American Academy of Pediatrics",
+      "publicationYear": 2025,
+      "protocolProfile": "AHA_2025",
+      "pages": 1,
+      "textLayer": true,
+      "scope": ["parada cardíaca", "epinefrina", "amiodarona", "lidocaína", "desfibrilação", "RCP de alta qualidade"],
+      "extractedSections": ["Drug Therapy", "Shock Energy for Defibrillation", "High Quality CPR", "Advanced Airway", "Reversible Causes"],
+      "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics. Usar como fonte clínica; não reproduzir gráficos, texto integral ou identidade visual no aplicativo sem verificar permissão.",
+      "rulesDerived": [
+        "aha-2025-epinephrine-cardiac-arrest",
+        "aha-2025-amiodarone-vf-pvt",
+        "aha-2025-lidocaine-vf-pvt",
+        "aha-2025-defibrillation-vf-pvt"
+      ]
+    },
+    {
+      "documentFile": "02_AHA_2025_Pediatric_Bradycardia_Algorithm.pdf",
+      "documentTitle": "Pediatric Bradycardia With a Pulse Algorithm",
+      "organization": "American Heart Association / American Academy of Pediatrics",
+      "publicationYear": 2025,
+      "protocolProfile": "AHA_2025",
+      "pages": 1,
+      "textLayer": true,
+      "scope": ["bradicardia com pulso", "epinefrina", "atropina"],
+      "extractedSections": ["Doses/Details", "Possible Causes"],
+      "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics.",
+      "rulesDerived": [
+        "aha-2025-epinephrine-bradycardia",
+        "aha-2025-atropine-bradycardia"
+      ]
+    },
+    {
+      "documentFile": "03_AHA_2025_Pediatric_Tachyarrhythmia_Algorithm.pdf",
+      "documentTitle": "Pediatric Tachyarrhythmia With a Pulse Algorithm",
+      "organization": "American Heart Association / American Academy of Pediatrics",
+      "publicationYear": 2025,
+      "protocolProfile": "AHA_2025",
+      "pages": 1,
+      "textLayer": false,
+      "extractionNote": "PDF sem camada de texto (imagem escaneada). A página foi renderizada em 200 dpi e lida visualmente. Os valores do quadro 'Doses/Details' foram transcritos literalmente e conferidos contra a imagem.",
+      "scope": ["taquiarritmia com pulso", "TSV", "adenosina", "cardioversão sincronizada"],
+      "extractedSections": ["Doses/Details", "Probable Supraventricular Tachycardia"],
+      "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics.",
+      "rulesDerived": [
+        "aha-2025-adenosine-svt",
+        "aha-2025-synchronized-cardioversion"
+      ]
+    },
+    {
+      "documentFile": "04_AHA_2025_Pediatric_Post_Cardiac_Arrest_Checklist.pdf",
+      "documentTitle": "Components of Post–Cardiac Arrest Care Checklist",
+      "organization": "American Heart Association / American Academy of Pediatrics",
+      "publicationYear": 2025,
+      "protocolProfile": "AHA_2025",
+      "pages": 1,
+      "textLayer": true,
+      "scope": ["cuidados pós-parada", "normoxia e normocapnia", "TTM", "glicemia", "prognóstico"],
+      "extractedSections": ["Ensure normoxia and normocapnia", "Optimize cardiac function and end organ perfusion", "Targeted temperature management (TTM)", "Neuromonitoring", "Glucose", "Prevent agitation and pain", "Prognosis"],
+      "rulesDerived": [],
+      "usageNote": "Documento de metas e itens de checagem. Não contém doses em mg/kg nem concentrações. Não gerou nenhuma ClinicalRule de dose. O único item quantitativo relevante é a meta de SpO2 94-98% e a faixa de TTM (32-34 °C seguida de 36-37,5 °C, ou apenas 36-37,5 °C, por até 5 dias); ambos são metas de cuidado, não cálculos do aplicativo."
+    },
+    {
+      "documentFile": "05_AHA_2026_Mock_Code_Training_Guide.pdf",
+      "documentTitle": "Mock Code Training Guide",
+      "organization": "American Heart Association",
+      "publicationYear": 2026,
+      "protocolProfile": "AHA_2025",
+      "pages": 26,
+      "textLayer": true,
+      "scope": ["simulação", "choque séptico", "bolus de cristaloide isotônico"],
+      "extractedSections": ["Septic shock scenario — Immediate actions (p. 22)"],
+      "rulesDerived": [],
+      "usageNote": "Material de treinamento/simulação, não tabela universal de doses. Citado apenas como contexto do bolus de cristaloide no cenário de choque séptico: 'Give 10 to 20 mL/kg boluses of isotonic crystalloid over 5 to 20 minutes because of signs of septic shock; reassess after each bolus' (p. 22). Não foi convertido em regra de dose por decisão explícita do pacote de fontes.",
+      "cautionNote": "A página 19 descreve um cenário de bradicardia em adulto com 'atropine IV dose, 1 mg bolus'. É roteiro de simulação de outro cenário e NÃO deve ser usado como dose pediátrica."
+    },
+    {
+      "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+      "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+      "organization": "Australian and New Zealand Committee on Resuscitation",
+      "publicationYear": 2026,
+      "protocolProfile": "ANZCOR_2026",
+      "pages": 44,
+      "textLayer": true,
+      "scope": ["PALS", "parada cardíaca", "desfibrilação", "antiarrítmicos", "fluidos", "bicarbonato"],
+      "extractedSections": [
+        "12.2 Fluid therapy (p. 27)",
+        "12.3 Adrenaline (epinephrine) (p. 27-28)",
+        "12.4 Amiodarone (p. 28)",
+        "12.5 Lidocaine (lignocaine) (p. 28-29)",
+        "12.6 Sodium bicarbonate (p. 29)",
+        "13.0 Defibrillation (p. 29-31)",
+        "13.2 Energy doses for paediatric defibrillation (p. 30-31)",
+        "14.1 Asystole or severe bradycardia (p. 32)",
+        "14.2 Pulseless Electrical Activity (p. 32-33)",
+        "15.1 Ventricular Fibrillation & pulseless Ventricular Tachycardia (p. 33-34)"
+      ],
+      "rulesDerived": [
+        "anzcor-2026-adrenaline-cardiac-arrest",
+        "anzcor-2026-amiodarone-vf-pvt",
+        "anzcor-2026-lidocaine-vf-pvt",
+        "anzcor-2026-defibrillation-vf-pvt",
+        "anzcor-2026-fluid-bolus-hypovolaemia",
+        "anzcor-2026-sodium-bicarbonate-cardiac-arrest"
+      ]
+    },
+    {
+      "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+      "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+      "organization": "Australian and New Zealand Committee on Resuscitation",
+      "publicationYear": 2026,
+      "protocolProfile": "ANZCOR_2026",
+      "pages": 10,
+      "textLayer": true,
+      "scope": ["adenosina", "cardioversão sincronizada", "atropina", "arritmias com pulso"],
+      "extractedSections": [
+        "2.1 Bradycardia — adrenaline and atropine (p. 3)",
+        "1.1 Supraventricular Tachycardia (p. 4-5)",
+        "1.2 Ventricular Tachycardia (p. 5)",
+        "1.4 Wide QRS complex Supraventricular Tachycardia (p. 5-6)"
+      ],
+      "rulesDerived": [
+        "anzcor-2026-adrenaline-bradycardia",
+        "anzcor-2026-atropine-bradycardia",
+        "anzcor-2026-adenosine-svt",
+        "anzcor-2026-synchronised-cardioversion-svt",
+        "anzcor-2026-synchronised-cardioversion-vt"
+      ]
+    },
+    {
+      "documentFile": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+      "documentTitle": "CREDD — Children's Resuscitation Emergency Drug Dosage, 3rd Edition — How to Use and References",
+      "organization": "Children's Health Queensland Hospital and Health Service",
+      "publicationYear": 2024,
+      "protocolProfile": "INSTITUCIONAL_DRAFT",
+      "pages": 18,
+      "textLayer": true,
+      "license": "CC BY-SA 3.0 AU",
+      "licenseNote": "Licenciado sob Creative Commons Attribution-ShareAlike 3.0 Australia. É permitido copiar, comunicar e adaptar desde que se atribua a Children's Health Queensland (CHQ) Hospital and Health Service e se distribua sob a mesma licença. A obrigação de ShareAlike deve ser analisada juridicamente antes de qualquer redistribuição do aplicativo.",
+      "controlledCopyNote": "A versão online é a cópia controlada do CREDD; cópias baixadas e impressas são não controladas.",
+      "scope": ["tabela de doses", "diluição e concentração final", "dose máxima", "arredondamento", "equipamentos"],
+      "extractedSections": [
+        "Rounding rules (p. 5)",
+        "Table 2. References to support medication recommendations (p. 7-9)",
+        "Table 3. References to support equipment recommendations (p. 9)"
+      ],
+      "rulesDerived": [
+        "credd-glucose-10-hypoglycaemia",
+        "credd-calcium-gluconate",
+        "credd-sodium-bicarbonate-hyperkalaemia",
+        "credd-midazolam-sedation-seizure-iv",
+        "credd-midazolam-seizure-im",
+        "credd-midazolam-seizure-buccal-nasal",
+        "credd-fentanyl-sedation",
+        "credd-ketamine-sedation",
+        "credd-rocuronium",
+        "credd-naloxone-opioid-reversal",
+        "credd-flumazenil-benzodiazepine-reversal",
+        "credd-magnesium-sulfate",
+        "credd-airway-equipment"
+      ]
+    },
+    {
+      "documentFile": "09_CREDD_3rd_Edition_Full_Drug_Dosage_Guide.pdf",
+      "documentTitle": "CREDD — Children's Resuscitation Emergency Drug Dosage, 3rd Edition — Full Drug Dosage Guide",
+      "organization": "Children's Health Queensland Hospital and Health Service",
+      "publicationYear": 2024,
+      "protocolProfile": "INSTITUCIONAL_DRAFT",
+      "pages": 286,
+      "textLayer": true,
+      "license": "CC BY-SA 3.0 AU",
+      "scope": ["doses por peso", "preparo", "concentração final", "volume final", "equipamentos", "infusões"],
+      "structure": "Indexado por peso, aproximadamente 7 páginas por faixa de peso (Ressuscitação, Reversores/Respiratório/Neurologia, Infusões, Antimicrobianos, entre outras).",
+      "extractedSections": [
+        "12 kg — Resuscitation (p. 112)",
+        "12 kg — Reversal agents / Respiratory / Neurology (p. 113)",
+        "3 kg — Infusions (p. 30)"
+      ],
+      "rulesDerived": [],
+      "usageNote": "Usado como fonte de verificação: as páginas por peso trazem dose e volume final já calculados e arredondados pelo CREDD, e servem de vetores de teste para o motor de cálculo (ver clinical/engine.test.mjs). As regras em si foram extraídas da Table 2 do documento 08, que traz dose/kg, concentração final e dose máxima de forma citável."
+    },
+    {
+      "documentFile": "10_AHA_2025_PALS_Provider_Manual_Change_Notice.pdf",
+      "documentTitle": "Change Notice — PALS Provider Manual",
+      "organization": "American Heart Association",
+      "publicationYear": 2025,
+      "documentUpdatedAt": "2025-12-19",
+      "protocolProfile": "AHA_2025",
+      "pages": 3,
+      "textLayer": true,
+      "scope": ["errata do manual"],
+      "rulesDerived": [],
+      "usageNote": "Errata conferida integralmente (3 páginas). Todas as correções são de rótulos de figura, referências cruzadas entre partes do manual, redação da tabela de RCP de alta qualidade e meta de fração de compressão torácica (CCF de 80% para 60%, com nota de que sistemas de alto desempenho miram ao menos 60% e frequentemente 80% ou mais). NENHUMA correção altera dose, concentração, energia ou limite usados nas regras deste pacote.",
+      "verifiedAgainstRules": true
+    }
+  ],
+  "documentsWithoutDoseRules": [
+    "04_AHA_2025_Pediatric_Post_Cardiac_Arrest_Checklist.pdf",
+    "05_AHA_2026_Mock_Code_Training_Guide.pdf",
+    "10_AHA_2025_PALS_Provider_Manual_Change_Notice.pdf"
+  ],
+  "notIncluded": [
+    {
+      "item": "AHA PALS Provider Manual (texto completo)",
+      "reason": "Protegido por direitos autorais; não faz parte do pacote. Regras que dependam exclusivamente do manual não podem ser criadas a partir deste pacote."
+    }
+  ]
+}

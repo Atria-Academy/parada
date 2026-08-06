@@ -39,7 +39,44 @@ src/support.js                       runtime dos Design Components
 vendor/                              React 18.3.1 e ReactDOM UMD
 build.mjs                            gera o arquivo único
 dist/calculadora-pediatrica.html     saída — é este que se abre no navegador
+clinical/                            base de regras clínicas extraída das fontes
 ```
+
+## Base clínica (`clinical/`)
+
+Extraída do pacote de fontes PALS (AHA 2025, ANZCOR 2026, CREDD 3rd Edition), com
+página e trecho literal registrados para cada valor. **Os números do protótipo em
+`src/` ainda são fictícios e não foram substituídos** — a comparação entre os dois
+está na seção 11 do relatório de conflitos.
+
+```
+clinical-source-inventory.json        os 10 documentos, escopo e o que cada um gerou
+clinical-rule-conflicts.md            11 divergências, nenhuma resolvida por média
+clinical-rules.aha-2025.json          8 regras (draft)
+clinical-rules.anzcor-2026.json       11 regras (draft)
+clinical-rules.institutional-draft.json  14 regras (pending_review)
+clinical-rule-review-checklist.md     caminho até approved, com assinaturas
+schema.ts                             o modelo de dados
+engine.mjs                            cálculo de dose/volume/energia e seleção por perfil
+engine.test.mjs                       40 testes
+```
+
+Duas garantias que o motor sustenta e os testes cobrem:
+
+- **Perfis não se substituem.** Pedir uma regra do `AHA_2025` que só existe no
+  `ANZCOR_2026` lança erro nomeando onde ela está — nunca devolve a do outro perfil.
+- **Conversão só dentro da mesma dimensão.** mg ↔ microgramas é aritmética;
+  mg ↔ mmol exigiria massa molar e é recusado.
+
+Os vetores de massa, concentração e volume são valores já publicados pelo CREDD nas
+páginas por peso, então o motor é conferido contra números impressos numa fonte e não
+contra a própria conta.
+
+```sh
+node --test clinical/engine.test.mjs
+```
+
+Nenhuma regra está `approved`. Nada aqui é liberado para uso clínico.
 
 ## Rebuild
 

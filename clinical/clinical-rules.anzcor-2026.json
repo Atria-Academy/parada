@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "ANZCOR_2026",
+  "generatedAt": "2026-08-06",
+  "profileNotes": {
+    "precedence": "Neste perfil valem as diretrizes ANZCOR 12.2 e 12.3. Não é complemento do perfil AHA e não deve ser combinado com ele.",
+    "units": "As diretrizes ANZCOR expressam as doses em micrograms/kg. As unidades foram preservadas como escritas. Nenhuma dose foi reescrita em mg/kg neste arquivo.",
+    "presentations": "As diretrizes ANZCOR não descrevem apresentações comerciais nem concentrações. presentations está vazio em todas as regras; o cálculo de volume fica indisponível até cadastro local.",
+    "volumeRounding": null,
+    "volumeRoundingNote": "Nenhum documento ANZCOR deste pacote define regra de arredondamento de volume."
+  },
+  "rules": [
+    {
+      "id": "anzcor-2026-adrenaline-cardiac-arrest",
+      "profile": "ANZCOR_2026",
+      "name": "Adrenaline (epinephrine) — parada cardiorrespiratória",
+      "indication": "Assistolia, bradicardia grave, VF, pVT e AESP",
+      "clinicalContext": ["cardiac-arrest", "asystole", "severe-bradycardia", "vf-pvt", "pea"],
+      "doseSteps": [
+        {
+          "step": "Dose inicial e subsequentes",
+          "dosePerKg": 10,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 1,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "single-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": "every second loop (i.e. every 3 to 5 minutes) of the PALS pathway",
+          "administration": null,
+          "note": "A diretriz declara a mesma dose para a inicial e para todas as subsequentes."
+        }
+      ],
+      "timingStatements": [
+        {
+          "statement": "It should be given every second loop (i.e. every 3 to 5 minutes) of the PALS pathway",
+          "page": 27,
+          "section": "12.3 Adrenaline (epinephrine)"
+        },
+        {
+          "statement": "the current recommended practice of administration at intervals of 4 minutes (or every second loop of the PALS pathway) continues",
+          "page": 28,
+          "section": "12.3 Adrenaline (epinephrine)"
+        },
+        {
+          "statement": "repeated adrenaline (epinephrine) every 3 to 5 minutes",
+          "page": 32,
+          "section": "14.1 Asystole or severe bradycardia"
+        },
+        {
+          "statement": "Administration of adrenaline (epinephrine) 10 mcg/kg (maximum dose 1 mg) IV or IO every 4 minutes",
+          "page": 33,
+          "section": "14.2 Pulseless Electrical Activity (PEA)"
+        }
+      ],
+      "timingNote": "O próprio documento expressa o intervalo de duas formas (3 a 5 minutos e 4 minutos), ambas ancoradas em \"every second loop\". As quatro afirmações foram preservadas literalmente. Não foi escolhida nem calculada uma média entre elas — a definição do intervalo exibido no aplicativo é decisão institucional.",
+      "rhythmSpecificTiming": [
+        {
+          "context": "non-shockable",
+          "statement": "ANZCOR suggest that the initial dose of adrenaline in paediatric patients with non-shockable cardiac arrest rhythms should be administered as early in the resuscitation as possible",
+          "page": 27,
+          "section": "12.3"
+        },
+        {
+          "context": "shockable",
+          "statement": "ANZCOR suggest that the initial dose of adrenaline in paediatric patients with shockable cardiac arrest rhythms should be administered after the second defibrillation attempt",
+          "page": 28,
+          "section": "12.3"
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 27,
+          "section": "12.3 Adrenaline (epinephrine)",
+          "extractedTextSummary": "The initial and any subsequent dose by the IV or IO route is 10 micrograms/kg with a maximum single dose of 1mg. It should be given every second loop (i.e. every 3 to 5 minutes) of the PALS pathway.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 32,
+          "section": "14.1 Asystole or severe bradycardia",
+          "extractedTextSummary": "Asystole or pulseless severe bradycardia (less than 60 bpm) which is unresponsive to initial CPR should be treated with adrenaline (epinephrine) 10 mcg/kg (maximum dose 1 mg) via IV or IO routes.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-epinephrine-dose-unit", "conflict-anzcor-epinephrine-interval"]
+    },
+    {
+      "id": "anzcor-2026-amiodarone-vf-pvt",
+      "profile": "ANZCOR_2026",
+      "name": "Amiodarone — VF/pVT resistente ao choque",
+      "indication": "VF e pVT resistentes ao choque",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "shock-resistant"],
+      "doseSteps": [
+        {
+          "step": "Bolus inicial",
+          "dosePerKg": 5,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 300,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "bolus",
+          "note": "Subsequent dosing should be informed by consultation with specialists with expertise in this area. A diretriz não numera as doses subsequentes."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 28,
+          "section": "12.4 Amiodarone",
+          "extractedTextSummary": "The initial paediatric dose for shock-resistant VF and pVT is a bolus of 5mg/kg (maximum dose 300mg). Subsequent dosing should be informed by consultation with specialists with expertise in this area. ANZCOR suggest that amiodarone be used as the standard antiarrhythmic medication for use in paediatric shock-resistant VF and pVT.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "anzcor-2026-lidocaine-vf-pvt",
+      "profile": "ANZCOR_2026",
+      "name": "Lidocaine (lignocaine) — VF/pVT resistente ao choque",
+      "indication": "VF e pVT resistentes ao choque, quando amiodarona não está disponível",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "shock-resistant", "amiodarone-unavailable"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 1,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": null,
+          "note": "Alternativa quando a amiodarona não está disponível."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Although lidocaine (lignocaine) has a membrane stabilising effect and a potential to aid defibrillation, it may increase the defibrillation threshold."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 29,
+          "section": "12.5 Lidocaine (lignocaine)",
+          "extractedTextSummary": "The dose of lidocaine (lignocaine) is 1 mg/kg IV or IO. Lignocaine may be used as an alternative if amiodarone is not available.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "anzcor-2026-defibrillation-vf-pvt",
+      "profile": "ANZCOR_2026",
+      "name": "Desfibrilação — VF/pVT",
+      "indication": "Fibrilação ventricular e taquicardia ventricular sem pulso",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "electrical-therapy"],
+      "therapyType": "electrical",
+      "doseSteps": [
+        {
+          "step": "Choque inicial",
+          "dosePerKg": 4,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "unsynchronised",
+          "note": "Seguido imediatamente de 2 minutos de RCP sem esperar a análise do ritmo."
+        },
+        {
+          "step": "Segundo choque e subsequentes",
+          "dosePerKg": 4,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "maxDoseNote": "up to the recommended adult dose — valor numérico não declarado na diretriz",
+          "minDose": null,
+          "route": null,
+          "interval": "every 2 minutes",
+          "administration": "unsynchronised",
+          "note": "There is insufficient evidence from which to determine a dose for second and subsequent defibrillation energy doses; a recomendação de 4 J/kg é um ANZCOR Good Practice Statement."
+        }
+      ],
+      "deviceRequirement": "Defibrillators may be either manual or automated (AED) and need to be able to deliver shocks in the range of 0.5 to 4 J/kg.",
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Since defibrillators have stepped energy levels, the exact energy may not be available to conform to the dosage recommendations. In this case, the closest level to the dose should be selected."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": "Single-shock strategy followed by immediate CPR (beginning with chest compressions).",
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 31,
+          "section": "13.2 Energy doses for paediatric defibrillation",
+          "extractedTextSummary": "ANZCOR suggest 4 J/kg for the initial dose of unsynchronised shock for VF and pVT, followed immediately by 2 minutes of CPR without waiting to analyse the rhythm. There is insufficient evidence from which to determine a dose for second and subsequent defibrillation energy doses. ANZCOR suggest a dose of 4J/kg (up to the recommended adult dose) for second and subsequent shocks.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "page": 33,
+          "protocolProfile": "ANZCOR_2026",
+          "section": "15.1 Ventricular Fibrillation & pulseless Ventricular Tachycardia",
+          "extractedTextSummary": "ANZCOR suggest 4 J/kg for the initial and subsequent defibrillation doses for VF and pVT. Further DC shocks (4 J/kg up to recommended adult dose) every 2 minutes.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-defibrillation-initial-energy"]
+    },
+    {
+      "id": "anzcor-2026-fluid-bolus-hypovolaemia",
+      "profile": "ANZCOR_2026",
+      "name": "Bolus de cristaloide — hipovolemia na parada e AESP persistente",
+      "indication": "Hipovolemia suspeita como causa da parada cardiorrespiratória; AESP persistente",
+      "clinicalContext": ["cardiac-arrest", "hypovolaemia", "pea"],
+      "doseSteps": [
+        {
+          "step": "Bolus",
+          "dosePerKg": 10,
+          "dosePerKgRange": null,
+          "doseUnit": "mL/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": "Additional boluses should be titrated against the response",
+          "administration": null,
+          "note": "Fluido citado: cristaloide, e.g. 0.9% Sodium Chloride."
+        }
+      ],
+      "presentations": [
+        {
+          "description": "0.9% Sodium Chloride (cristaloide)",
+          "concentrationValue": null,
+          "concentrationUnit": null,
+          "verbatim": "IV or IO crystalloid (e.g. 0.9% Sodium Chloride)",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": ["Blood products should be considered early in the setting of trauma."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": "Additional boluses should be titrated against the response. Na AESP persistente: repeated as required after reassessment.",
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 27,
+          "section": "12.2 Fluid therapy",
+          "extractedTextSummary": "If hypovolaemia is suspected as the cause of cardiorespiratory arrest, IV or IO crystalloid (e.g. 0.9% Sodium Chloride) may be used initially for resuscitation as a bolus of 10 mL/kg. Additional boluses should be titrated against the response.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 33,
+          "section": "14.2 Pulseless Electrical Activity (PEA)",
+          "extractedTextSummary": "persistent PEA may be treated with IV or IO boluses crystalloid fluid (0.9% Sodium Chloride) 10 mL/kg (repeated as required after reassessment).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-fluid-bolus-context-and-volume"]
+    },
+    {
+      "id": "anzcor-2026-sodium-bicarbonate-cardiac-arrest",
+      "profile": "ANZCOR_2026",
+      "name": "Bicarbonato de sódio — parada cardiorrespiratória (recomendação negativa)",
+      "indication": "Parada cardiorrespiratória pediátrica",
+      "clinicalContext": ["cardiac-arrest"],
+      "recommendationType": "negative",
+      "doseSteps": [],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [
+        "ANZCOR suggest that sodium bicarbonate is not used in the management of paediatric cardiac arrest.",
+        "Administração de bicarbonato neutraliza íons hidrogênio mas produz CO2, que pode reentrar nas células e agravar a acidose intracelular; outros efeitos citados são hipernatremia e hiperosmolalidade.",
+        "The most effective treatment for acidemia in cardiac arrest is high-quality CPR."
+      ],
+      "contraindicationWarnings": ["Esta regra é uma recomendação de NÃO uso no contexto de parada cardiorrespiratória. Não confundir com o uso em hiperpotassemia, que é outro contexto clínico e outra fonte."],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 29,
+          "section": "12.6 Sodium bicarbonate",
+          "extractedTextSummary": "Sodium bicarbonate has a limited and unproven place in the management of paediatric cardiorespiratory arrest. ANZCOR suggest that sodium bicarbonate is not used in the management of paediatric cardiac arrest. Uma revisão sistemática de 2025 sobre parada associada a hiperpotassemia encontrou evidência insuficiente para recomendar a favor ou contra o uso.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-sodium-bicarbonate-indication"]
+    },
+    {
+      "id": "anzcor-2026-adrenaline-bradycardia",
+      "profile": "ANZCOR_2026",
+      "name": "Adrenaline (epinephrine) — bradicardia",
+      "indication": "Bradicardia com má perfusão que não responde ao tratamento da causa subjacente",
+      "clinicalContext": ["bradycardia", "poor-perfusion"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 10,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 1,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": null,
+          "note": "Exemplo de causa subjacente citado na diretriz: hipóxia."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+          "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 3,
+          "section": "2.1 Bradycardia",
+          "extractedTextSummary": "IV/IO Adrenaline (epinephrine) 10 micrograms/kg (maximum 1mg per dose) may be administered to infants and children with bradycardia and poor perfusion that is unresponsive to treating the underlying cause, for example hypoxia.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "anzcor-2026-atropine-bradycardia",
+      "profile": "ANZCOR_2026",
+      "name": "Atropine — bradicardia por tônus vagal aumentado",
+      "indication": "Bradicardia causada por aumento do tônus vagal",
+      "clinicalContext": ["bradycardia", "increased-vagal-tone"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 20,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 600,
+          "maxDoseUnit": "microgram",
+          "minDose": null,
+          "minDoseNote": "A diretriz ANZCOR não declara dose mínima.",
+          "route": "IV/IO",
+          "interval": null,
+          "administration": null,
+          "note": null
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+          "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 3,
+          "section": "2.1 Bradycardia",
+          "extractedTextSummary": "IV/IO Atropine 20 micrograms/kg (maximum 600 micrograms) may be administered for bradycardia caused by increased vagal tone.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-atropine-dose-and-maximum"]
+    },
+    {
+      "id": "anzcor-2026-adenosine-svt",
+      "profile": "ANZCOR_2026",
+      "name": "Adenosine — TSV com pulso",
+      "indication": "Taquicardia supraventricular com pulso palpável",
+      "clinicalContext": ["svt", "pulse-present"],
+      "doseSteps": [
+        {
+          "step": "1ª dose",
+          "dosePerKg": 100,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 6,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid bolus preferably into a proximally located large vein followed by a rapid flush of 0.9% sodium chloride",
+          "note": null,
+          "requiresExpertAdvice": false
+        },
+        {
+          "step": "2ª dose",
+          "dosePerKg": 200,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 12,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "each-single-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid bolus followed by flush",
+          "note": null,
+          "requiresExpertAdvice": false
+        },
+        {
+          "step": "3ª dose",
+          "dosePerKg": 300,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 12,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "each-single-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid bolus followed by flush",
+          "note": null,
+          "requiresExpertAdvice": false
+        },
+        {
+          "step": "4ª dose — somente com orientação especializada",
+          "dosePerKg": 400,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 12,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid bolus followed by flush",
+          "note": "Somente após busca de orientação especializada (expert advice should be sought).",
+          "requiresExpertAdvice": true
+        },
+        {
+          "step": "5ª dose — somente com orientação especializada",
+          "dosePerKg": 500,
+          "dosePerKgRange": null,
+          "doseUnit": "microgram/kg",
+          "maxDose": 12,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid bolus followed by flush",
+          "note": "Somente após busca de orientação especializada (expert advice should be sought).",
+          "requiresExpertAdvice": true
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [
+        "Adenosine has a very short half-life and must be given as a rapid intravenous (IV) or intraosseous (IO) bolus (preferably into a proximally located large vein) followed by a rapid flush of 0.9% sodium chloride.",
+        "As etapas 4 e 5 só existem sob orientação especializada e não devem ser exibidas como progressão automática."
+      ],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+          "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 4,
+          "section": "1.1 Supraventricular Tachycardia (SVT)",
+          "extractedTextSummary": "A dose in the range of 100 to 300 micrograms/kg reverts most SVT to sinus rhythm. The initial recommended dose is 100 micrograms/kg (maximum 6mg), but if this is ineffective, the further doses of 200 micrograms/kg then 300 micrograms/kg may be tried (maximum 12mg each single dose). If these are ineffective, then expert advice should be sought to guide further treatment options including: Further IV/IO Adenosine doses of 400 micrograms/kg, then 500 micrograms/kg (maximum 12mg per dose).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-adenosine-number-of-steps"]
+    },
+    {
+      "id": "anzcor-2026-synchronised-cardioversion-svt",
+      "profile": "ANZCOR_2026",
+      "name": "Cardioversão sincronizada — TSV com comprometimento hemodinâmico",
+      "indication": "TSV causando comprometimento hemodinâmico, ou quando adenosina não pode ser administrada ou não é efetiva",
+      "clinicalContext": ["svt", "haemodynamic-compromise", "electrical-therapy"],
+      "therapyType": "electrical",
+      "doseSteps": [
+        {
+          "step": "Dose inicial",
+          "dosePerKg": 1,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronised",
+          "note": null
+        },
+        {
+          "step": "Se necessário",
+          "dosePerKg": 2,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronised",
+          "note": null
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Com administração de analgesia/sedação adequada em crianças conscientes."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+          "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 5,
+          "section": "1.1 Supraventricular Tachycardia (SVT)",
+          "extractedTextSummary": "SVT may cause hemodynamic compromise in which case synchronised cardioversion should be performed immediately in a dose of 1 J/kg but increased to 2 J/kg if necessary. Synchronised cardioversion (1 to 2 J/kg) with the administration of suitable analgesia/sedation in conscious children may be considered in SVT with cardiovascular compromise when IV Adenosine is not able to be administered or is not effective.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-cardioversion-initial-energy"]
+    },
+    {
+      "id": "anzcor-2026-synchronised-cardioversion-vt",
+      "profile": "ANZCOR_2026",
+      "name": "Cardioversão sincronizada — TV com pulso",
+      "indication": "Taquicardia ventricular com comprometimento cardiovascular; TSV de QRS largo com pulso presente e circulação inadequada",
+      "clinicalContext": ["vt", "wide-qrs", "pulse-present", "cardiovascular-compromise", "electrical-therapy"],
+      "therapyType": "electrical",
+      "doseSteps": [
+        {
+          "step": "Dose inicial",
+          "dosePerKg": 1,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronised",
+          "note": null
+        },
+        {
+          "step": "Se necessário",
+          "dosePerKg": 2,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronised",
+          "note": null
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Com administração de analgesia/sedação adequada em crianças conscientes.", "Se os pulsos estiverem ausentes, o ritmo deve ser tratado como pVT com desfibrilação a 4 J/kg (Guideline 12.2)."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.3 — Paediatric Arrhythmias",
+          "documentFile": "07_ANZCOR_2026_Guideline_12_3_Pediatric_Arrhythmias.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 5,
+          "section": "1.2 Ventricular Tachycardia",
+          "extractedTextSummary": "ANZCOR suggests that synchronised cardioversion (1 J/kg followed by 2 J/kg if required), with the administration of suitable analgesia/sedation in conscious children, be used as the preferred first therapy for paediatric VT with cardiovascular compromise. Página 6, seção 1.4: se pulsos presentes mas pressão baixa, tratar como VT com cardioversão sincronizada (1 J/kg seguido de 2 J/kg se necessário).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-cardioversion-initial-energy"]
+    }
+  ]
+}

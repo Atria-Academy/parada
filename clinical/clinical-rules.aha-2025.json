@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "AHA_2025",
+  "generatedAt": "2026-08-06",
+  "profileNotes": {
+    "precedence": "Os três algoritmos AHA 2025 (documentos 01, 02 e 03) têm precedência para parada, bradicardia e taquiarritmia neste perfil. O CREDD não pode sobrescrever nenhuma dose deste perfil.",
+    "presentations": "Os algoritmos AHA não descrevem apresentações comerciais. A única concentração citada em todo o conjunto é a da epinefrina (0,1 mg/mL). Para todos os demais fármacos, presentations está vazio e o cálculo de volume fica indisponível até que a equipe local cadastre a apresentação.",
+    "volumeRounding": null,
+    "volumeRoundingNote": "Nenhum documento AHA deste pacote define regra de arredondamento de volume. Não aplicar a regra do CREDD aqui — seria mistura de fontes.",
+    "erratumChecked": "10_AHA_2025_PALS_Provider_Manual_Change_Notice.pdf (revisão 19/12/2025) não altera nenhum valor deste perfil."
+  },
+  "rules": [
+    {
+      "id": "aha-2025-epinephrine-cardiac-arrest",
+      "profile": "AHA_2025",
+      "name": "Epinephrine — parada cardiorrespiratória",
+      "indication": "Parada cardiorrespiratória (VF/pVT, assistolia/AESP)",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "asystole-pea"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 0.01,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 1,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": "Epinephrine every 3-5 min",
+          "administration": null,
+          "note": "O algoritmo indica epinefrina o mais rápido possível (\"Epinephrine ASAP\") no ramo não chocável."
+        }
+      ],
+      "presentations": [
+        {
+          "description": null,
+          "descriptionNote": "O algoritmo não nomeia apresentação comercial; apenas a concentração a ser usada.",
+          "concentrationValue": 0.1,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "0.01 mg/kg (0.1 mg/mL concentration)",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+          "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Drug Therapy",
+          "extractedTextSummary": "Epinephrine IV/IO dose: 0.01 mg/kg (0.1 mg/mL concentration). Max dose 1 mg. Quadros do algoritmo: \"Epinephrine every 3-5 min\" e \"Epinephrine ASAP\".",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "aha-2025-amiodarone-vf-pvt",
+      "profile": "AHA_2025",
+      "name": "Amiodarone — VF/pVT",
+      "indication": "Fibrilação ventricular / taquicardia ventricular sem pulso",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "shock-refractory"],
+      "doseSteps": [
+        {
+          "step": "Bolus",
+          "dosePerKg": 5,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 300,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": "May repeat up to 3 doses",
+          "administration": "bolus",
+          "note": "Doses subsequentes com máximo de 150 mg, conforme o algoritmo."
+        }
+      ],
+      "maxSubsequentDose": 150,
+      "maxSubsequentDoseUnit": "mg",
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+          "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Drug Therapy",
+          "extractedTextSummary": "Amiodarone IV/IO dose: 5 mg/kg bolus (max 300 mg). May repeat up to 3 doses (max 150 mg subsequent doses).",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "aha-2025-lidocaine-vf-pvt",
+      "profile": "AHA_2025",
+      "name": "Lidocaine — VF/pVT",
+      "indication": "Fibrilação ventricular / taquicardia ventricular sem pulso (alternativa à amiodarona)",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "shock-refractory"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 1,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": null,
+          "note": "O algoritmo apresenta lidocaína como alternativa (\"or\") à amiodarona e não declara dose máxima."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+          "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Drug Therapy",
+          "extractedTextSummary": "Lidocaine IV/IO dose: 1 mg/kg. Apresentada como alternativa (\"or\") à amiodarona; nenhuma dose máxima é declarada.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "aha-2025-defibrillation-vf-pvt",
+      "profile": "AHA_2025",
+      "name": "Desfibrilação — VF/pVT",
+      "indication": "Ritmo chocável (VF/pVT)",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "electrical-therapy"],
+      "therapyType": "electrical",
+      "doseSteps": [
+        {
+          "step": "First shock",
+          "dosePerKg": 2,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "unsynchronized",
+          "note": null
+        },
+        {
+          "step": "Second shock",
+          "dosePerKg": 4,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "unsynchronized",
+          "note": null
+        },
+        {
+          "step": "Subsequent shocks",
+          "dosePerKg": 4,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "dosePerKgComparator": ">=",
+          "maxDosePerKg": 10,
+          "maxDosePerKgUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "unsynchronized",
+          "note": "\"Subsequent shocks ≥4 J/kg, maximum 10 J/kg or adult dose\". O teto alternativo \"adult dose\" não é numérico neste documento e deve ser definido pela instituição."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+          "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Shock Energy for Defibrillation",
+          "extractedTextSummary": "First shock 2 J/kg; Second shock 4 J/kg; Subsequent shocks ≥4 J/kg, maximum 10 J/kg or adult dose.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-defibrillation-initial-energy"]
+    },
+    {
+      "id": "aha-2025-epinephrine-bradycardia",
+      "profile": "AHA_2025",
+      "name": "Epinephrine — bradicardia com pulso",
+      "indication": "Bradicardia com pulso e comprometimento cardiopulmonar",
+      "clinicalContext": ["bradycardia", "cardiopulmonary-compromise"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 0.01,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 1,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": null,
+          "note": null
+        }
+      ],
+      "presentations": [
+        {
+          "description": null,
+          "descriptionNote": "O algoritmo não nomeia apresentação comercial; apenas a concentração a ser usada.",
+          "concentrationValue": 0.1,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "0.01 mg/kg (0.1 mg/mL concentration. Maximum dose 1 mg)",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": "Check pulse every 2 minutes.",
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Bradycardia With a Pulse Algorithm",
+          "documentFile": "02_AHA_2025_Pediatric_Bradycardia_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Doses/Details",
+          "extractedTextSummary": "Epinephrine IV/IO dose: 0.01 mg/kg (0.1 mg/mL concentration. Maximum dose 1 mg). O algoritmo instrui iniciar RCP se FC <60 com comprometimento cardiopulmonar e checar pulso a cada 2 minutos.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": []
+    },
+    {
+      "id": "aha-2025-atropine-bradycardia",
+      "profile": "AHA_2025",
+      "name": "Atropine — bradicardia com pulso",
+      "indication": "Bradicardia por aumento do tônus vagal ou bloqueio AV primário",
+      "clinicalContext": ["bradycardia", "increased-vagal-tone", "primary-av-block"],
+      "doseSteps": [
+        {
+          "step": "Dose IV/IO",
+          "dosePerKg": 0.02,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 0.5,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "single-dose",
+          "minDose": 0.1,
+          "minDoseUnit": "mg",
+          "route": "IV/IO",
+          "interval": "May repeat once",
+          "administration": null,
+          "note": null
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Bradycardia With a Pulse Algorithm",
+          "documentFile": "02_AHA_2025_Pediatric_Bradycardia_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Doses/Details",
+          "extractedTextSummary": "Atropine IV/IO dose: 0.02 mg/kg. May repeat once. Minimum dose 0.1 mg and maximum single dose 0.5 mg. Indicação no algoritmo: \"Atropine for increased vagal tone or primary AV block\".",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-atropine-dose-and-maximum"]
+    },
+    {
+      "id": "aha-2025-adenosine-svt",
+      "profile": "AHA_2025",
+      "name": "Adenosine — TSV com pulso",
+      "indication": "Taquicardia supraventricular provável, com pulso",
+      "clinicalContext": ["svt", "narrow-qrs", "pulse-present"],
+      "doseSteps": [
+        {
+          "step": "First dose",
+          "dosePerKg": 0.1,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 6,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid push followed by IV flush",
+          "note": null
+        },
+        {
+          "step": "Repeat dose",
+          "dosePerKg": 0.2,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 12,
+          "maxDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV/IO",
+          "interval": null,
+          "administration": "rapid push followed by IV flush",
+          "note": "O algoritmo escreve \"Consider repeat dose\"; não há terceira etapa neste perfil."
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Tachyarrhythmia With a Pulse Algorithm",
+          "documentFile": "03_AHA_2025_Pediatric_Tachyarrhythmia_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Doses/Details",
+          "extractedTextSummary": "Adenosine IV/IO dose: 0.1 mg/kg (max 6 mg) rapid push followed by IV flush. Consider repeat dose 0.2 mg/kg rapid push followed by IV flush; maximum dose 12 mg. Transcrito da página escaneada renderizada em 200 dpi.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-adenosine-number-of-steps"]
+    },
+    {
+      "id": "aha-2025-synchronized-cardioversion",
+      "profile": "AHA_2025",
+      "name": "Cardioversão sincronizada",
+      "indication": "Taquiarritmia com pulso e comprometimento cardiopulmonar",
+      "clinicalContext": ["svt", "vt", "pulse-present", "cardiopulmonary-compromise", "electrical-therapy"],
+      "therapyType": "electrical",
+      "doseSteps": [
+        {
+          "step": "Dose inicial",
+          "dosePerKg": null,
+          "dosePerKgRange": [0.5, 1],
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronized",
+          "note": null
+        },
+        {
+          "step": "Se não efetiva",
+          "dosePerKg": 2,
+          "dosePerKgRange": null,
+          "doseUnit": "J/kg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "route": null,
+          "interval": null,
+          "administration": "synchronized",
+          "note": null
+        }
+      ],
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": ["Sedate if needed, but don't delay cardioversion."],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Tachyarrhythmia With a Pulse Algorithm",
+          "documentFile": "03_AHA_2025_Pediatric_Tachyarrhythmia_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Doses/Details",
+          "extractedTextSummary": "Synchronized cardioversion: Begin with 0.5-1 J/kg; if not effective, increase to 2 J/kg. Sedate if needed, but don't delay cardioversion. Transcrito da página escaneada renderizada em 200 dpi.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-cardioversion-initial-energy"]
+    }
+  ]
+}
