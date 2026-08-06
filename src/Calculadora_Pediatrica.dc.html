@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  .approot{
+    --studio:#E7EBEF; --phone-bg:#F3F5F8; --surface:#FFFFFF; --surface2:#F5F7F9; --card:#FFFFFF;
+    --ink:#0F1C2B; --ink2:#4B5B6B; --ink3:#8091A0; --line:#E4E9EE; --line2:#EEF2F5;
+    --primary:#0F4C5C; --primary-ink:#FFFFFF; --primary-tint:#E1EDEF; --primary-tint-ink:#0C3A47;
+    --ok:#2E7D5B; --ok-tint:#E4F1EA; --ok-ink:#1E5C41;
+    --warn:#A9720B; --warn-tint:#FAEBCB; --warn-ink:#6E4A08;
+    --danger:#C1362B; --danger-tint:#F8E3E1; --danger-ink:#8B2018;
+    --shadow:0 1px 2px rgba(15,28,43,.06), 0 8px 22px rgba(15,28,43,.05);
+    --rail-ink:#0F1C2B; --rail-sub:#5A6A79;
+  }
+  .approot[data-theme="dark"]{
+    --studio:#080B0F; --phone-bg:#0B1116; --surface:#141C24; --surface2:#0F171E; --card:#151E27;
+    --ink:#E9EEF3; --ink2:#A7B4C0; --ink3:#66757F; --line:#26313B; --line2:#1C2630;
+    --primary:#0E7C93; --primary-ink:#EAF7FA; --primary-tint:#123842; --primary-tint-ink:#8FD6E4;
+    --ok:#4FB07E; --ok-tint:#12291F; --ok-ink:#8FD9B4;
+    --warn:#E0A030; --warn-tint:#2E2410; --warn-ink:#F0C784;
+    --danger:#E0685C; --danger-tint:#2E1512; --danger-ink:#F2A79E;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.4);
+    --rail-ink:#E9EEF3; --rail-sub:#8FA0AE;
+  }
+  .screens::-webkit-scrollbar{width:0;height:0}
+  a{color:var(--primary-tint-ink);text-decoration:none} a:hover{color:var(--primary)}
+  button{font-family:inherit;color:inherit}
+  input{font-family:inherit}
+  @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes softpulse{0%,100%{opacity:1}50%{opacity:.5}}
+  @keyframes revealIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="approot" data-theme="{{ theme }}" style="min-height:100vh;background:var(--studio);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;display:flex;justify-content:center;align-items:flex-start;gap:36px;padding:36px 28px 64px">
+
+  <aside style="width:264px;position:sticky;top:36px;display:flex;flex-direction:column;gap:18px;color:var(--rail-ink)">
+    <div style="display:flex;align-items:center;gap:11px">
+      <span style="display:inline-flex;width:38px;height:38px;border-radius:11px;background:var(--primary);color:var(--primary-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="heart-pulse" size="21" hint-size="21px,21px"></dc-import></span>
+      <div style="line-height:1.15">
+        <div style="font-weight:700;font-size:14.5px;letter-spacing:-.2px">Calc. Emergência</div>
+        <div style="font-size:12px;color:var(--rail-sub)">Pediátrica · protótipo</div>
+      </div>
+    </div>
+
+    <div style="height:1px;background:var(--line)"></div>
+
+    <div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rail-sub);margin-bottom:9px">Aparência</div>
+      <div style="display:flex;gap:8px">
+        <button onClick="{{ setLight }}" style="{{ lightBtnStyle }}"><dc-import name="Icon" icon="sun" size="15" hint-size="15px,15px"></dc-import> Clara</button>
+        <button onClick="{{ setDark }}" style="{{ darkBtnStyle }}"><dc-import name="Icon" icon="moon" size="15" hint-size="15px,15px"></dc-import> Escura</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rail-sub);margin-bottom:9px">Telas</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ jumpList }}" as="j" hint-placeholder-count="9">
+          <button onClick="{{ j.on }}" style="{{ j.style }}"><span style="width:16px;display:inline-flex;color:var(--rail-sub)"><dc-import name="Icon" icon="{{ j.icon }}" size="15" hint-size="15px,15px"></dc-import></span>{{ j.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:9px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb, var(--warn) 12%, var(--studio));border:1px solid color-mix(in srgb, var(--warn) 26%, transparent)">
+      <span style="color:var(--warn);flex:0 0 auto;margin-top:1px"><dc-import name="Icon" icon="triangle-alert" size="16" hint-size="16px,16px"></dc-import></span>
+      <div style="font-size:11.5px;line-height:1.4;color:var(--rail-ink)">Dados <b>fictícios</b> de demonstração. Não use para decisão clínica. Sem vínculo com qualquer entidade.</div>
+    </div>
+  </aside>
+
+  <div style="flex:0 0 auto">
+    <div class="approot" data-theme="{{ theme }}" style="position:relative;width:390px;height:844px;border-radius:46px;background:#05070a;padding:11px;box-shadow:0 30px 60px -20px rgba(6,14,24,.55), 0 0 0 2px rgba(255,255,255,.02)">
+      <div style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--phone-bg);display:flex;flex-direction:column">
+
+        <div style="position:relative;flex:0 0 auto;height:46px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;z-index:20">
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--ink)">9:41</span>
+          <div style="position:absolute;left:50%;top:8px;transform:translateX(-50%);width:118px;height:30px;background:#05070a;border-radius:16px"></div>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink)">
+            <span style="display:flex;align-items:flex-end;gap:1.5px;height:11px">
+              <span style="width:3px;height:5px;background:currentColor;border-radius:1px"></span>
+              <span style="width:3px;height:7px;background:currentColor;border-radius:1px"></span>
+              <span style="width:3px;height:9px;background:currentColor;border-radius:1px"></span>
+              <span style="width:3px;height:11px;background:currentColor;border-radius:1px"></span>
+            </span>
+            <span style="width:22px;height:11px;border:1.4px solid currentColor;border-radius:3px;position:relative;display:inline-block">
+              <span style="position:absolute;inset:1.5px;right:6px;background:currentColor;border-radius:1px"></span>
+              <span style="position:absolute;right:-3px;top:3px;width:2px;height:5px;background:currentColor;border-radius:0 1px 1px 0"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="screens" style="position:relative;flex:1;overflow-y:auto;overflow-x:hidden;background:var(--phone-bg)">
+
+          <sc-if value="{{ isSafety }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ screenPad }}">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 6px;gap:14px">
+                <span style="display:inline-flex;width:60px;height:60px;border-radius:17px;background:var(--primary);color:var(--primary-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="heart-pulse" size="32" hint-size="32px,32px"></dc-import></span>
+                <div>
+                  <div style="font-size:23px;font-weight:700;letter-spacing:-.4px;line-height:1.15;color:var(--ink)">Calculadora Rápida de Emergência Pediátrica</div>
+                  <div style="font-size:14px;color:var(--ink2);margin-top:6px">Apoio de cálculo para treinamento e consulta rápida</div>
+                </div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:11px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:12.5px;color:var(--ink3)">Protocolo clínico</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);padding:3px 9px;border-radius:7px">{{ protocolVersion }}</span>
+                </div>
+                <div style="height:1px;background:var(--line2)"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:12.5px;color:var(--ink3)">Última revisão</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink2)">{{ revisionDate }}</span>
+                </div>
+              </div>
+
+              <div style="{{ warnBanner.box }}">
+                <span style="{{ warnBanner.iconWrap }}"><dc-import name="Icon" icon="{{ warnBanner.iconName }}" size="19" hint-size="19px,19px"></dc-import></span>
+                <div style="min-width:0"><div style="{{ warnBanner.titleStyle }}">Confira todos os cálculos</div><div style="{{ warnBanner.msgStyle }}">Ferramenta de apoio à decisão. Não substitui avaliação, prescrição nem julgamento clínico. Confirme dose, apresentação e unidade antes de administrar.</div></div>
+              </div>
+
+              <div style="flex:1"></div>
+
+              <button onClick="{{ startApp }}" style="{{ btnPrimary }}">Li e desejo continuar</button>
+              <button onClick="{{ toggleResp }}" style="background:none;border:none;color:var(--primary-tint-ink);font-size:13px;font-weight:500;padding:6px;cursor:pointer;align-self:center">Ver responsáveis pela revisão clínica</button>
+
+              <sc-if value="{{ showResp }}" hint-placeholder-val="{{ false }}">
+                <div style="background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;animation:revealIn .2s ease both">
+                  <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:8px">Revisão clínica (exemplo)</div>
+                  <sc-for list="{{ respList }}" as="r" hint-placeholder-count="3">
+                    <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px"><span style="color:var(--ink)">{{ r.name }}</span><span style="color:var(--ink3)">{{ r.role }}</span></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isPatient }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPad }}">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="font-size:19px;font-weight:700;letter-spacing:-.3px">Dados do paciente</div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div style="font-size:12px;font-weight:600;color:var(--ink3)">Identificação (opcional)</div>
+                <button onClick="{{ toggleNoId }}" style="{{ noIdChip }}"><dc-import name="Icon" icon="{{ noIdIcon }}" size="14" hint-size="14px,14px"></dc-import> Sem identificação</button>
+              </div>
+              <input value="{{ nameVal }}" onInput="{{ setName }}" placeholder="Nome ou identificador" style="{{ textInput }}" disabled="{{ noId }}">
+
+              <div style="display:flex;gap:11px">
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:6px">Idade — anos</div>
+                  <button onClick="{{ focusYears }}" style="{{ yearsFieldStyle }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{ yearsShown }}</span><span style="font-size:12px;color:var(--ink3);margin-left:auto">a</span></button>
+                </div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:6px">Idade — meses</div>
+                  <button onClick="{{ focusMonths }}" style="{{ monthsFieldStyle }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{ monthsShown }}</span><span style="font-size:12px;color:var(--ink3);margin-left:auto">m</span></button>
+                </div>
+              </div>
+
+              <div style="margin-top:2px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                  <div style="font-size:13px;font-weight:700;color:var(--ink)">Peso <span style="color:var(--danger)">*</span></div>
+                  <div style="font-size:11.5px;color:var(--ink3)">campo principal</div>
+                </div>
+                <button onClick="{{ focusWeight }}" style="{{ weightFieldStyle }}">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:44px;font-weight:700;letter-spacing:-1px;color:{{ weightColor }}">{{ weightShown }}</span>
+                  <span style="font-size:18px;font-weight:600;color:var(--ink3);align-self:flex-end;padding-bottom:9px">kg</span>
+                </button>
+              </div>
+
+              <sc-if value="{{ weightWarn }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ weightAlert.box }}"><span style="{{ weightAlert.iconWrap }}"><dc-import name="Icon" icon="{{ weightAlert.iconName }}" size="17" hint-size="17px,17px"></dc-import></span><div><div style="{{ weightAlert.titleStyle }}">{{ weightAlert.title }}</div><div style="{{ weightAlert.msgStyle }}">{{ weightAlert.msg }}</div></div></div>
+              </sc-if>
+
+              <div style="display:flex;align-items:center;gap:7px;color:var(--ink3);font-size:11.5px"><dc-import name="Icon" icon="lock" size="13" hint-size="13px,13px"></dc-import> Os dados não são armazenados por padrão.</div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:2px">
+                <sc-for list="{{ keypad }}" as="k" hint-placeholder-count="12">
+                  <button onClick="{{ k.on }}" style="{{ k.style }}">{{ k.label }}</button>
+                </sc-for>
+              </div>
+
+              <button onClick="{{ calc }}" style="{{ calcBtnStyle }}"><sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span style="width:17px;height:17px;border:2.4px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite"></span></sc-if><sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><span>Calcular</span></sc-if></button>
+              <button onClick="{{ useExample }}" style="{{ btnGhost }}"><dc-import name="Icon" icon="user" size="16" hint-size="16px,16px"></dc-import> Usar paciente de exemplo</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div><div style="font-size:20px;font-weight:700;letter-spacing:-.3px">Emergência</div><div style="font-size:12.5px;color:var(--ink3)">Selecione uma categoria</div></div>
+                <button onClick="{{ editPatient }}" style="{{ patientChip }}"><span style="display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--primary-tint);color:var(--primary-tint-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="scale" size="14" hint-size="14px,14px"></dc-import></span><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px">{{ weightStr }}</span><span style="font-size:11.5px;color:var(--ink3)">{{ ageStr }}</span></button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 13px">
+                <span style="color:var(--ink3)"><dc-import name="Icon" icon="search" size="18" hint-size="18px,18px"></dc-import></span>
+                <input value="{{ qVal }}" onInput="{{ setQ }}" placeholder="Buscar medicamento ou intervenção" style="border:none;outline:none;background:none;flex:1;font-size:14.5px;color:var(--ink)">
+                <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" style="{{ iconBtnSm }}"><dc-import name="Icon" icon="x" size="15" hint-size="15px,15px"></dc-import></button></sc-if>
+              </div>
+
+              <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:9px">
+                  <sc-for list="{{ searchItems }}" as="it" hint-placeholder-count="3">
+                    <button onClick="{{ it.on }}" style="{{ rowBtn }}"><div style="flex:1;min-width:0;text-align:left"><div style="font-size:14.5px;font-weight:600;color:var(--ink)">{{ it.name }}</div><div style="font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.presentation }}</div></div><div style="text-align:right;margin:0 8px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink2)">{{ it.doseStr }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--primary-tint-ink)">{{ it.volStr }}</div></div><span style="color:var(--ink3)"><dc-import name="Icon" icon="chevron-right" size="18" hint-size="18px,18px"></dc-import></span></button>
+                  </sc-for>
+                  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+                    <div style="text-align:center;padding:30px 20px;color:var(--ink3)"><div style="display:inline-flex;margin-bottom:8px"><dc-import name="Icon" icon="search" size="26" hint-size="26px,26px"></dc-import></div><div style="font-size:14px;color:var(--ink2);font-weight:600">Nada encontrado</div><div style="font-size:12.5px;margin-top:3px">Tente outro nome ou navegue pelas categorias.</div></div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;gap:10px">
+                  <button onClick="{{ shortcutEpi }}" style="flex:1;display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--primary);border:none;border-radius:15px;padding:13px 14px;cursor:pointer;color:var(--primary-ink)" style-active="transform:scale(.98)"><span style="display:inline-flex;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.16);align-items:center;justify-content:center"><dc-import name="Icon" icon="syringe" size="17" hint-size="17px,17px"></dc-import></span><div><div style="font-size:13.5px;font-weight:700">Epinefrina</div><div style="font-size:11px;opacity:.85">Atalho PCR</div></div></button>
+                  <button onClick="{{ shortcutDefib }}" style="flex:1;display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--danger);border:none;border-radius:15px;padding:13px 14px;cursor:pointer;color:#fff" style-active="transform:scale(.98)"><span style="display:inline-flex;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.18);align-items:center;justify-content:center"><dc-import name="Icon" icon="zap" size="17" hint-size="17px,17px"></dc-import></span><div><div style="font-size:13.5px;font-weight:700">Desfibrilação</div><div style="font-size:11px;opacity:.9">Energia elétrica</div></div></button>
+                </div>
+
+                <div style="display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px">
+                  <button onClick="{{ setModeQuick }}" style="{{ modeQuickStyle }}"><dc-import name="Icon" icon="activity" size="15" hint-size="15px,15px"></dc-import> Consulta rápida</button>
+                  <button onClick="{{ setModeTrain }}" style="{{ modeTrainStyle }}"><dc-import name="Icon" icon="graduation-cap" size="15" hint-size="15px,15px"></dc-import> Modo treino</button>
+                </div>
+                <sc-if value="{{ modeTrain }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:var(--warn-ink);background:var(--warn-tint);border-radius:9px;padding:8px 11px;display:flex;gap:7px;align-items:center;border:1px solid color-mix(in srgb,var(--warn) 24%,transparent)"><dc-import name="Icon" icon="graduation-cap" size="14" hint-size="14px,14px"></dc-import> No modo treino, abrir um item leva você a calcular antes de ver a resposta.</div></sc-if>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
+                    <button onClick="{{ c.on }}" style="display:flex;flex-direction:column;gap:9px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 13px;cursor:pointer;min-height:104px;box-shadow:var(--shadow)" style-active="transform:scale(.98)"><span style="display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--primary-tint);color:var(--primary-tint-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="{{ c.icon }}" size="19" hint-size="19px,19px"></dc-import></span><div><div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.2">{{ c.name }}</div><div style="font-size:11px;color:var(--ink3);margin-top:3px;line-height:1.3">{{ c.desc }}</div></div></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ catName }}</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ weightStr }}</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3)"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import> Volume em destaque, sempre acompanhado da dose em massa.</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <sc-for list="{{ listItems }}" as="it" hint-placeholder-count="4">
+                  <button onClick="{{ it.on }}" style="{{ rowBtn }}">
+                    <div style="flex:1;min-width:0;text-align:left">
+                      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:14.5px;font-weight:700;color:var(--ink)">{{ it.name }}</span><span style="font-size:10px;font-weight:600;color:var(--ink3);background:var(--surface2);border:1px solid var(--line);padding:1px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em">{{ it.typeLabel }}</span></div>
+                      <div style="font-size:11.5px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.presentation }}</div>
+                      <div style="font-size:11.5px;color:var(--ink2);margin-top:1px">{{ it.indication }}</div>
+                    </div>
+                    <div style="text-align:right;margin:0 9px;flex:0 0 auto">
+                      <div style="font-size:9.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">Dose</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:var(--ink2)">{{ it.doseStr }}</div>
+                      <div style="font-size:9.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-top:3px">Volume</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;color:var(--primary-tint-ink);line-height:1.1">{{ it.volStr }}</div>
+                    </div>
+                    <span style="color:var(--ink3);flex:0 0 auto"><dc-import name="Icon" icon="chevron-right" size="18" hint-size="18px,18px"></dc-import></span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPad }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ result.name }}</div><div style="font-size:11px;color:var(--ink3)">{{ result.indication }}</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ weightStr }}</span></div>
+              </div>
+
+              <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--warn-ink);background:var(--warn-tint);border:1px solid color-mix(in srgb,var(--warn) 24%,transparent);padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em"><dc-import name="Icon" icon="info" size="12" hint-size="12px,12px"></dc-import> Exemplo — dados fictícios</div>
+
+              <sc-for list="{{ result.doses }}" as="d" hint-placeholder-count="1">
+                <div style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)">
+                  <div style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--primary-tint-ink);background:var(--primary-tint);padding:4px 11px;border-radius:20px"><dc-import name="Icon" icon="circle-dot" size="13" hint-size="13px,13px"></dc-import> {{ d.type }}</div>
+                  <div style="display:flex;align-items:stretch;gap:14px;margin-top:14px">
+                    <div style="flex:0 0 auto;min-width:88px">
+                      <div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;font-weight:600">Dose</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:23px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:3px">{{ d.doseStr }}</div>
+                    </div>
+                    <div style="width:1px;background:var(--line2)"></div>
+                    <div style="flex:1">
+                      <div style="font-size:11px;color:var(--primary-tint-ink);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Volume a administrar</div>
+                      <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:700;letter-spacing:-1px;color:var(--primary-tint-ink);line-height:1">{{ d.volNum }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--primary-tint-ink)">mL</span></div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink3);margin-top:4px">{{ d.convStr }}</div>
+                    </div>
+                  </div>
+                  <sc-if value="{{ d.hasInterval }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink2)"><dc-import name="Icon" icon="repeat" size="14" hint-size="14px,14px"></dc-import> {{ d.interval }}</div></sc-if>
+                  <sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:var(--ink3);margin-top:7px;line-height:1.4">{{ d.note }}</div></sc-if>
+                </div>
+              </sc-for>
+
+              <div style="{{ confirmBox }}">
+                <span style="{{ confirmIcon }}"><dc-import name="Icon" icon="triangle-alert" size="19" hint-size="19px,19px"></dc-import></span>
+                <div style="flex:1"><div style="font-weight:700;font-size:13.5px;color:var(--warn-ink)">Confirmar a apresentação disponível antes de administrar.</div><button onClick="{{ swapPresentation }}" style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));color:var(--ink);font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer"><dc-import name="Icon" icon="repeat" size="14" hint-size="14px,14px"></dc-import> Trocar apresentação</button></div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden">
+                <sc-for list="{{ result.details }}" as="row" hint-placeholder-count="6">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line2)"><span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink3);flex:0 0 auto"><span style="color:var(--ink3);display:inline-flex"><dc-import name="Icon" icon="{{ row.icon }}" size="15" hint-size="15px,15px"></dc-import></span>{{ row.label }}</span><span style="font-size:12.5px;color:var(--ink);font-weight:500;text-align:right">{{ row.value }}</span></div>
+                </sc-for>
+              </div>
+
+              <sc-for list="{{ result.alerts }}" as="al" hint-placeholder-count="1">
+                <div style="{{ al.box }}"><span style="{{ al.iconWrap }}"><dc-import name="Icon" icon="{{ al.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div style="min-width:0"><div style="{{ al.titleStyle }}">{{ al.title }}</div><div style="{{ al.msgStyle }}">{{ al.msg }}</div></div></div>
+              </sc-for>
+
+              <button onClick="{{ markAdmin }}" style="{{ adminBtnStyle }}"><dc-import name="Icon" icon="{{ adminIcon }}" size="17" hint-size="17px,17px"></dc-import> {{ adminLabel }}</button>
+              <div style="font-size:11px;color:var(--ink3);text-align:center;line-height:1.4;margin-top:-4px">Ação apenas visual — não administra nem registra em prontuário.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isBolus }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px">Bolus de volume</div><div style="font-size:11px;color:var(--ink3)">Soro fisiológico 0,9%</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ weightStr }}</span></div>
+              </div>
+
+              <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);padding:6px 12px;border-radius:20px"><dc-import name="Icon" icon="sliders" size="14" hint-size="14px,14px"></dc-import> Regra institucional: <b style="font-family:'IBM Plex Mono',monospace">{{ bolusRuleStr }}</b></div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 17px;box-shadow:var(--shadow);text-align:center">
+                <div style="font-size:11px;color:var(--primary-tint-ink);text-transform:uppercase;letter-spacing:.06em;font-weight:700">Volume total do bolus</div>
+                <div style="display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:52px;font-weight:700;letter-spacing:-1.5px;color:var(--primary-tint-ink);line-height:1">{{ bolusTotalNum }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--primary-tint-ink)">mL</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink3);margin-top:6px">{{ bolusFormula }}</div>
+              </div>
+
+              <div>
+                <div style="font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:6px">Limite máximo por bolus (mL)</div>
+                <div style="display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px"><span style="color:var(--ink3)"><dc-import name="Icon" icon="sliders" size="16" hint-size="16px,16px"></dc-import></span><input value="{{ bolusMaxVal }}" onInput="{{ setBolusMax }}" inputmode="numeric" style="border:none;outline:none;background:none;flex:1;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--ink)"><span style="font-size:12px;color:var(--ink3)">mL</span></div>
+              </div>
+
+              <sc-if value="{{ bolusOver }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ bolusOverAlert.box }}"><span style="{{ bolusOverAlert.iconWrap }}"><dc-import name="Icon" icon="{{ bolusOverAlert.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div><div style="{{ bolusOverAlert.titleStyle }}">{{ bolusOverAlert.title }}</div><div style="{{ bolusOverAlert.msgStyle }}">{{ bolusOverAlert.msg }}</div></div></div>
+              </sc-if>
+
+              <div style="{{ reavalAlert.box }}"><span style="{{ reavalAlert.iconWrap }}"><dc-import name="Icon" icon="{{ reavalAlert.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div><div style="{{ reavalAlert.titleStyle }}">Reavaliar após o bolus</div><div style="{{ reavalAlert.msgStyle }}">Reavalie perfusão, FC e sinais de sobrecarga. Indicação, velocidade e repetição dependem do cenário clínico e do protocolo institucional.</div></div></div>
+
+              <button onClick="{{ registerBolus }}" style="{{ btnSecondary }}"><dc-import name="Icon" icon="clock" size="17" hint-size="17px,17px"></dc-import> {{ bolusTimeLabel }}</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isEnergy }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px">Energia elétrica</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ weightStr }}</span></div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><span style="display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--danger-tint);color:var(--danger);align-items:center;justify-content:center"><dc-import name="Icon" icon="zap" size="17" hint-size="17px,17px"></dc-import></span><div style="font-size:15px;font-weight:700;color:var(--ink)">Desfibrilação</div></div>
+                <sc-for list="{{ energyDefib }}" as="e" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line2)"><div><div style="font-size:13px;font-weight:600;color:var(--ink)">{{ e.step }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3)">{{ e.formula }}</div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;color:var(--ink)">{{ e.valStr }}</div></div>
+                </sc-for>
+                <div style="font-size:11px;color:var(--ink3);margin-top:9px;display:flex;align-items:center;gap:6px"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import> Limite configurado: {{ defibLimitStr }}</div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><span style="display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--primary-tint);color:var(--primary-tint-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="heart-pulse" size="17" hint-size="17px,17px"></dc-import></span><div style="font-size:15px;font-weight:700;color:var(--ink)">Cardioversão sincronizada</div></div>
+                <sc-for list="{{ energyCardio }}" as="e" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line2)"><div><div style="font-size:13px;font-weight:600;color:var(--ink)">{{ e.step }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3)">{{ e.formula }}</div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;color:var(--ink)">{{ e.valStr }}</div></div>
+                </sc-for>
+              </div>
+              <div style="font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:6px;padding:0 2px"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import> Cada valor é identificado pela etapa. Confirme o protocolo institucional.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isAirway }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ back }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px">Via aérea e materiais</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ ageStr }}</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3)"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import> Estimativas baseadas em idade e peso — confirme clinicamente.</div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <sc-for list="{{ airwayCards }}" as="a" hint-placeholder-count="6">
+                  <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px;box-shadow:var(--shadow)"><div style="display:flex;align-items:center;gap:7px;color:var(--ink3);margin-bottom:8px"><dc-import name="Icon" icon="{{ a.icon }}" size="16" hint-size="16px,16px"></dc-import><span style="font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.2">{{ a.label }}</span></div><div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--ink);line-height:1.1">{{ a.value }}</div><div style="font-size:10.5px;color:var(--ink3);margin-top:3px">{{ a.sub }}</div></div>
+                </sc-for>
+              </div>
+
+              <button onClick="{{ toggleAirwayFormula }}" style="{{ btnSecondary }}"><dc-import name="Icon" icon="book-open" size="16" hint-size="16px,16px"></dc-import> {{ airwayFormulaLabel }}</button>
+              <sc-if value="{{ showAirwayFormula }}" hint-placeholder-val="{{ false }}">
+                <div style="background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:13px 15px;animation:revealIn .2s ease both;display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ airwayFormulas }}" as="f" hint-placeholder-count="4">
+                    <div style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><span style="color:var(--ink2)">{{ f.label }}</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--ink);font-weight:500">{{ f.formula }}</span></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isTraining }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="{{ headerRow }}">
+                <button onClick="{{ navGoHome }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button>
+                <div style="flex:1"><div style="font-size:17px;font-weight:700;letter-spacing:-.3px">Modo treino</div><div style="font-size:11px;color:var(--ink3)">Calcule antes de revelar</div></div>
+                <button onClick="{{ trainNext }}" style="{{ chipMini }}"><dc-import name="Icon" icon="rotate-cw" size="14" hint-size="14px,14px"></dc-import></button>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11.5px;color:var(--ink3)">Peso da criança</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700;color:var(--ink)">{{ weightStr }}</span></div>
+                <div style="height:1px;background:var(--line2)"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11.5px;color:var(--ink3)">Medicamento</span><span style="font-size:13.5px;font-weight:700;color:var(--ink)">{{ training.drugName }}</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11.5px;color:var(--ink3)">Apresentação</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink2)">{{ training.concShort }}</span></div>
+              </div>
+
+              <div style="display:flex;gap:10px">
+                <button onClick="{{ trainFocusDose }}" style="{{ trainDoseFieldStyle }}"><div style="font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Dose ({{ training.unit }})</div><div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--ink);margin-top:2px">{{ training.doseShown }}</div></button>
+                <button onClick="{{ trainFocusVol }}" style="{{ trainVolFieldStyle }}"><div style="font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Volume (mL)</div><div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--ink);margin-top:2px">{{ training.volShown }}</div></button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                <sc-for list="{{ trainKeypad }}" as="k" hint-placeholder-count="12">
+                  <button onClick="{{ k.on }}" style="{{ k.style }}">{{ k.label }}</button>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ trainNotChecked }}" hint-placeholder-val="{{ true }}"><button onClick="{{ trainCheck }}" style="{{ btnPrimary }}">Conferir</button></sc-if>
+
+              <sc-if value="{{ training.checked }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:11px;animation:revealIn .22s ease both">
+                  <div style="{{ training.feedback.box }}"><span style="{{ training.feedback.iconWrap }}"><dc-import name="Icon" icon="{{ training.feedback.iconName }}" size="19" hint-size="19px,19px"></dc-import></span><div><div style="{{ training.feedback.titleStyle }}">{{ training.feedback.title }}</div><div style="{{ training.feedback.msgStyle }}">{{ training.feedback.msg }}</div></div></div>
+                  <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px">
+                    <div style="display:flex;gap:16px;margin-bottom:11px"><div><div style="font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Dose correta</div><div style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;color:var(--ink)">{{ training.cDoseStr }}</div></div><div style="width:1px;background:var(--line2)"></div><div><div style="font-size:10.5px;color:var(--primary-tint-ink);text-transform:uppercase;letter-spacing:.04em;font-weight:700">Volume correto</div><div style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;color:var(--primary-tint-ink)">{{ training.cVolStr }}</div></div></div>
+                    <div style="font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Fórmula</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink2);line-height:1.5">{{ training.formula }}</div>
+                    <div style="font-size:12px;color:var(--ink2);line-height:1.5;margin-top:9px;padding-top:9px;border-top:1px solid var(--line2)">{{ training.explain }}</div>
+                  </div>
+                  <button onClick="{{ trainNext }}" style="{{ btnSecondary }}"><dc-import name="Icon" icon="rotate-cw" size="16" hint-size="16px,16px"></dc-import> Próximo exemplo</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="display:flex;align-items:center;gap:8px"><div style="font-size:20px;font-weight:700;letter-spacing:-.3px">Configurações</div></div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:2px">Aparência</div>
+              <div style="display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px">
+                <button onClick="{{ setLight }}" style="{{ setLightSeg }}"><dc-import name="Icon" icon="sun" size="15" hint-size="15px,15px"></dc-import> Clara</button>
+                <button onClick="{{ setDark }}" style="{{ setDarkSeg }}"><dc-import name="Icon" icon="moon" size="15" hint-size="15px,15px"></dc-import> Escura</button>
+              </div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Protocolo</div>
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden">
+                <div style="display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line2)"><span style="font-size:13px;color:var(--ink2)">Versão do protocolo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink)">{{ protocolVersion }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line2)"><span style="font-size:13px;color:var(--ink2)">Última revisão</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink2)">{{ revisionDate }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:12px 14px"><span style="font-size:13px;color:var(--ink2)">Regra de bolus</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink)">{{ bolusRuleStr }}</span></div>
+              </div>
+
+              <div style="{{ protoAlert.box }}"><span style="{{ protoAlert.iconWrap }}"><dc-import name="Icon" icon="{{ protoAlert.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div><div style="{{ protoAlert.titleStyle }}">Protocolo de demonstração</div><div style="{{ protoAlert.msgStyle }}">Este protótipo usa valores fictícios de exemplo. Em produção, os cálculos devem vir de um arquivo de regras clínicas validado e versionado.</div></div></div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Dados</div>
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px"><span style="color:var(--ok)"><dc-import name="Icon" icon="lock" size="17" hint-size="17px,17px"></dc-import></span><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--ink)">Não armazenar dados</div><div style="font-size:11.5px;color:var(--ink3)">Peso e idade são mantidos apenas nesta sessão.</div></div><span style="width:42px;height:25px;border-radius:20px;background:var(--ok);position:relative;flex:0 0 auto"><span style="position:absolute;top:2.5px;right:2.5px;width:20px;height:20px;border-radius:50%;background:#fff"></span></span></div>
+
+              <button onClick="{{ goDS }}" style="{{ btnSecondary }}"><dc-import name="Icon" icon="sliders" size="16" hint-size="16px,16px"></dc-import> Ver design system e componentes</button>
+              <button onClick="{{ reset }}" style="{{ btnGhost }}"><dc-import name="Icon" icon="rotate-cw" size="16" hint-size="16px,16px"></dc-import> Reiniciar (novo paciente)</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDS }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPad }}">
+              <div style="display:flex;align-items:center;gap:8px"><button onClick="{{ goSettings }}" style="{{ iconBtn }}"><dc-import name="Icon" icon="arrow-left" size="19" hint-size="19px,19px"></dc-import></button><div style="font-size:19px;font-weight:700;letter-spacing:-.3px">Design system</div></div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)">Cores</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="8">
+                  <div style="display:flex;flex-direction:column;gap:5px"><span style="height:44px;border-radius:10px;border:1px solid var(--line);background:{{ s.value }}"></span><span style="font-size:10px;color:var(--ink3);text-align:center">{{ s.name }}</span></div>
+                </sc-for>
+              </div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Tipografia</div>
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px">
+                <div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.4px">Plex Sans · Título</div>
+                <div style="font-size:14px;color:var(--ink2);margin-top:4px">Plex Sans · corpo de texto legível</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--primary-tint-ink);margin-top:8px">0,12 mg · 1,2 mL</div>
+                <div style="font-size:11px;color:var(--ink3)">Plex Mono · números alinhados (tabular)</div>
+              </div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Botões</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button style="{{ btnPrimary }}">Primário</button>
+                <div style="display:flex;gap:8px"><button style="{{ btnSecondary }}">Secundário</button><button style="flex:1;background:var(--danger);color:#fff;border:none;border-radius:13px;padding:13px;font-weight:600;font-size:14px;cursor:pointer">Crítico</button></div>
+              </div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Componentes de segurança</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <sc-for list="{{ safetyComponents }}" as="al" hint-placeholder-count="4">
+                  <div style="{{ al.box }}"><span style="{{ al.iconWrap }}"><dc-import name="Icon" icon="{{ al.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div style="min-width:0"><div style="{{ al.titleStyle }}">{{ al.title }}</div><div style="{{ al.msgStyle }}">{{ al.msg }}</div></div></div>
+                </sc-for>
+              </div>
+              <div style="font-size:11px;color:var(--ink3);display:flex;gap:6px;align-items:center;line-height:1.4"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import> Todo alerta usa ícone + título + mensagem — nunca apenas cor.</div>
+
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:4px">Estados</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink3)"><span style="width:17px;height:17px;border:2.4px solid var(--line);border-top-color:var(--primary);border-radius:50%;display:inline-block;animation:spin .7s linear infinite"></span> Calculando…</div>
+                <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--ink3)"><div style="display:inline-flex;margin-bottom:6px"><dc-import name="Icon" icon="search" size="22" hint-size="22px,22px"></dc-import></div><div style="font-size:13px;color:var(--ink2);font-weight:600">Vazio — nada encontrado</div></div>
+                <div style="{{ errState.box }}"><span style="{{ errState.iconWrap }}"><dc-import name="Icon" icon="{{ errState.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div><div style="{{ errState.titleStyle }}">Erro — peso não informado</div><div style="{{ errState.msgStyle }}">Informe o peso para liberar os cálculos.</div></div></div>
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+
+        <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:0 0 auto;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 14px 22px">
+            <button onClick="{{ navGoHome }}" style="{{ navHomeStyle }}"><dc-import name="Icon" icon="house" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Início</span></button>
+            <button onClick="{{ navGoTrain }}" style="{{ navTrainStyle }}"><dc-import name="Icon" icon="graduation-cap" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Treino</span></button>
+            <button onClick="{{ navGoSet }}" style="{{ navSetStyle }}"><dc-import name="Icon" icon="sliders" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Ajustes</span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noNav }}" hint-placeholder-val="{{ true }}"><div style="flex:0 0 auto;height:9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;background:var(--phone-bg)"><span style="width:126px;height:5px;border-radius:3px;background:var(--ink);opacity:.32"></span></div></sc-if>
+
+        <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--phone-bg);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:toastIn .22s ease both;z-index:30;white-space:nowrap"><dc-import name="Icon" icon="check-circle" size="17" hint-size="17px,17px"></dc-import> {{ toast }}</div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;protocolVersion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;v1.0 (exemplo)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Protocolo&quot;},&quot;revisionDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;jul/2026&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Protocolo&quot;},&quot;bolusRule&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:10,&quot;min&quot;:5,&quot;max&quot;:20,&quot;unit&quot;:&quot;mL/kg&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Regras clínicas&quot;},&quot;defibMaxJ&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:200,&quot;min&quot;:100,&quot;max&quot;:360,&quot;unit&quot;:&quot;J&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Regras clínicas&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen:'safety', theme:'light', mode:'quick',
+    patient:{ name:'', years:'', months:'', weight:'', noId:false },
+    activeField:'weight',
+    cat:'parada', catName:'Parada e arritmias',
+    drugId:'adrenalina', q:'',
+    toast:null, loading:false,
+    showResp:false, showAirwayFormula:false,
+    bolusMax:'500', bolusTime:null,
+    administered:{},
+    training:{ idx:0, dose:'', vol:'', field:'dose', checked:false },
+    presIdx:0
+  };
+
+  cats = [
+    {id:'parada', name:'Parada e arritmias', icon:'heart-pulse', desc:'RCP, adrenalina, antiarrítmicos'},
+    {id:'metab', name:'Distúrbios metabólicos', icon:'test-tube', desc:'Glicose, cálcio, bicarbonato'},
+    {id:'sedacao', name:'Analgesia e sedação', icon:'moon', desc:'Analgésicos e sedativos'},
+    {id:'intubacao', name:'Intubação', icon:'wind', desc:'Sequência rápida (SRI)'},
+    {id:'antidotos', name:'Antídotos', icon:'shield', desc:'Reversores e antídotos'},
+    {id:'volume', name:'Volume e neurologia', icon:'droplet', desc:'Expansão, anticonvulsivantes'},
+    {id:'aerea', name:'Via aérea e materiais', icon:'ruler', desc:'Tubos, lâminas, drenos, acessos'}
+  ];
+
+  drugs = [
+    {id:'adrenalina', cat:'parada', name:'Adrenalina (PCR)', presentation:'Ampola 1 mg/mL (1:1.000)', concValue:0.1, concShort:'0,1 mg/mL', concStr:'0,1 mg/mL (solução 1:10.000)', indication:'Parada cardiorrespiratória', route:'IV / IO', admin:'Push rápido + flush 3–5 mL SF 0,9%', dilution:'1 mL (1 mg) + 9 mL AD → 0,1 mg/mL', formula:'0,01 mg/kg ÷ 0,1 mg/mL', alerts:[{sev:'danger',title:'Confirmar diluição',msg:'Use a solução 0,1 mg/mL (1:10.000). A ampola pura 1 mg/mL não deve ser usada em bolus IV.'}], doses:[{type:'Primeira dose',perKg:0.01,unit:'mg',max:1,interval:'Repetir a cada 3–5 min'},{type:'Dose subsequente',perKg:0.01,unit:'mg',max:1,interval:'A cada 3–5 min',note:'Mesma dose da primeira administração.'}]},
+    {id:'amiodarona', cat:'parada', name:'Amiodarona', presentation:'Ampola 150 mg / 3 mL', concValue:50, concShort:'50 mg/mL', concStr:'50 mg/mL', indication:'FV / TV sem pulso refratária', route:'IV / IO', admin:'Bolus na PCR (sem pulso)', dilution:'Pode diluir em SG 5%', formula:'5 mg/kg ÷ 50 mg/mL', alerts:[{sev:'warn',title:'Modo de administração',msg:'Bolus apenas em PCR. Com pulso, infundir lentamente (risco de hipotensão).'}], doses:[{type:'Bolus',perKg:5,unit:'mg',max:300,interval:'Repetição conforme protocolo'}]},
+    {id:'adenosina', cat:'parada', name:'Adenosina', presentation:'Ampola 6 mg / 2 mL', concValue:3, concShort:'3 mg/mL', concStr:'3 mg/mL', indication:'Taquicardia supraventricular', route:'IV rápido', admin:'Push muito rápido + flush imediato', dilution:'—', formula:'0,1 mg/kg ÷ 3 mg/mL', alerts:[{sev:'warn',title:'Administração',msg:'Injetar o mais rápido possível em acesso proximal, seguido de flush.'}], doses:[{type:'Primeira dose',perKg:0.1,unit:'mg',max:6,interval:'—'},{type:'Segunda dose',perKg:0.2,unit:'mg',max:12,interval:'Se sem resposta'}]},
+    {id:'glicose', cat:'metab', name:'Glicose 10%', presentation:'SG 10% — 0,1 g/mL', concValue:0.1, concShort:'0,1 g/mL', concStr:'SG 10% = 0,1 g/mL', indication:'Hipoglicemia', route:'IV', admin:'Infusão lenta', dilution:'—', formula:'2 mL/kg de SG 10% (0,2 g/kg)', volPerKg:2, alerts:[{sev:'warn',title:'Confirmar concentração',msg:'SG 10% = 0,1 g/mL. SG 25% ou 50% exigem outro cálculo de volume.'}], doses:[{type:'Bolus',perKg:0.2,unit:'g',max:null,interval:'Reavaliar glicemia'}]},
+    {id:'calcio', cat:'metab', name:'Gluconato de cálcio 10%', presentation:'100 mg/mL', concValue:100, concShort:'100 mg/mL', concStr:'100 mg/mL', indication:'Hipocalcemia / hipercalemia', route:'IV lento', admin:'Infusão lenta, monitorar FC', dilution:'Diluir 1:1', formula:'50 mg/kg ÷ 100 mg/mL (máx 2 g)', alerts:[{sev:'danger',title:'Infundir lentamente',msg:'Bradicardia ou assistolia se rápido. Extravasamento causa necrose tecidual.'}], doses:[{type:'Dose',perKg:50,unit:'mg',max:2000,interval:'—'}]},
+    {id:'bicarbonato', cat:'metab', name:'Bicarbonato de sódio 8,4%', presentation:'1 mEq/mL', concValue:1, concShort:'1 mEq/mL', concStr:'1 mEq/mL', indication:'Acidose grave / hipercalemia', route:'IV lento', admin:'Infusão lenta; diluir em neonato', dilution:'Diluir 1:1 em RN', formula:'1 mEq/kg', alerts:[{sev:'warn',title:'Uso guiado por gasometria',msg:'Indicação e dose orientadas por gasometria e cenário clínico.'}], doses:[{type:'Dose',perKg:1,unit:'mEq',max:50,interval:'Conforme gasometria'}]},
+    {id:'midazolam', cat:'sedacao', name:'Midazolam', presentation:'5 mg/mL (existe 1 mg/mL)', concValue:5, concShort:'5 mg/mL', concStr:'5 mg/mL', indication:'Sedação / convulsão', route:'IV / IM / IN', admin:'Titular conforme resposta', dilution:'—', formula:'0,1 mg/kg ÷ 5 mg/mL', alerts:[{sev:'warn',title:'Concentração variável',msg:'Existem apresentações de 1 mg/mL e 5 mg/mL — confirme antes de calcular o volume.'}], doses:[{type:'Bolus',perKg:0.1,unit:'mg',max:5,interval:'Titular'}]},
+    {id:'fentanil', cat:'sedacao', name:'Fentanil', presentation:'50 mcg/mL', concValue:50, concShort:'50 mcg/mL', concStr:'50 mcg/mL', indication:'Analgesia', route:'IV', admin:'Lento (≥1 min)', dilution:'—', formula:'1 mcg/kg ÷ 50 mcg/mL', alerts:[{sev:'warn',title:'Administração lenta',msg:'Risco de rigidez torácica e depressão respiratória se administrado rápido.'}], doses:[{type:'Bolus',perKg:1,unit:'mcg',max:50,interval:'Titular'}]},
+    {id:'cetamina', cat:'sedacao', name:'Cetamina', presentation:'50 mg/mL', concValue:50, concShort:'50 mg/mL', concStr:'50 mg/mL', indication:'Analgesia / sedação', route:'IV / IM', admin:'IV lento', dilution:'—', formula:'1 mg/kg ÷ 50 mg/mL', alerts:[], doses:[{type:'Bolus',perKg:1,unit:'mg',max:100,interval:'—'}]},
+    {id:'rocuronio', cat:'intubacao', name:'Rocurônio', presentation:'10 mg/mL', concValue:10, concShort:'10 mg/mL', concStr:'10 mg/mL', indication:'Bloqueio neuromuscular (SRI)', route:'IV', admin:'Bolus', dilution:'—', formula:'1 mg/kg ÷ 10 mg/mL', alerts:[{sev:'warn',title:'Pré-requisitos',msg:'Garantir sedação/analgesia e preparo de via aérea antes do bloqueio.'}], doses:[{type:'Indução',perKg:1,unit:'mg',max:null,interval:'—'}]},
+    {id:'cetaminaind', cat:'intubacao', name:'Cetamina (indução)', presentation:'50 mg/mL', concValue:50, concShort:'50 mg/mL', concStr:'50 mg/mL', indication:'Indução (SRI)', route:'IV', admin:'IV lento', dilution:'—', formula:'1,5 mg/kg ÷ 50 mg/mL', alerts:[{sev:'info',title:'Faixa de dose',msg:'Indução geralmente 1–2 mg/kg; exemplo calculado a 1,5 mg/kg.'}], doses:[{type:'Indução',perKg:1.5,unit:'mg',max:150,interval:'—'}]},
+    {id:'naloxona', cat:'antidotos', name:'Naloxona', presentation:'0,4 mg/mL', concValue:0.4, concShort:'0,4 mg/mL', concStr:'0,4 mg/mL', indication:'Reversão de opioide', route:'IV / IM / IN', admin:'Titular', dilution:'—', formula:'0,1 mg/kg ÷ 0,4 mg/mL (máx 2 mg)', alerts:[{sev:'warn',title:'Meia-vida curta',msg:'Pode requerer repetição; monitore re-sedação após a reversão.'}], doses:[{type:'Dose',perKg:0.1,unit:'mg',max:2,interval:'Repetir 2–3 min'}]},
+    {id:'flumazenil', cat:'antidotos', name:'Flumazenil', presentation:'0,1 mg/mL', concValue:0.1, concShort:'0,1 mg/mL', concStr:'0,1 mg/mL', indication:'Reversão de benzodiazepínico', route:'IV', admin:'Lento', dilution:'—', formula:'0,01 mg/kg ÷ 0,1 mg/mL', alerts:[{sev:'danger',title:'Risco de convulsão',msg:'Evitar em uso crônico de benzodiazepínico ou coingestão de pró-convulsivante.'}], doses:[{type:'Dose',perKg:0.01,unit:'mg',max:0.2,interval:'—'}]},
+    {id:'sf', cat:'volume', name:'Soro fisiológico 0,9%', presentation:'Bolus de expansão volêmica', indication:'Expansão volêmica', formula:'10 mL/kg', volPerKg:10, target:'bolus', doses:[{type:'Bolus',perKg:0,unit:'mL'}], alerts:[]},
+    {id:'midazolamconv', cat:'volume', name:'Midazolam (convulsão)', presentation:'5 mg/mL', concValue:5, concShort:'5 mg/mL', concStr:'5 mg/mL', indication:'Crise convulsiva', route:'IM / IN', admin:'Dose única, reavaliar', dilution:'—', formula:'0,2 mg/kg ÷ 5 mg/mL', alerts:[{sev:'warn',title:'Confirmar via',msg:'Doses e vias IM/IN/IV podem diferir — confirme o protocolo.'}], doses:[{type:'Dose',perKg:0.2,unit:'mg',max:10,interval:'—'}]}
+  ];
+
+  trainSet = ['adrenalina','midazolam','glicose','naloxona','fentanil'];
+
+  fmt(n,dec){ if(dec==null)dec=2; if(n==null||!isFinite(n))return '—'; var s=Number(n).toFixed(dec); if(s.indexOf('.')>=0){ s=s.replace(/0+$/,'').replace(/\.$/,''); } return s.replace('.',','); }
+  weightNum(){ var w=parseFloat(String(this.state.patient.weight).replace(',','.')); return (isFinite(w)&&w>0)? w : null; }
+  ageMonths(){ var y=parseInt(this.state.patient.years||'0',10)||0; var m=parseInt(this.state.patient.months||'0',10)||0; return y*12+m; }
+  drug(id){ var self=this; return this.drugs.filter(function(d){return d.id===id;})[0]; }
+
+  makeAlert(sev,title,msg){
+    var map={warn:['--warn-tint','--warn','--warn-ink','triangle-alert'],danger:['--danger-tint','--danger','--danger-ink','octagon-alert'],info:['--primary-tint','--primary','--primary-tint-ink','info'],ok:['--ok-tint','--ok','--ok-ink','check-circle']};
+    var c=map[sev]||map.info;
+    return { sev:sev, title:title, msg:msg, iconName:c[3],
+      box:{display:'flex',gap:'10px',padding:'12px 14px',borderRadius:'12px',background:'var('+c[0]+')',border:'1px solid color-mix(in srgb, var('+c[1]+') 32%, transparent)',alignItems:'flex-start'},
+      iconWrap:{color:'var('+c[1]+')',flex:'0 0 auto',marginTop:'1px',display:'inline-flex'},
+      titleStyle:{fontWeight:700,fontSize:'13.5px',color:'var('+c[2]+')',lineHeight:'1.25'},
+      msgStyle:{color:'var(--ink2)',fontSize:'12.5px',lineHeight:'1.45',marginTop:'3px'} };
+  }
+
+  computeItem(d){
+    var w=this.weightNum(); var d0=d.doses[0];
+    var dose=(d0.perKg||0)*(w||0); if(d0.max!=null&&dose>d0.max)dose=d0.max;
+    var vol = d.volPerKg!=null ? d.volPerKg*(w||0) : (d.concValue? dose/d.concValue : null);
+    var self=this;
+    return { id:d.id, name:d.name, presentation:d.presentation, indication:d.indication, typeLabel:d0.type,
+      doseStr: (d.target==='bolus')? 'volume' : (w? this.fmt(dose,2)+' '+d0.unit : '—'),
+      volStr: (w&&vol!=null)? this.fmt(vol,vol<10?2:1)+' mL' : '—',
+      on:function(){ self.openDrug(d); } };
+  }
+
+  go = (s)=>{ var p=this.state.screen; this.setState({screen:s, prevScreen:(p!==s?p:this.state.prevScreen), q:'', showAirwayFormula:false}); };
+  back = ()=>{ this.go(this.state.prevScreen||'home'); };
+  goSettings = ()=> this.go('settings');
+  goDS = ()=> this.go('ds');
+  startApp = ()=> this.go('patient');
+  editPatient = ()=> this.go('patient');
+  reset = ()=> this.setState({patient:{name:'',years:'',months:'',weight:'',noId:false}, screen:'safety', drugId:'adrenalina', activeField:'weight'});
+
+  setLight = ()=> this.setState({theme:'light'});
+  setDark = ()=> this.setState({theme:'dark'});
+  toggleResp = ()=> this.setState({showResp:!this.state.showResp});
+  toggleAirwayFormula = ()=> this.setState({showAirwayFormula:!this.state.showAirwayFormula});
+  setModeQuick = ()=> this.setState({mode:'quick'});
+  setModeTrain = ()=> this.setState({mode:'training'});
+  toggleNoId = ()=>{ var n=!this.state.patient.noId; this.setState({patient:Object.assign({},this.state.patient,{noId:n, name:n?'':this.state.patient.name})}); };
+
+  focusWeight = ()=> this.setState({activeField:'weight'});
+  focusYears = ()=> this.setState({activeField:'years'});
+  focusMonths = ()=> this.setState({activeField:'months'});
+  setName = (e)=> this.setState({patient:Object.assign({},this.state.patient,{name:e.target.value})});
+  setQ = (e)=> this.setState({q:e.target.value});
+  clearQ = ()=> this.setState({q:''});
+  setBolusMax = (e)=> this.setState({bolusMax:e.target.value.replace(/[^0-9]/g,'')});
+
+  press = (ch)=>{
+    var apply=function(val){ val=val||''; if(ch==='⌫')return val.slice(0,-1); if(ch===','){ if(val.indexOf(',')>=0||val==='')return val; return val+','; } if(String(val).replace(',','').length>=5)return val; return val+ch; };
+    var S=this.state;
+    if(S.screen==='patient'){ var f=S.activeField; var np=Object.assign({},S.patient); np[f]=apply(np[f]); this.setState({patient:np}); }
+    else if(S.screen==='training'){ var t=Object.assign({},S.training); t[S.training.field]=apply(t[S.training.field]); t.checked=false; this.setState({training:t}); }
+  };
+  trainFocusDose = ()=> this.setState({training:Object.assign({},this.state.training,{field:'dose'})});
+  trainFocusVol = ()=> this.setState({training:Object.assign({},this.state.training,{field:'vol'})});
+  trainCheck = ()=> this.setState({training:Object.assign({},this.state.training,{checked:true})});
+  trainNext = ()=>{ var i=(this.state.training.idx+1)%this.trainSet.length; this.setState({training:{idx:i,dose:'',vol:'',field:'dose',checked:false}, screen:'training'}); };
+
+  calc = ()=>{ if(!this.weightNum()){ this.setState({activeField:'weight'}); this.showToast('Informe um peso válido'); return; } this.setState({loading:true}); var self=this; clearTimeout(this._t); this._t=setTimeout(function(){ self.setState({loading:false, screen:'home', prevScreen:'patient'}); }, 380); };
+  useExample = ()=> this.setState({patient:{name:'Paciente de exemplo', years:'2', months:'4', weight:'12', noId:false}, screen:'home', prevScreen:'patient'});
+
+  openCat = (c)=>{ if(c.id==='aerea'){ this.go('airway'); return; } this.setState({cat:c.id, catName:c.name, screen:'list', prevScreen:'home'}); };
+  openDrug = (d)=>{ if(d.target==='bolus'){ this.go('bolus'); return; } if(this.state.mode==='training'){ var i=this.trainSet.indexOf(d.id); if(i<0){ this.trainSet=[d.id].concat(this.trainSet); i=0; } this.setState({training:{idx:i,dose:'',vol:'',field:'dose',checked:false}, screen:'training', prevScreen:this.state.screen}); return; } this.setState({drugId:d.id, screen:'result', prevScreen:this.state.screen}); };
+  shortcutEpi = ()=> this.setState({drugId:'adrenalina', screen:'result', prevScreen:'home'});
+  shortcutDefib = ()=> this.setState({screen:'energy', prevScreen:'home'});
+  swapPresentation = ()=> this.showToast('Selecione a apresentação disponível');
+  markAdmin = ()=>{ var a=Object.assign({},this.state.administered); a[this.state.drugId]=!a[this.state.drugId]; this.setState({administered:a}); this.showToast(a[this.state.drugId]?'Marcado como administrado (visual)':'Marcação removida'); };
+  registerBolus = ()=>{ var d=new Date(); var hh=('0'+d.getHours()).slice(-2); var mm=('0'+d.getMinutes()).slice(-2); this.setState({bolusTime:hh+':'+mm}); this.showToast('Horário registrado '+hh+':'+mm); };
+  showToast = (m)=>{ this.setState({toast:m}); clearTimeout(this._tt); var self=this; this._tt=setTimeout(function(){ self.setState({toast:null}); }, 1900); };
+
+  navGoHome = ()=> this.go('home');
+  navGoTrain = ()=>{ this.setState({mode:'training', screen:'training', prevScreen:this.state.screen, training:{idx:this.state.training.idx,dose:'',vol:'',field:'dose',checked:false}}); };
+  navGoSet = ()=> this.go('settings');
+
+  segStyle(active){ return active? {flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',padding:'9px',borderRadius:'9px',border:'none',background:'var(--primary)',color:'var(--primary-ink)',fontSize:'13px',fontWeight:600,cursor:'pointer'} : {flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',padding:'9px',borderRadius:'9px',border:'none',background:'transparent',color:'var(--ink2)',fontSize:'13px',fontWeight:600,cursor:'pointer'}; }
+  fieldStyle(active,extra){ return Object.assign({display:'flex',alignItems:'center',gap:'6px',width:'100%',background:'var(--surface)',border:'2px solid '+(active?'var(--primary)':'var(--line)'),borderRadius:'12px',padding:'11px 14px',cursor:'pointer',textAlign:'left'}, extra||{}); }
+  keyStyle(){ return {padding:'0',height:'52px',borderRadius:'12px',border:'1px solid var(--line)',background:'var(--surface)',color:'var(--ink)',fontFamily:"'IBM Plex Mono',monospace",fontSize:'22px',fontWeight:600,cursor:'pointer'}; }
+  navStyle(active){ return {flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'3px',background:'none',border:'none',cursor:'pointer',padding:'4px 0',color:active?'var(--primary-tint-ink)':'var(--ink3)'}; }
+  railJump(active){ return {display:'flex',alignItems:'center',gap:'9px',width:'100%',textAlign:'left',background:active?'var(--primary-tint)':'transparent',color:active?'var(--primary-tint-ink)':'var(--rail-ink)',border:'none',borderRadius:'9px',padding:'8px 10px',fontSize:'13px',fontWeight:active?600:500,cursor:'pointer'}; }
+  railThemeBtn(active){ return {flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',padding:'9px',borderRadius:'10px',border:'1px solid '+(active?'var(--primary)':'var(--line)'),background:active?'var(--primary-tint)':'var(--surface)',color:active?'var(--primary-tint-ink)':'var(--rail-sub)',fontSize:'12.5px',fontWeight:600,cursor:'pointer'}; }
+
+  renderVals(){
+    var S=this.state; var self=this; var w=this.weightNum(); var months=this.ageMonths();
+    var props=this.props||{};
+    var protocolVersion=props.protocolVersion!=null?props.protocolVersion:'v1.0 (exemplo)';
+    var revisionDate=props.revisionDate!=null?props.revisionDate:'jul/2026';
+    var bolusRule=props.bolusRule!=null?props.bolusRule:10;
+    var defibMaxJ=props.defibMaxJ!=null?props.defibMaxJ:200;
+
+    var screen=S.screen;
+    var weightStr = w? this.fmt(w,2)+' kg' : '— kg';
+    var y=parseInt(S.patient.years||'0',10)||0, mo=parseInt(S.patient.months||'0',10)||0;
+    var ageStr = (y||mo)? ((y?y+'a':'')+(y&&mo?' ':'')+(mo?mo+'m':'')) : 'idade —';
+
+    // patient screen fields
+    var weightWarn = (w!=null && (w<3 || w>45));
+    var weightAlert = weightWarn ? this.makeAlert('warn','Peso incomum','O valor '+this.fmt(w,2)+' kg está fora da faixa usual. Confirme antes de calcular.') : this.makeAlert('warn','','');
+    var keypad = [['1','2','3'],['4','5','6'],['7','8','9'],[',','0','⌫']].reduce(function(a,r){return a.concat(r);},[]).map(function(ch){ return {label:ch, on:function(){ self.press(ch); }, style:self.keyStyle()}; });
+
+    // categories
+    var cats = this.cats.map(function(c){ return {id:c.id,name:c.name,desc:c.desc,icon:c.icon, on:function(){ self.openCat(c); }}; });
+
+    // search + list
+    var q=(S.q||'').trim().toLowerCase();
+    var searchItems = q? this.drugs.filter(function(d){ return (d.name+' '+(d.indication||'')).toLowerCase().indexOf(q)>=0; }).map(function(d){ return self.computeItem(d); }) : [];
+    var listItems = this.drugs.filter(function(d){ return d.cat===S.cat; }).map(function(d){ return self.computeItem(d); });
+
+    // result
+    var rd=this.drug(S.drugId); var result=null;
+    if(rd){
+      var doses=rd.doses.map(function(dz){
+        var dose=(dz.perKg||0)*(w||0); var capped=false;
+        if(dz.max!=null&&dose>dz.max){dose=dz.max;capped=true;}
+        var vol = rd.volPerKg!=null? rd.volPerKg*(w||0) : (rd.concValue? dose/rd.concValue : null);
+        var conv = (rd.concValue&&rd.volPerKg==null)? (self.fmt(dose,2)+' '+dz.unit+' ÷ '+rd.concShort) : rd.formula;
+        return { type:dz.type, doseStr:(w?self.fmt(dose,2)+' '+dz.unit:'—'), volNum:(w&&vol!=null?self.fmt(vol,vol<10?2:1):'—'), convStr:'= '+conv, interval:dz.interval||'', hasInterval:!!(dz.interval&&dz.interval!=='—'), note:dz.note||'', hasNote:!!dz.note, capped:capped };
+      });
+      var alerts=(rd.alerts||[]).map(function(a){return self.makeAlert(a.sev,a.title,a.msg);});
+      if(doses.some(function(x){return x.capped;})) alerts.push(this.makeAlert('warn','Dose máxima atingida','O cálculo foi limitado à dose máxima recomendada para esta apresentação.'));
+      if(!w) alerts.unshift(this.makeAlert('danger','Peso não informado','Informe o peso do paciente para calcular a dose e o volume.'));
+      var details=[ {icon:'pill',label:'Apresentação',value:rd.presentation}, {icon:'droplet',label:'Diluição',value:rd.dilution||'—'}, {icon:'route',label:'Via',value:rd.route}, {icon:'syringe',label:'Administração',value:rd.admin}, {icon:'repeat',label:'Intervalo',value:(rd.doses[0].interval&&rd.doses[0].interval!=='—')?rd.doses[0].interval:'Dose única / conforme protocolo'}, {icon:'sliders',label:'Dose máxima',value:(rd.doses[0].max!=null?this.fmt(rd.doses[0].max,2)+' '+rd.doses[0].unit:'Não definida')} ];
+      result={ name:rd.name, indication:rd.indication, doses:doses, alerts:alerts, details:details };
+    }
+    var administered=!!S.administered[S.drugId];
+
+    // energy
+    var energyDefib=[ {step:'1º choque',formula:'2 J/kg',valStr:(w?Math.round(2*w)+' J':'—')},{step:'2º choque',formula:'4 J/kg',valStr:(w?Math.round(4*w)+' J':'—')},{step:'Subsequentes',formula:'4–10 J/kg',valStr:(w?Math.round(4*w)+'–'+Math.min(Math.round(10*w),defibMaxJ)+' J':'—')} ];
+    var energyCardio=[ {step:'1ª tentativa',formula:'0,5–1 J/kg',valStr:(w?Math.round(0.5*w)+'–'+Math.round(w)+' J':'—')},{step:'Subsequentes',formula:'2 J/kg',valStr:(w?Math.round(2*w)+' J':'—')} ];
+
+    // airway
+    var yrs=months/12;
+    var cuff = yrs>=2? (yrs/4+3.5) : (yrs>=1?3.5:3.0);
+    var uncuff = yrs>=2? (yrs/4+4) : (yrs>=1?4.0:3.5);
+    var depth = cuff*3;
+    var lamina = yrs<1?'Reta 0–1':(yrs<2?'Reta / Curva 1':(yrs<8?'Curva 2':'Curva 2–3'));
+    var dreno = w? (w<10?'10–12 Fr':(w<20?'16–20 Fr':(w<30?'20–28 Fr':'28–32 Fr'))) : '—';
+    var cvc = w? (w<10?'4 Fr':(w<20?'4–5 Fr':'5–7 Fr')) : '—';
+    var ageKnown = months>0;
+    var airwayCards=[
+      {icon:'wind',label:'Tubo com cuff',value:ageKnown?this.fmt(cuff,1)+' mm':'—',sub:'Ø interno estimado'},
+      {icon:'wind',label:'Tubo sem cuff',value:ageKnown?this.fmt(uncuff,1)+' mm':'—',sub:'se previsto'},
+      {icon:'ruler',label:'Profundidade',value:ageKnown?this.fmt(depth,1)+' cm':'—',sub:'lábio–ponta'},
+      {icon:'search',label:'Lâmina',value:ageKnown?lamina:'—',sub:'laringoscópio'},
+      {icon:'droplet',label:'Dreno torácico',value:dreno,sub:'por peso'},
+      {icon:'route',label:'Cateter central',value:cvc,sub:'por peso'}
+    ];
+    var airwayFormulas=[ {label:'Tubo com cuff',formula:'(idade/4) + 3,5'},{label:'Tubo sem cuff',formula:'(idade/4) + 4'},{label:'Profundidade',formula:'Ø tubo × 3'},{label:'Lâmina / dreno / cateter',formula:'faixa por idade e peso'} ];
+
+    // bolus
+    var bolusTotal = w? bolusRule*w : null;
+    var bolusMaxN = parseInt(S.bolusMax||'0',10)||0;
+    var bolusOver = (bolusTotal!=null && bolusMaxN>0 && bolusTotal>bolusMaxN);
+    var bolusOverAlert = this.makeAlert('warn','Acima do limite configurado','O volume calculado ('+this.fmt(bolusTotal,0)+' mL) excede o limite de '+bolusMaxN+' mL. Reavalie ou fracione conforme o protocolo.');
+    var reavalAlert = this.makeAlert('info','','');
+
+    // training
+    var td=this.drug(this.trainSet[S.training.idx]); if(!td) td=this.drug('adrenalina');
+    var tdz=td.doses[0];
+    var cDose=(tdz.perKg||0)*(w||0); if(tdz.max!=null&&cDose>tdz.max)cDose=tdz.max;
+    var cVol = td.volPerKg!=null? td.volPerKg*(w||0) : (td.concValue? cDose/td.concValue : null);
+    var uDose=parseFloat(String(S.training.dose).replace(',','.'));
+    var uVol=parseFloat(String(S.training.vol).replace(',','.'));
+    var dOk=isFinite(uDose)&&Math.abs(uDose-cDose)<=Math.max(0.005,cDose*0.05);
+    var vOk=isFinite(uVol)&&Math.abs(uVol-cVol)<=Math.max(0.02,cVol*0.05);
+    var fb=this.makeAlert('info','','');
+    var explain='';
+    if(S.training.checked){
+      if(dOk&&vOk){ fb=this.makeAlert('ok','Correto','Dose e volume corretos. Reforce a checagem da apresentação antes de administrar.'); explain='Você aplicou corretamente mg/kg × peso e converteu a dose para volume usando a concentração '+td.concShort+'.'; }
+      else if(dOk&&!vOk){ fb=this.makeAlert('warn','Erro na conversão para volume','A dose em massa está correta, mas o volume não corresponde. Revise a divisão pela concentração ('+td.concShort+').'); explain='Volume = dose ÷ concentração. Com a apresentação '+td.concShort+', divida a dose calculada pela concentração para obter os mL.'; }
+      else if(!dOk&&vOk){ fb=this.makeAlert('warn','Erro na dose','O volume está plausível, mas a dose em massa diverge. Revise mg/kg × peso.'); explain='Dose = '+td.formula+'. Confira a multiplicação por '+this.fmt(w,2)+' kg antes de converter para volume.'; }
+      else { fb=this.makeAlert('danger','Revisar dose e conversão','Dose e volume divergem do esperado. Recomece pela fórmula.'); explain='Comece pela dose ('+td.formula+') e só então converta para volume dividindo pela concentração '+td.concShort+'.'; }
+    }
+    var training={ drugName:td.name, presentation:td.presentation, concShort:td.concShort||'—', formula:td.formula, unit:tdz.unit,
+      doseShown:(S.training.dose!==''?S.training.dose:'—'), volShown:(S.training.vol!==''?S.training.vol:'—'),
+      checked:S.training.checked, cDoseStr:(w?this.fmt(cDose,2)+' '+tdz.unit:'—'), cVolStr:(w&&cVol!=null?this.fmt(cVol,cVol<10?2:1)+' mL':'—'),
+      feedback:fb, explain:explain };
+
+    // design system data
+    var swatches=[ {name:'Primária',value:'var(--primary)'},{name:'Superfície',value:'var(--surface)'},{name:'Tinta',value:'var(--ink)'},{name:'Linha',value:'var(--line)'},{name:'OK',value:'var(--ok)'},{name:'Alerta',value:'var(--warn)'},{name:'Crítico',value:'var(--danger)'},{name:'Fundo',value:'var(--phone-bg)'} ];
+    var safetyComponents=[ this.makeAlert('warn','Dose máxima atingida','O cálculo foi limitado à dose máxima da apresentação.'), this.makeAlert('info','Dose mínima aplicada','Ajustada para a dose mínima recomendada.'), this.makeAlert('danger','Concentração diferente da padrão','Confirme — a concentração selecionada difere do padrão.'), this.makeAlert('danger','Unidade incompatível','Verifique a unidade (mg × mL × mcg) antes de administrar.') ];
+
+    var showNav = ['home','list','airway','energy','bolus','training','settings'].indexOf(screen)>=0;
+
+    return {
+      theme:S.theme,
+      protocolVersion:protocolVersion, revisionDate:revisionDate,
+      isSafety:screen==='safety', isPatient:screen==='patient', isHome:screen==='home', isList:screen==='list', isResult:screen==='result', isBolus:screen==='bolus', isEnergy:screen==='energy', isAirway:screen==='airway', isTraining:screen==='training', isSettings:screen==='settings', isDS:screen==='ds',
+      showNav:showNav, noNav:!showNav,
+      screenPad:'padding:16px 16px 26px;display:flex;flex-direction:column;gap:13px;min-height:100%;animation:screenIn .22s ease both',
+      screenPadNav:'padding:16px 16px 20px;display:flex;flex-direction:column;gap:13px;animation:screenIn .22s ease both',
+      headerRow:'display:flex;align-items:center;gap:10px',
+      weightStr:weightStr, ageStr:ageStr,
+      // rail
+      jumpList:[ {label:'Segurança',icon:'shield',screen:'safety'},{label:'Paciente',icon:'user',screen:'patient'},{label:'Início',icon:'house',screen:'home'},{label:'Lista de fármacos',icon:'pill',screen:'list'},{label:'Resultado',icon:'droplet',screen:'result'},{label:'Bolus de volume',icon:'droplet',screen:'bolus'},{label:'Energia elétrica',icon:'zap',screen:'energy'},{label:'Via aérea',icon:'wind',screen:'airway'},{label:'Modo treino',icon:'graduation-cap',screen:'training'},{label:'Configurações',icon:'sliders',screen:'settings'},{label:'Design system',icon:'circle-dot',screen:'ds'} ].map(function(j){ return {label:j.label,icon:j.icon, style:self.railJump(screen===j.screen), on:function(){ self.setState({screen:j.screen, prevScreen:S.screen}); }}; }),
+      lightBtnStyle:this.railThemeBtn(S.theme==='light'), darkBtnStyle:this.railThemeBtn(S.theme==='dark'),
+      // buttons/styles
+      btnPrimary:'width:100%;background:var(--primary);color:var(--primary-ink);border:none;border-radius:14px;padding:16px;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px',
+      btnSecondary:'flex:1;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px',
+      btnGhost:'width:100%;background:none;color:var(--ink2);border:none;border-radius:12px;padding:11px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px',
+      iconBtn:'display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:0 0 auto',
+      iconBtnSm:'display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;border:none;background:var(--surface2);color:var(--ink3);cursor:pointer',
+      patientChip:'display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;color:var(--ink);flex:0 0 auto',
+      chipMini:'display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--ink);flex:0 0 auto;cursor:pointer',
+      rowBtn:'display:flex;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;cursor:pointer;box-shadow:var(--shadow)',
+      // patient
+      nameVal:S.patient.name, noId:S.patient.noId, noIdIcon:S.patient.noId?'check-circle':'circle',
+      noIdChip: (S.patient.noId? 'display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:20px;cursor:pointer;background:var(--primary-tint);color:var(--primary-tint-ink);border:1px solid transparent' : 'display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:20px;cursor:pointer;background:var(--surface2);color:var(--ink3);border:1px solid var(--line)'),
+      textInput:'width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink);outline:none',
+      yearsFieldStyle:this.fieldStyle(S.activeField==='years'), monthsFieldStyle:this.fieldStyle(S.activeField==='months'),
+      weightFieldStyle:this.fieldStyle(S.activeField==='weight',{padding:'8px 18px',minHeight:'76px'}),
+      yearsShown:(S.patient.years!==''?S.patient.years:'0'), monthsShown:(S.patient.months!==''?S.patient.months:'0'),
+      weightShown:(S.patient.weight!==''?S.patient.weight:'0'), weightColor:(S.patient.weight!==''?'var(--ink)':'var(--ink3)'),
+      weightWarn:weightWarn, weightAlert:weightAlert,
+      keypad:keypad,
+      calcBtnStyle:(this.weightNum()? 'width:100%;background:var(--primary);color:var(--primary-ink);border:none;border-radius:14px;padding:16px;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px':'width:100%;background:var(--line);color:var(--ink3);border:none;border-radius:14px;padding:16px;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px'),
+      isLoading:S.loading, notLoading:!S.loading,
+      // safety
+      warnBanner:this.makeAlert('warn','',''),
+      showResp:S.showResp,
+      respList:[ {name:'Dr(a). exemplo', role:'Coordenação clínica'},{name:'Dr(a). exemplo', role:'Farmácia'},{name:'Enf. exemplo', role:'Enfermagem'} ],
+      // home
+      qVal:S.q, hasQ:!!q, noQ:!q, searchItems:searchItems, noResults:(!!q&&searchItems.length===0),
+      cats:cats, modeQuick:S.mode==='quick', modeTrain:S.mode==='training',
+      modeQuickStyle:this.segStyle(S.mode==='quick'), modeTrainStyle:this.segStyle(S.mode==='training'),
+      // list
+      catName:S.catName, listItems:listItems,
+      // result
+      result:result,
+      confirmBox:'display:flex;gap:11px;background:var(--warn-tint);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);border-radius:14px;padding:13px 14px;align-items:flex-start',
+      confirmIcon:'color:var(--warn);flex:0 0 auto;margin-top:1px;display:inline-flex',
+      adminBtnStyle:(administered? 'width:100%;background:var(--ok-tint);color:var(--ok-ink);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:13px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px':'width:100%;background:var(--surface);color:var(--ink2);border:1px solid var(--line);border-radius:13px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px'),
+      adminIcon:administered?'check-circle':'circle', adminLabel:administered?'Administrado (visual)':'Marcar como administrado',
+      // energy
+      energyDefib:energyDefib, energyCardio:energyCardio, defibLimitStr:defibMaxJ+' J',
+      // airway
+      airwayCards:airwayCards, airwayFormulas:airwayFormulas, showAirwayFormula:S.showAirwayFormula, airwayFormulaLabel:(S.showAirwayFormula?'Ocultar fórmulas':'Ver fórmula utilizada'),
+      // bolus
+      bolusRuleStr:bolusRule+' mL/kg', bolusTotalNum:(bolusTotal!=null?this.fmt(bolusTotal,0):'—'), bolusFormula:'= '+bolusRule+' mL/kg × '+(w?this.fmt(w,2)+' kg':'peso'),
+      bolusMaxVal:S.bolusMax, bolusOver:bolusOver, bolusOverAlert:bolusOverAlert, reavalAlert:reavalAlert,
+      bolusTimeLabel:(S.bolusTime?'Horário registrado: '+S.bolusTime:'Registrar horário'),
+      // training
+      training:training, trainKeypad:[['1','2','3'],['4','5','6'],['7','8','9'],[',','0','⌫']].reduce(function(a,r){return a.concat(r);},[]).map(function(ch){ return {label:ch, on:function(){ self.press(ch); }, style:self.keyStyle()}; }),
+      trainDoseFieldStyle:this.fieldStyle(S.training.field==='dose',{flexDirection:'column',alignItems:'flex-start',gap:'0'}),
+      trainVolFieldStyle:this.fieldStyle(S.training.field==='vol',{flexDirection:'column',alignItems:'flex-start',gap:'0'}),
+      trainNotChecked:!S.training.checked,
+      // settings
+      setLightSeg:this.segStyle(S.theme==='light'), setDarkSeg:this.segStyle(S.theme==='dark'),
+      protoAlert:this.makeAlert('info','',''),
+      // ds
+      swatches:swatches, safetyComponents:safetyComponents, errState:this.makeAlert('danger','',''),
+      // nav
+      navHomeStyle:this.navStyle(screen==='home'||screen==='list'||screen==='result'), navTrainStyle:this.navStyle(screen==='training'), navSetStyle:this.navStyle(screen==='settings'||screen==='ds'),
+      // toast
+      toast:S.toast, hasToast:!!S.toast,
+      // handlers
+      setLight:this.setLight, setDark:this.setDark, back:this.back, startApp:this.startApp, editPatient:this.editPatient, reset:this.reset,
+      toggleResp:this.toggleResp, toggleAirwayFormula:this.toggleAirwayFormula, setModeQuick:this.setModeQuick, setModeTrain:this.setModeTrain, toggleNoId:this.toggleNoId,
+      focusWeight:this.focusWeight, focusYears:this.focusYears, focusMonths:this.focusMonths, setName:this.setName, setQ:this.setQ, clearQ:this.clearQ, setBolusMax:this.setBolusMax,
+      calc:this.calc, useExample:this.useExample, shortcutEpi:this.shortcutEpi, shortcutDefib:this.shortcutDefib, swapPresentation:this.swapPresentation, markAdmin:this.markAdmin, registerBolus:this.registerBolus,
+      trainFocusDose:this.trainFocusDose, trainFocusVol:this.trainFocusVol, trainCheck:this.trainCheck, trainNext:this.trainNext,
+      navGoHome:this.navGoHome, navGoTrain:this.navGoTrain, navGoSet:this.navGoSet, goSettings:this.goSettings, goDS:this.goDS
+    };
+  }
+}
+</script>
+</body>
+</html>
