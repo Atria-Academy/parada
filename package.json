@@ -1,0 +1,16 @@
+{
+  "name": "calculadora-emergencia-pediatrica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo de calculadora rápida de emergência pediátrica — dados fictícios de demonstração.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test clinical/engine.test.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node build.mjs && node tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

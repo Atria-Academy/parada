@@ -42,11 +42,79 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes softpulse{0%,100%{opacity:1}50%{opacity:.5}}
   @keyframes revealIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- Toque ----------
+     Vale em qualquer tamanho: sem realce azul ao tocar, sem atraso de 300 ms e sem
+     seleção acidental de texto ao segurar um botão do teclado numérico. */
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .screens{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+  /* ---------- Mobile ----------
+     No desktop o protótipo é uma maquete: trilho lateral + moldura de celular. Num
+     celular de verdade essa moldura vira celular dentro de celular, então abaixo de
+     900px a maquete some e o app ocupa a tela inteira, respeitando as áreas seguras
+     (notch em cima, indicador de home embaixo). As regras usam !important porque o
+     template aplica estilo inline, que ganha da folha de estilo. */
+  @media (max-width:899px){
+    html,body{height:100%;overscroll-behavior-y:none}
+
+    .studio{
+      display:block !important;
+      gap:0 !important;
+      padding:0 !important;
+      min-height:100vh !important;
+      min-height:100dvh !important;
+      background:var(--phone-bg) !important;
+    }
+
+    .rail{display:none !important}
+
+    .device{
+      width:100% !important;
+      height:100vh !important;
+      height:100dvh !important;
+      border-radius:0 !important;
+      padding:0 !important;
+      background:var(--phone-bg) !important;
+      box-shadow:none !important;
+    }
+    .device-inner{
+      border-radius:0 !important;
+      padding-top:env(safe-area-inset-top) !important;
+    }
+
+    /* Barra de status e indicador de home falsos: quem desenha os dois é o sistema. */
+    .statusbar{display:none !important}
+    .homebar{
+      height:max(8px,env(safe-area-inset-bottom)) !important;
+      padding-bottom:0 !important;
+    }
+    .homebar > span{display:none !important}
+
+    .tabbar{
+      padding-bottom:max(10px,env(safe-area-inset-bottom)) !important;
+      padding-left:max(14px,env(safe-area-inset-left)) !important;
+      padding-right:max(14px,env(safe-area-inset-right)) !important;
+    }
+
+    .toast{bottom:calc(96px + env(safe-area-inset-bottom)) !important}
+
+    /* Abaixo de 16px o iOS dá zoom sozinho ao focar o campo e desalinha a tela. */
+    input,select,textarea{font-size:16px !important}
+
+    /* Alvos de toque confortáveis no teclado numérico e nos botões de ícone. */
+    .screens button{min-height:44px}
+  }
+
+  /* Telas estreitas de verdade (SE, minis): o número gigante do peso não pode vazar. */
+  @media (max-width:359px){
+    .screens{font-size:.96em}
+  }
 </style>
 </helmet>
-<div class="approot" data-theme="{{ theme }}" style="min-height:100vh;background:var(--studio);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;display:flex;justify-content:center;align-items:flex-start;gap:36px;padding:36px 28px 64px">
+<div class="approot studio" data-theme="{{ theme }}" style="min-height:100vh;background:var(--studio);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;display:flex;justify-content:center;align-items:flex-start;gap:36px;padding:36px 28px 64px">
 
-  <aside style="width:264px;position:sticky;top:36px;display:flex;flex-direction:column;gap:18px;color:var(--rail-ink)">
+  <aside class="rail" style="width:264px;position:sticky;top:36px;display:flex;flex-direction:column;gap:18px;color:var(--rail-ink)">
     <div style="display:flex;align-items:center;gap:11px">
       <span style="display:inline-flex;width:38px;height:38px;border-radius:11px;background:var(--primary);color:var(--primary-ink);align-items:center;justify-content:center"><dc-import name="Icon" icon="heart-pulse" size="21" hint-size="21px,21px"></dc-import></span>
       <div style="line-height:1.15">
@@ -80,11 +148,11 @@
     </div>
   </aside>
 
-  <div style="flex:0 0 auto">
-    <div class="approot" data-theme="{{ theme }}" style="position:relative;width:390px;height:844px;border-radius:46px;background:#05070a;padding:11px;box-shadow:0 30px 60px -20px rgba(6,14,24,.55), 0 0 0 2px rgba(255,255,255,.02)">
-      <div style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--phone-bg);display:flex;flex-direction:column">
+  <div class="device-slot" style="flex:0 0 auto">
+    <div class="approot device" data-theme="{{ theme }}" style="position:relative;width:390px;height:844px;border-radius:46px;background:#05070a;padding:11px;box-shadow:0 30px 60px -20px rgba(6,14,24,.55), 0 0 0 2px rgba(255,255,255,.02)">
+      <div class="device-inner" style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--phone-bg);display:flex;flex-direction:column">
 
-        <div style="position:relative;flex:0 0 auto;height:46px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;z-index:20">
+        <div class="statusbar" style="position:relative;flex:0 0 auto;height:46px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;z-index:20">
           <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--ink)">9:41</span>
           <div style="position:absolute;left:50%;top:8px;transform:translateX(-50%);width:118px;height:30px;background:#05070a;border-radius:16px"></div>
           <div style="display:flex;align-items:center;gap:6px;color:var(--ink)">
@@ -520,16 +588,16 @@
         </div>
 
         <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
-          <div style="flex:0 0 auto;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 14px 22px">
+          <div class="tabbar" style="flex:0 0 auto;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 14px 22px">
             <button onClick="{{ navGoHome }}" style="{{ navHomeStyle }}"><dc-import name="Icon" icon="house" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Início</span></button>
             <button onClick="{{ navGoTrain }}" style="{{ navTrainStyle }}"><dc-import name="Icon" icon="graduation-cap" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Treino</span></button>
             <button onClick="{{ navGoSet }}" style="{{ navSetStyle }}"><dc-import name="Icon" icon="sliders" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Ajustes</span></button>
           </div>
         </sc-if>
-        <sc-if value="{{ noNav }}" hint-placeholder-val="{{ true }}"><div style="flex:0 0 auto;height:9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;background:var(--phone-bg)"><span style="width:126px;height:5px;border-radius:3px;background:var(--ink);opacity:.32"></span></div></sc-if>
+        <sc-if value="{{ noNav }}" hint-placeholder-val="{{ true }}"><div class="homebar" style="flex:0 0 auto;height:9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;background:var(--phone-bg)"><span style="width:126px;height:5px;border-radius:3px;background:var(--ink);opacity:.32"></span></div></sc-if>
 
         <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--phone-bg);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:toastIn .22s ease both;z-index:30;white-space:nowrap"><dc-import name="Icon" icon="check-circle" size="17" hint-size="17px,17px"></dc-import> {{ toast }}</div>
+          <div class="toast" style="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--phone-bg);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:toastIn .22s ease both;z-index:30;white-space:nowrap"><dc-import name="Icon" icon="check-circle" size="17" hint-size="17px,17px"></dc-import> {{ toast }}</div>
         </sc-if>
 
       </div>
