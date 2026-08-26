@@ -528,6 +528,70 @@ test("bicarbonato: recomendação negativa do ANZCOR não tem dose calculável",
   );
 });
 
+test("causas reversíveis AHA: 11 itens, 6 H e 5 T, na ordem do documento", () => {
+  const rule = selectRule(db, "aha-2025-reversible-causes", "AHA_2025");
+  assert.equal(rule.therapyType, "checklist");
+  assert.deepEqual(rule.doseSteps, []);
+  assert.equal(rule.checklistItems.length, 11);
+  assert.equal(rule.checklistItems.filter((i) => i.group === "H").length, 6);
+  assert.equal(rule.checklistItems.filter((i) => i.group === "T").length, 5);
+
+  // A ordem impressa no quadro começa por Hypovolemia, não por Hypoxia.
+  assert.equal(rule.checklistItems[0].verbatim, "Hypovolemia");
+  assert.equal(rule.checklistItems[1].verbatim, "Hypoxia");
+  assert.equal(rule.checklistItems[10].verbatim, "Thrombosis, coronary");
+  assert.deepEqual(
+    rule.checklistItems.map((i) => i.order),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  );
+  // Os grupos não se intercalam: os 6 H vêm antes dos 5 T.
+  assert.deepEqual(
+    rule.checklistItems.map((i) => i.group),
+    ["H", "H", "H", "H", "H", "H", "T", "T", "T", "T", "T"]
+  );
+});
+
+test("causas reversíveis: só nomes, sem pistas nem tratamento", () => {
+  for (const [profile, id] of [
+    ["AHA_2025", "aha-2025-reversible-causes"],
+    ["ANZCOR_2026", "anzcor-2026-reversible-causes"]
+  ]) {
+    for (const item of selectRule(db, id, profile).checklistItems) {
+      assert.deepEqual(
+        Object.keys(item).sort(),
+        ["group", "order", "pt", "verbatim"].filter((k) => k in item).sort(),
+        `${id}: item com campo além de nome/ordem/grupo`
+      );
+      assert.ok(item.verbatim.length > 0 && item.pt.length > 0, `${id}: nome vazio`);
+    }
+  }
+});
+
+test("causas reversíveis: as listas AHA e ANZCOR não foram fundidas", () => {
+  const aha = selectRule(db, "aha-2025-reversible-causes", "AHA_2025");
+  const anzcor = selectRule(db, "anzcor-2026-reversible-causes", "ANZCOR_2026");
+
+  assert.equal(aha.checklistItems.length, 11);
+  assert.equal(anzcor.checklistItems.length, 10);
+
+  const nomes = (r) => r.checklistItems.map((i) => i.verbatim.toLowerCase());
+  // Itens que existem só de um lado — a prova de que nenhuma lista completou a outra.
+  assert.ok(nomes(aha).some((n) => n.includes("hypoglycemia")));
+  assert.ok(!nomes(anzcor).some((n) => n.includes("hypoglyc")));
+  assert.ok(nomes(anzcor).some((n) => n.includes("hypocalcaemia")));
+  assert.ok(!nomes(aha).some((n) => n.includes("hypocalc")));
+  assert.ok(nomes(anzcor).some((n) => n.includes("hyperthermia")));
+  assert.ok(!nomes(aha).some((n) => n.includes("hyperthermia")));
+
+  for (const r of [aha, anzcor]) {
+    assert.ok(r.conflictFlags.includes("conflict-reversible-causes-list"), `${r.id}`);
+  }
+  assert.throws(
+    () => selectRule(db, "aha-2025-reversible-causes", "ANZCOR_2026"),
+    ProfileIsolationError
+  );
+});
+
 test("via aérea: só a fórmula do tubo sem cuff tem fórmula declarada", () => {
   const rule = selectRule(db, "credd-airway-equipment", "INSTITUCIONAL_DRAFT");
   const porItem = Object.fromEntries(rule.equipmentFormulas.map((f) => [f.item, f]));

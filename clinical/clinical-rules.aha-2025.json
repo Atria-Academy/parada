@@ -228,6 +228,51 @@
       "conflictFlags": ["conflict-defibrillation-initial-energy"]
     },
     {
+      "id": "aha-2025-reversible-causes",
+      "profile": "AHA_2025",
+      "name": "Causas reversíveis — 6 H e 5 T",
+      "indication": "Parada cardiorrespiratória: causas a procurar e tratar durante a reanimação",
+      "clinicalContext": ["cardiac-arrest", "vf-pvt", "asystole-pea", "checklist"],
+      "therapyType": "checklist",
+      "doseSteps": [],
+      "checklistItems": [
+        { "order": 1, "group": "H", "verbatim": "Hypovolemia", "pt": "Hipovolemia" },
+        { "order": 2, "group": "H", "verbatim": "Hypoxia", "pt": "Hipóxia" },
+        { "order": 3, "group": "H", "verbatim": "Hydrogen ion (acidosis)", "pt": "H⁺ (acidose)" },
+        { "order": 4, "group": "H", "verbatim": "Hypoglycemia", "pt": "Hipoglicemia" },
+        { "order": 5, "group": "H", "verbatim": "Hypo-/hyperkalemia", "pt": "Hipo/hipercalemia" },
+        { "order": 6, "group": "H", "verbatim": "Hypothermia", "pt": "Hipotermia" },
+        { "order": 7, "group": "T", "verbatim": "Tension pneumothorax", "pt": "Pneumotórax hipertensivo" },
+        { "order": 8, "group": "T", "verbatim": "Tamponade, cardiac", "pt": "Tamponamento cardíaco" },
+        { "order": 9, "group": "T", "verbatim": "Toxins", "pt": "Toxinas" },
+        { "order": 10, "group": "T", "verbatim": "Thrombosis, pulmonary", "pt": "Trombose pulmonar" },
+        { "order": 11, "group": "T", "verbatim": "Thrombosis, coronary", "pt": "Trombose coronariana" }
+      ],
+      "checklistNote": "A ordem é a do documento. Os nomes em português são tradução direta dos itens, sem acrescentar pistas, tratamento ou priorização — o quadro da AHA lista apenas os nomes.",
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "American Heart Association / American Academy of Pediatrics",
+          "documentTitle": "Pediatric Cardiac Arrest Algorithm",
+          "documentFile": "01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf",
+          "publicationYear": 2025,
+          "protocolProfile": "AHA_2025",
+          "page": 1,
+          "section": "Reversible Causes",
+          "extractedTextSummary": "Reversible Causes: Hypovolemia; Hypoxia; Hydrogen ion (acidosis); Hypoglycemia; Hypo-/hyperkalemia; Hypothermia; Tension pneumothorax; Tamponade, cardiac; Toxins; Thrombosis, pulmonary; Thrombosis, coronary. O quadro traz apenas os nomes, sem pistas nem tratamento.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-reversible-causes-list"]
+    },
+    {
       "id": "aha-2025-epinephrine-bradycardia",
       "profile": "AHA_2025",
       "name": "Epinephrine — bradicardia com pulso",

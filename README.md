@@ -104,14 +104,14 @@ está na seção 11 do relatório de conflitos.
 
 ```
 clinical-source-inventory.json        os 10 documentos, escopo e o que cada um gerou
-clinical-rule-conflicts.md            11 divergências, nenhuma resolvida por média
-clinical-rules.aha-2025.json          8 regras (draft)
-clinical-rules.anzcor-2026.json       11 regras (draft)
+clinical-rule-conflicts.md            12 divergências, nenhuma resolvida por média
+clinical-rules.aha-2025.json          9 regras (draft)
+clinical-rules.anzcor-2026.json       12 regras (draft)
 clinical-rules.institutional-draft.json  14 regras (pending_review)
 clinical-rule-review-checklist.md     caminho até approved, com assinaturas
 schema.ts                             o modelo de dados
 engine.mjs                            cálculo de dose/volume/energia e seleção por perfil
-engine.test.mjs                       40 testes
+engine.test.mjs                       43 testes
 ```
 
 Duas garantias que o motor sustenta e os testes cobrem:

@@ -239,7 +239,30 @@ Table 3 do CREDD com atribuição, ou a instituição documenta a própria fonte
 
 ---
 
-## 11. Divergências entre o protótipo atual e as fontes
+## 11. Causas reversíveis — listas diferentes com nomes parecidos
+
+**ID:** `conflict-reversible-causes-list` · **Status:** `SEPARAR_POR_PERFIL`
+
+| | AHA 2025 | ANZCOR 2026 |
+|---|---|---|
+| Nome | "Reversible Causes" | "4Hs and 4Ts" |
+| Itens | **11** (6 H + 5 T) | **10**, apesar do nome sugerir 8 |
+| Onde | doc 01, p. 1, quadro do algoritmo | doc 06, p. 32, §14.2, em texto corrido |
+
+Os conjuntos não coincidem. Só o ANZCOR cita **hipertermia**, **hipocalcemia** e
+**embolia gasosa**; só a AHA cita **hipoglicemia**, **trombose coronariana** e separa
+**trombose pulmonar** de embolia. A AHA fala em hipo/hiper**calemia**, o ANZCOR só em
+hiper**potassemia**. E o ANZCOR chama o conjunto de "4Hs and 4Ts" mas enumera dez itens
+— o nome não fecha com a própria lista.
+
+Nenhuma das duas foi corrigida, completada com a outra nem reordenada. O aplicativo
+exibe hoje a lista da AHA (6 H e 5 T), que é a do perfil `AHA_2025`.
+
+**Implementado como:** `aha-2025-reversible-causes` e `anzcor-2026-reversible-causes`.
+
+---
+
+## 12. Divergências entre o protótipo atual e as fontes
 
 **Status:** `BLOQUEIA_PUBLICACAO` para toda linha marcada ❌
 
@@ -289,5 +312,6 @@ pode sobreviver a uma revisão, mesmo em um protótipo rotulado como fictício.
 | `conflict-epinephrine-dose-unit` | NAO_E_DIVERGENCIA | `aha-2025-epinephrine-cardiac-arrest`, `anzcor-2026-adrenaline-cardiac-arrest` |
 | `conflict-anzcor-epinephrine-interval` | BLOQUEIA_PUBLICACAO | `anzcor-2026-adrenaline-cardiac-arrest` |
 | `conflict-airway-formulas-vs-prototype` | BLOQUEIA_PUBLICACAO | `credd-airway-equipment` |
+| `conflict-reversible-causes-list` | SEPARAR_POR_PERFIL | `aha-2025-reversible-causes`, `anzcor-2026-reversible-causes` |
 
 Nenhuma regra deste pacote está com `protocolStatus: "approved"`.

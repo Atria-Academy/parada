@@ -385,8 +385,22 @@
                 <div style="{{ al.box }}"><span style="{{ al.iconWrap }}"><dc-import name="Icon" icon="{{ al.iconName }}" size="18" hint-size="18px,18px"></dc-import></span><div style="min-width:0"><div style="{{ al.titleStyle }}">{{ al.title }}</div><div style="{{ al.msgStyle }}">{{ al.msg }}</div></div></div>
               </sc-for>
 
-              <button onClick="{{ markAdmin }}" style="{{ adminBtnStyle }}"><dc-import name="Icon" icon="{{ adminIcon }}" size="17" hint-size="17px,17px"></dc-import> {{ adminLabel }}</button>
-              <div style="font-size:11px;color:var(--ink3);text-align:center;line-height:1.4;margin-top:-4px">Ação apenas visual — não administra nem registra em prontuário.</div>
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow)">
+                <sc-if value="{{ hasAdmin }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap">
+                    <span style="{{ adminBadge }}"><dc-import name="Icon" icon="check-circle" size="14" hint-size="14px,14px"></dc-import> {{ adminCountLabel }}</span>
+                    <span style="font-size:11.5px;color:var(--ink3)">{{ adminLastStamp }}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasAdminInterval }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink2)"><dc-import name="Icon" icon="repeat" size="13" hint-size="13px,13px"></dc-import> {{ adminIntervalHint }}</div>
+                </sc-if>
+                <button onClick="{{ markAdmin }}" style="{{ adminBtnStyle }}"><dc-import name="Icon" icon="{{ adminIcon }}" size="17" hint-size="17px,17px"></dc-import> {{ adminLabel }}</button>
+                <sc-if value="{{ hasAdmin }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ undoAdmin }}" style="{{ undoBtn }}"><dc-import name="Icon" icon="x" size="13" hint-size="13px,13px"></dc-import> Desfazer último registro</button>
+                </sc-if>
+              </div>
+              <div style="font-size:11px;color:var(--ink3);text-align:center;line-height:1.4;margin-top:-4px">Contagem apenas visual — não administra nem registra em prontuário.</div>
             </div>
           </sc-if>
 
@@ -585,11 +599,104 @@
             </div>
           </sc-if>
 
+          <sc-if value="{{ isArrest }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ screenPadNav }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div><div style="font-size:20px;font-weight:700;letter-spacing:-.3px">Parada</div><div style="font-size:12.5px;color:var(--ink3)">Cronômetro, registro e causas reversíveis</div></div>
+                <div style="{{ chipMini }}"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px">{{ weightStr }}</span></div>
+              </div>
+
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                  <span style="{{ timerDigitStyle }}">{{ timerLabel }}</span>
+                  <sc-if value="{{ timerStarted }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12px;font-weight:700;color:var(--primary-tint-ink);background:var(--primary-tint);padding:4px 11px;border-radius:20px;flex:0 0 auto">{{ cycleLabel }}</span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ timerStarted }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="height:6px;border-radius:4px;background:var(--surface2);overflow:hidden"><span style="display:block;height:100%;background:var(--primary);width:{{ cyclePct }}"></span></div>
+                    <div style="font-size:11.5px;color:var(--ink3);margin-top:7px">{{ cycleHint }}</div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ timerIdle }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12px;color:var(--ink3);line-height:1.45">O cronômetro marca o tempo desde o início da parada e carimba cada administração registrada.</div>
+                </sc-if>
+                <div style="display:flex;gap:9px">
+                  <button onClick="{{ timerToggle }}" style="{{ timerBtnStyle }}"><dc-import name="Icon" icon="clock" size="18" hint-size="18px,18px"></dc-import> {{ timerBtnLabel }}</button>
+                  <sc-if value="{{ timerStarted }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ timerReset }}" style="{{ timerResetStyle }}"><dc-import name="Icon" icon="rotate-cw" size="16" hint-size="16px,16px"></dc-import> {{ timerResetLabel }}</button>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                  <span style="color:var(--ink3);display:inline-flex;flex:0 0 auto"><dc-import name="Icon" icon="search" size="17" hint-size="17px,17px"></dc-import></span>
+                  <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:var(--ink);line-height:1.2">Causas reversíveis</div><div style="font-size:11.5px;color:var(--ink3)">{{ htProgress }}</div></div>
+                </div>
+                <sc-if value="{{ htHasAny }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ resetHT }}" style="{{ iconBtnSm }}"><dc-import name="Icon" icon="rotate-cw" size="14" hint-size="14px,14px"></dc-import></button>
+                </sc-if>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Os 6 H</div>
+                <sc-for list="{{ htH }}" as="c" hint-placeholder-count="6">
+                  <button onClick="{{ c.on }}" style="{{ c.style }}"><span style="display:inline-flex;flex:0 0 auto;color:{{ c.iconColor }}"><dc-import name="Icon" icon="{{ c.icon }}" size="18" hint-size="18px,18px"></dc-import></span>{{ c.name }}</button>
+                </sc-for>
+                <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-top:7px">Os 5 T</div>
+                <sc-for list="{{ htT }}" as="c" hint-placeholder-count="5">
+                  <button onClick="{{ c.on }}" style="{{ c.style }}"><span style="display:inline-flex;flex:0 0 auto;color:{{ c.iconColor }}"><dc-import name="Icon" icon="{{ c.icon }}" size="18" hint-size="18px,18px"></dc-import></span>{{ c.name }}</button>
+                </sc-for>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:9px;margin-top:4px">
+                <span style="color:var(--ink3);display:inline-flex;flex:0 0 auto"><dc-import name="Icon" icon="syringe" size="17" hint-size="17px,17px"></dc-import></span>
+                <div style="font-size:14px;font-weight:700;color:var(--ink)">Registro de administrações</div>
+              </div>
+
+              <sc-if value="{{ noLog }}" hint-placeholder-val="{{ true }}">
+                <div style="background:var(--surface2);border:1px dashed var(--line);border-radius:13px;padding:18px 16px;text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.5">Nada registrado ainda. Abra um medicamento e toque em <b style="color:var(--ink2)">Registrar administração</b>.</div>
+              </sc-if>
+
+              <sc-if value="{{ hasLog }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;flex-wrap:wrap;gap:7px">
+                    <sc-for list="{{ logCounts }}" as="c" hint-placeholder-count="2">
+                      <span style="{{ adminBadge }}">{{ c.name }} · {{ c.label }}</span>
+                    </sc-for>
+                  </div>
+                  <div style="background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden">
+                    <sc-for list="{{ logRows }}" as="r" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line2)">
+                        <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--primary-tint-ink);flex:0 0 auto;min-width:50px">{{ r.stamp }}</span>
+                        <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--ink)">{{ r.name }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink3)">{{ r.doseStr }} · {{ r.volStr }}</div></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div style="font-size:11px;color:var(--ink3);line-height:1.45;display:flex;gap:7px;align-items:flex-start"><span style="flex:0 0 auto;margin-top:1px;display:inline-flex"><dc-import name="Icon" icon="info" size="13" hint-size="13px,13px"></dc-import></span> Lista do algoritmo de parada pediátrica da AHA 2025 (6 H e 5 T). Memorização e registro visual, mantidos apenas nesta sessão — não administra medicamento nem escreve em prontuário.</div>
+            </div>
+          </sc-if>
+
         </div>
+
+        <sc-if value="{{ timerBarVisible }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ navGoArrest }}" style="flex:0 0 auto;display:flex;align-items:center;gap:10px;width:100%;background:var(--ink);color:var(--phone-bg);border:none;padding:10px 16px;cursor:pointer;text-align:left">
+            <span style="display:inline-flex;opacity:.8;flex:0 0 auto"><dc-import name="Icon" icon="clock" size="15" hint-size="15px,15px"></dc-import></span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;letter-spacing:-.3px">{{ timerLabel }}</span>
+            <span style="font-size:11.5px;opacity:.7">{{ cycleLabel }}</span>
+            <span style="margin-left:auto;font-size:11.5px;font-weight:600;opacity:.85;display:inline-flex;align-items:center;gap:4px">Parada<dc-import name="Icon" icon="chevron-right" size="14" hint-size="14px,14px"></dc-import></span>
+          </button>
+        </sc-if>
 
         <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
           <div class="tabbar" style="flex:0 0 auto;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 14px 22px">
             <button onClick="{{ navGoHome }}" style="{{ navHomeStyle }}"><dc-import name="Icon" icon="house" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Início</span></button>
+            <button onClick="{{ navGoArrest }}" style="{{ navArrestStyle }}"><dc-import name="Icon" icon="clock" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Parada</span></button>
             <button onClick="{{ navGoTrain }}" style="{{ navTrainStyle }}"><dc-import name="Icon" icon="graduation-cap" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Treino</span></button>
             <button onClick="{{ navGoSet }}" style="{{ navSetStyle }}"><dc-import name="Icon" icon="sliders" size="21" hint-size="21px,21px"></dc-import><span style="font-size:10.5px;font-weight:600">Ajustes</span></button>
           </div>
@@ -616,10 +723,33 @@ class Component extends DCLogic {
     toast:null, loading:false,
     showResp:false, showAirwayFormula:false,
     bolusMax:'500', bolusTime:null,
-    administered:{},
     training:{ idx:0, dose:'', vol:'', field:'dose', checked:false },
-    presIdx:0
+    presIdx:0,
+    // Cronômetro da parada. acc guarda o que já passou nas voltas anteriores;
+    // startedAt marca o início da volta atual. O elapsed é a soma dos dois.
+    timer:{ running:false, startedAt:null, acc:0 },
+    now:Date.now(),
+    adminLog:[],        // [{drugId, name, doseStr, volStr, at, t}] em ordem cronológica
+    htChecked:{},       // causas reversíveis já consideradas
+    confirmReset:false
   };
+
+  // Causas reversíveis, transcritas do quadro "Reversible Causes" do
+  // 01_AHA_2025_Pediatric_Cardiac_Arrest_Algorithm.pdf (p. 1), na ordem do documento.
+  // Só os nomes, de propósito: é lista de memorização para o aluno percorrer.
+  reversibleCauses = [
+    {id:'hipovolemia',        group:'H', name:'Hipovolemia',              en:'Hypovolemia'},
+    {id:'hipoxia',            group:'H', name:'Hipóxia',                  en:'Hypoxia'},
+    {id:'hidrogenio',         group:'H', name:'H⁺ (acidose)',        en:'Hydrogen ion (acidosis)'},
+    {id:'hipoglicemia',       group:'H', name:'Hipoglicemia',             en:'Hypoglycemia'},
+    {id:'potassio',           group:'H', name:'Hipo/hipercalemia',        en:'Hypo-/hyperkalemia'},
+    {id:'hipotermia',         group:'H', name:'Hipotermia',               en:'Hypothermia'},
+    {id:'pneumotorax',        group:'T', name:'Pneumotórax hipertensivo', en:'Tension pneumothorax'},
+    {id:'tamponamento',       group:'T', name:'Tamponamento cardíaco',    en:'Tamponade, cardiac'},
+    {id:'toxinas',            group:'T', name:'Toxinas',                  en:'Toxins'},
+    {id:'trombose-pulmonar',  group:'T', name:'Trombose pulmonar',        en:'Thrombosis, pulmonary'},
+    {id:'trombose-coronaria', group:'T', name:'Trombose coronariana',     en:'Thrombosis, coronary'}
+  ];
 
   cats = [
     {id:'parada', name:'Parada e arritmias', icon:'heart-pulse', desc:'RCP, adrenalina, antiarrítmicos'},
@@ -683,7 +813,14 @@ class Component extends DCLogic {
   goDS = ()=> this.go('ds');
   startApp = ()=> this.go('patient');
   editPatient = ()=> this.go('patient');
-  reset = ()=> this.setState({patient:{name:'',years:'',months:'',weight:'',noId:false}, screen:'safety', drugId:'adrenalina', activeField:'weight'});
+  // Paciente novo é parada nova: zera cronômetro, registro e checklist junto.
+  reset = ()=>{
+    var self=this;
+    clearInterval(this._tick);
+    this.setState({patient:{name:'',years:'',months:'',weight:'',noId:false}, screen:'safety', drugId:'adrenalina', activeField:'weight',
+      timer:{running:false,startedAt:null,acc:0}, adminLog:[], htChecked:{}, confirmReset:false},
+      function(){ self._syncTick(); });
+  };
 
   setLight = ()=> this.setState({theme:'light'});
   setDark = ()=> this.setState({theme:'dark'});
@@ -720,7 +857,76 @@ class Component extends DCLogic {
   shortcutEpi = ()=> this.setState({drugId:'adrenalina', screen:'result', prevScreen:'home'});
   shortcutDefib = ()=> this.setState({screen:'energy', prevScreen:'home'});
   swapPresentation = ()=> this.showToast('Selecione a apresentação disponível');
-  markAdmin = ()=>{ var a=Object.assign({},this.state.administered); a[this.state.drugId]=!a[this.state.drugId]; this.setState({administered:a}); this.showToast(a[this.state.drugId]?'Marcado como administrado (visual)':'Marcação removida'); };
+  // ---- Cronômetro da parada -------------------------------------------------
+  // elapsed lê Date.now() direto; state.now serve só para forçar o re-render.
+  elapsedMs(){ var t=this.state.timer; return t.acc + (t.running && t.startedAt ? (Date.now()-t.startedAt) : 0); }
+  clock(ms){
+    if(ms==null||!isFinite(ms)||ms<0) ms=0;
+    var s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60;
+    var p=function(n){ return (n<10?'0':'')+n; };
+    return h>0 ? h+':'+p(m)+':'+p(ss) : m+':'+p(ss);
+  }
+  _syncTick(){
+    clearInterval(this._tick);
+    if(this.state.timer.running){
+      var self=this;
+      this._tick=setInterval(function(){ self.setState({now:Date.now()}); }, 500);
+    }
+  }
+  componentDidMount(){ this._syncTick(); }
+  componentWillUnmount(){ clearInterval(this._tick); clearTimeout(this._t); clearTimeout(this._tt); clearTimeout(this._resetT); }
+
+  timerToggle = ()=>{
+    var self=this, t=this.state.timer;
+    var next = t.running
+      ? {running:false, startedAt:null, acc:t.acc+(Date.now()-t.startedAt)}
+      : {running:true,  startedAt:Date.now(), acc:t.acc};
+    this.setState({timer:next, now:Date.now()}, function(){ self._syncTick(); });
+  };
+  timerReset = ()=>{
+    var self=this;
+    // Reiniciar apaga cronômetro, registro e checklist — pede confirmação antes.
+    if(!this.state.confirmReset){
+      this.setState({confirmReset:true});
+      clearTimeout(this._resetT);
+      this._resetT=setTimeout(function(){ self.setState({confirmReset:false}); }, 4000);
+      return;
+    }
+    clearTimeout(this._resetT);
+    this.setState({timer:{running:false,startedAt:null,acc:0}, adminLog:[], htChecked:{}, confirmReset:false, now:Date.now()},
+      function(){ self._syncTick(); });
+    this.showToast('Parada reiniciada');
+  };
+
+  // ---- Registro de administrações ------------------------------------------
+  adminCount(id){ var n=0, l=this.state.adminLog; for(var i=0;i<l.length;i++) if(l[i].drugId===id) n++; return n; }
+  lastAdmin(id){ var l=this.state.adminLog; for(var i=l.length-1;i>=0;i--) if(l[i].drugId===id) return l[i]; return null; }
+
+  markAdmin = ()=>{
+    var d=this.drug(this.state.drugId); if(!d) return;
+    var item=this.computeItem(d);
+    var started=this.state.timer.running || this.state.timer.acc>0;
+    var entry={ drugId:d.id, name:d.name, doseStr:item.doseStr, volStr:item.volStr,
+                at:Date.now(), t: started? this.elapsedMs() : null };
+    this.setState({adminLog:this.state.adminLog.concat([entry])});
+    var n=this.adminCount(d.id)+1;
+    this.showToast(n+'ª administração' + (entry.t!=null ? ' · ' + this.clock(entry.t) : ''));
+  };
+  undoAdmin = ()=>{
+    var id=this.state.drugId, l=this.state.adminLog.slice();
+    for(var i=l.length-1;i>=0;i--){
+      if(l[i].drugId===id){ l.splice(i,1); this.setState({adminLog:l}); this.showToast('Último registro desfeito'); return; }
+    }
+  };
+
+  // ---- Causas reversíveis ---------------------------------------------------
+  toggleHT = (id)=>{
+    var h=Object.assign({},this.state.htChecked);
+    if(h[id]) delete h[id]; else h[id]=true;
+    this.setState({htChecked:h});
+  };
+  resetHT = ()=> this.setState({htChecked:{}});
+  goParada = ()=> this.go('arrest');
   registerBolus = ()=>{ var d=new Date(); var hh=('0'+d.getHours()).slice(-2); var mm=('0'+d.getMinutes()).slice(-2); this.setState({bolusTime:hh+':'+mm}); this.showToast('Horário registrado '+hh+':'+mm); };
   showToast = (m)=>{ this.setState({toast:m}); clearTimeout(this._tt); var self=this; this._tt=setTimeout(function(){ self.setState({toast:null}); }, 1900); };
 
@@ -777,7 +983,11 @@ class Component extends DCLogic {
       var details=[ {icon:'pill',label:'Apresentação',value:rd.presentation}, {icon:'droplet',label:'Diluição',value:rd.dilution||'—'}, {icon:'route',label:'Via',value:rd.route}, {icon:'syringe',label:'Administração',value:rd.admin}, {icon:'repeat',label:'Intervalo',value:(rd.doses[0].interval&&rd.doses[0].interval!=='—')?rd.doses[0].interval:'Dose única / conforme protocolo'}, {icon:'sliders',label:'Dose máxima',value:(rd.doses[0].max!=null?this.fmt(rd.doses[0].max,2)+' '+rd.doses[0].unit:'Não definida')} ];
       result={ name:rd.name, indication:rd.indication, doses:doses, alerts:alerts, details:details };
     }
-    var administered=!!S.administered[S.drugId];
+    var adminN=this.adminCount(S.drugId);
+    var adminLast=this.lastAdmin(S.drugId);
+    var administered=adminN>0;
+    var sinceLast = adminLast ? this.clock(Date.now()-adminLast.at) : null;
+    var ordinal=function(n){ return n+'ª'; };
 
     // energy
     var energyDefib=[ {step:'1º choque',formula:'2 J/kg',valStr:(w?Math.round(2*w)+' J':'—')},{step:'2º choque',formula:'4 J/kg',valStr:(w?Math.round(4*w)+' J':'—')},{step:'Subsequentes',formula:'4–10 J/kg',valStr:(w?Math.round(4*w)+'–'+Math.min(Math.round(10*w),defibMaxJ)+' J':'—')} ];
@@ -835,7 +1045,49 @@ class Component extends DCLogic {
     var swatches=[ {name:'Primária',value:'var(--primary)'},{name:'Superfície',value:'var(--surface)'},{name:'Tinta',value:'var(--ink)'},{name:'Linha',value:'var(--line)'},{name:'OK',value:'var(--ok)'},{name:'Alerta',value:'var(--warn)'},{name:'Crítico',value:'var(--danger)'},{name:'Fundo',value:'var(--phone-bg)'} ];
     var safetyComponents=[ this.makeAlert('warn','Dose máxima atingida','O cálculo foi limitado à dose máxima da apresentação.'), this.makeAlert('info','Dose mínima aplicada','Ajustada para a dose mínima recomendada.'), this.makeAlert('danger','Concentração diferente da padrão','Confirme — a concentração selecionada difere do padrão.'), this.makeAlert('danger','Unidade incompatível','Verifique a unidade (mg × mL × mcg) antes de administrar.') ];
 
-    var showNav = ['home','list','airway','energy','bolus','training','settings'].indexOf(screen)>=0;
+    var showNav = ['home','list','airway','energy','bolus','training','settings','arrest'].indexOf(screen)>=0;
+
+    // ---- cronômetro da parada ----
+    var elapsed=this.elapsedMs();
+    var timerRunning=S.timer.running;
+    var timerStarted=timerRunning||S.timer.acc>0;
+    var CYCLE=120000; // "CPR for 2 min" — o algoritmo AHA repete o ciclo de 2 minutos
+    var cycleN=Math.floor(elapsed/CYCLE)+1;
+    var cycleMs=elapsed%CYCLE;
+    var cyclePct=Math.round((cycleMs/CYCLE)*100);
+
+    // ---- causas reversíveis (6 H e 5 T) ----
+    var htRows=this.reversibleCauses.map(function(c){
+      var on=!!S.htChecked[c.id];
+      return { id:c.id, name:c.name, group:c.group, checked:on,
+        icon: on?'check-circle':'circle',
+        style: 'display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;cursor:pointer;font-size:13.5px;font-weight:'+(on?600:500)+';'
+             + 'background:'+(on?'var(--ok-tint)':'var(--card)')+';'
+             + 'border:1px solid '+(on?'color-mix(in srgb,var(--ok) 38%,transparent)':'var(--line)')+';'
+             + 'color:'+(on?'var(--ok-ink)':'var(--ink)')+';'
+             + (on?'text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ok-ink) 45%,transparent);':''),
+        iconColor: on?'var(--ok)':'var(--ink3)',
+        on:function(){ self.toggleHT(c.id); } };
+    });
+    var htDone=htRows.filter(function(r){return r.checked;}).length;
+
+    // ---- registro de administrações ----
+    var logRows=S.adminLog.slice().reverse().map(function(e,i){
+      var d=new Date(e.at);
+      var hh=('0'+d.getHours()).slice(-2), mm=('0'+d.getMinutes()).slice(-2);
+      return { name:e.name, doseStr:e.doseStr, volStr:e.volStr,
+               stamp: e.t!=null ? self.clock(e.t) : hh+':'+mm,
+               stampLabel: e.t!=null ? 'cronômetro' : 'relógio' };
+    });
+    var logCounts=(function(){
+      var order=[], seen={};
+      for(var i=0;i<S.adminLog.length;i++){
+        var e=S.adminLog[i];
+        if(!seen[e.drugId]){ seen[e.drugId]={id:e.drugId,name:e.name,n:0}; order.push(seen[e.drugId]); }
+        seen[e.drugId].n++;
+      }
+      return order.map(function(x){ return {name:x.name, n:x.n, label:x.n+(x.n===1?' dose':' doses')}; });
+    })();
 
     return {
       theme:S.theme,
@@ -847,7 +1099,7 @@ class Component extends DCLogic {
       headerRow:'display:flex;align-items:center;gap:10px',
       weightStr:weightStr, ageStr:ageStr,
       // rail
-      jumpList:[ {label:'Segurança',icon:'shield',screen:'safety'},{label:'Paciente',icon:'user',screen:'patient'},{label:'Início',icon:'house',screen:'home'},{label:'Lista de fármacos',icon:'pill',screen:'list'},{label:'Resultado',icon:'droplet',screen:'result'},{label:'Bolus de volume',icon:'droplet',screen:'bolus'},{label:'Energia elétrica',icon:'zap',screen:'energy'},{label:'Via aérea',icon:'wind',screen:'airway'},{label:'Modo treino',icon:'graduation-cap',screen:'training'},{label:'Configurações',icon:'sliders',screen:'settings'},{label:'Design system',icon:'circle-dot',screen:'ds'} ].map(function(j){ return {label:j.label,icon:j.icon, style:self.railJump(screen===j.screen), on:function(){ self.setState({screen:j.screen, prevScreen:S.screen}); }}; }),
+      jumpList:[ {label:'Segurança',icon:'shield',screen:'safety'},{label:'Paciente',icon:'user',screen:'patient'},{label:'Início',icon:'house',screen:'home'},{label:'Parada (cronômetro)',icon:'clock',screen:'arrest'},{label:'Lista de fármacos',icon:'pill',screen:'list'},{label:'Resultado',icon:'droplet',screen:'result'},{label:'Bolus de volume',icon:'droplet',screen:'bolus'},{label:'Energia elétrica',icon:'zap',screen:'energy'},{label:'Via aérea',icon:'wind',screen:'airway'},{label:'Modo treino',icon:'graduation-cap',screen:'training'},{label:'Configurações',icon:'sliders',screen:'settings'},{label:'Design system',icon:'circle-dot',screen:'ds'} ].map(function(j){ return {label:j.label,icon:j.icon, style:self.railJump(screen===j.screen), on:function(){ self.setState({screen:j.screen, prevScreen:S.screen}); }}; }),
       lightBtnStyle:this.railThemeBtn(S.theme==='light'), darkBtnStyle:this.railThemeBtn(S.theme==='dark'),
       // buttons/styles
       btnPrimary:'width:100%;background:var(--primary);color:var(--primary-ink);border:none;border-radius:14px;padding:16px;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px',
@@ -884,8 +1136,15 @@ class Component extends DCLogic {
       result:result,
       confirmBox:'display:flex;gap:11px;background:var(--warn-tint);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);border-radius:14px;padding:13px 14px;align-items:flex-start',
       confirmIcon:'color:var(--warn);flex:0 0 auto;margin-top:1px;display:inline-flex',
-      adminBtnStyle:(administered? 'width:100%;background:var(--ok-tint);color:var(--ok-ink);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:13px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px':'width:100%;background:var(--surface);color:var(--ink2);border:1px solid var(--line);border-radius:13px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px'),
-      adminIcon:administered?'check-circle':'circle', adminLabel:administered?'Administrado (visual)':'Marcar como administrado',
+      adminBtnStyle:'width:100%;background:var(--primary);color:var(--primary-ink);border:none;border-radius:13px;padding:14px;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px',
+      adminIcon:'plus', adminLabel:administered?'Registrar '+ordinal(adminN+1)+' administração':'Registrar administração',
+      hasAdmin:administered, adminN:adminN, adminNLabel:ordinal(adminN),
+      adminCountLabel: adminN===1 ? '1 dose registrada' : adminN+' doses registradas',
+      adminLastStamp: adminLast ? (adminLast.t!=null ? 'aos '+this.clock(adminLast.t)+' de parada' : 'há '+sinceLast) : '',
+      adminIntervalHint: (rd && rd.doses[0] && rd.doses[0].interval && rd.doses[0].interval!=='—') ? rd.doses[0].interval : '',
+      hasAdminInterval: !!(rd && rd.doses[0] && rd.doses[0].interval && rd.doses[0].interval!=='—'),
+      undoBtn:'display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink3);font-size:12.5px;font-weight:600;padding:8px;cursor:pointer;align-self:center',
+      adminBadge:'display:inline-flex;align-items:center;gap:6px;background:var(--ok-tint);color:var(--ok-ink);border:1px solid color-mix(in srgb,var(--ok) 36%,transparent);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700',
       // energy
       energyDefib:energyDefib, energyCardio:energyCardio, defibLimitStr:defibMaxJ+' J',
       // airway
@@ -905,7 +1164,28 @@ class Component extends DCLogic {
       // ds
       swatches:swatches, safetyComponents:safetyComponents, errState:this.makeAlert('danger','',''),
       // nav
-      navHomeStyle:this.navStyle(screen==='home'||screen==='list'||screen==='result'), navTrainStyle:this.navStyle(screen==='training'), navSetStyle:this.navStyle(screen==='settings'||screen==='ds'),
+      navHomeStyle:this.navStyle(screen==='home'||screen==='list'||screen==='result'), navArrestStyle:this.navStyle(screen==='arrest'), navTrainStyle:this.navStyle(screen==='training'), navSetStyle:this.navStyle(screen==='settings'||screen==='ds'),
+      // ---- tela e barra da parada ----
+      isArrest:screen==='arrest',
+      timerLabel:this.clock(elapsed), timerRunning:timerRunning, timerPaused:!timerRunning, timerStarted:timerStarted, timerIdle:!timerStarted,
+      timerBarVisible: timerStarted && screen!=='arrest' && screen!=='safety',
+      timerBtnLabel: timerRunning? 'Pausar' : (timerStarted? 'Retomar' : 'Iniciar'),
+      timerBtnIcon: timerRunning? 'minus' : 'plus',
+      timerBtnStyle: 'display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;'
+        + (timerRunning? 'background:var(--surface2);color:var(--ink);border:1px solid var(--line)' : 'background:var(--primary);color:var(--primary-ink)'),
+      timerResetStyle: 'display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;padding:14px 16px;font-size:13.5px;font-weight:600;cursor:pointer;flex:0 0 auto;'
+        + (S.confirmReset? 'background:var(--danger);color:#fff;border:none' : 'background:var(--surface);color:var(--ink2);border:1px solid var(--line)'),
+      timerResetLabel: S.confirmReset? 'Confirmar' : 'Reiniciar',
+      cycleLabel:'Ciclo '+cycleN, cyclePct:cyclePct+'%',
+      cycleHint:'RCP de 2 min · '+this.clock(CYCLE-cycleMs)+' para o próximo',
+      timerDigitStyle:'font-family:\'IBM Plex Mono\',monospace;font-size:60px;font-weight:700;letter-spacing:-2px;line-height:1;color:'+(timerRunning?'var(--ink)':'var(--ink3)'),
+      // ---- causas reversíveis ----
+      htH:htRows.filter(function(r){return r.group==='H';}),
+      htT:htRows.filter(function(r){return r.group==='T';}),
+      htProgress:htDone+' de '+htRows.length+' consideradas',
+      htHasAny:htDone>0,
+      // ---- registro ----
+      logRows:logRows, hasLog:logRows.length>0, noLog:logRows.length===0, logCounts:logCounts,
       // toast
       toast:S.toast, hasToast:!!S.toast,
       // handlers
@@ -914,7 +1194,8 @@ class Component extends DCLogic {
       focusWeight:this.focusWeight, focusYears:this.focusYears, focusMonths:this.focusMonths, setName:this.setName, setQ:this.setQ, clearQ:this.clearQ, setBolusMax:this.setBolusMax,
       calc:this.calc, useExample:this.useExample, shortcutEpi:this.shortcutEpi, shortcutDefib:this.shortcutDefib, swapPresentation:this.swapPresentation, markAdmin:this.markAdmin, registerBolus:this.registerBolus,
       trainFocusDose:this.trainFocusDose, trainFocusVol:this.trainFocusVol, trainCheck:this.trainCheck, trainNext:this.trainNext,
-      navGoHome:this.navGoHome, navGoTrain:this.navGoTrain, navGoSet:this.navGoSet, goSettings:this.goSettings, goDS:this.goDS
+      navGoHome:this.navGoHome, navGoTrain:this.navGoTrain, navGoSet:this.navGoSet, goSettings:this.goSettings, goDS:this.goDS,
+      navGoArrest:this.goParada, timerToggle:this.timerToggle, timerReset:this.timerReset, undoAdmin:this.undoAdmin, resetHT:this.resetHT
     };
   }
 }

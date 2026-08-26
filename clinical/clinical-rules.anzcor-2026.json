@@ -364,6 +364,50 @@
       "conflictFlags": ["conflict-sodium-bicarbonate-indication"]
     },
     {
+      "id": "anzcor-2026-reversible-causes",
+      "profile": "ANZCOR_2026",
+      "name": "Causas remediáveis — \"4Hs and 4Ts\"",
+      "indication": "AESP e parada cardiorrespiratória: causas remediáveis a procurar",
+      "clinicalContext": ["cardiac-arrest", "pea", "checklist"],
+      "therapyType": "checklist",
+      "doseSteps": [],
+      "checklistItems": [
+        { "order": 1, "verbatim": "hypoxaemia", "pt": "Hipoxemia" },
+        { "order": 2, "verbatim": "hypovolaemia", "pt": "Hipovolemia" },
+        { "order": 3, "verbatim": "hypo/hyperthermia", "pt": "Hipo/hipertermia" },
+        { "order": 4, "verbatim": "hyperkalaemia", "pt": "Hiperpotassemia" },
+        { "order": 5, "verbatim": "hypocalcaemia", "pt": "Hipocalcemia" },
+        { "order": 6, "verbatim": "severe acidosis", "pt": "Acidose grave" },
+        { "order": 7, "verbatim": "pericardial tamponade", "pt": "Tamponamento pericárdico" },
+        { "order": 8, "verbatim": "tension pneumothorax", "pt": "Pneumotórax hipertensivo" },
+        { "order": 9, "verbatim": "toxins or poisons or medications (including calcium channel blockers)", "pt": "Toxinas, venenos ou medicamentos (incluindo bloqueadores de canal de cálcio)" },
+        { "order": 10, "verbatim": "massive thrombotic or gaseous pulmonary embolism", "pt": "Embolia pulmonar trombótica ou gasosa maciça" }
+      ],
+      "checklistNote": "A diretriz chama o conjunto de \"4Hs and 4Ts\" mas enumera dez itens no texto corrido. Os dez foram preservados como escritos; nenhum foi agrupado nem descartado para fazer o nome fechar em oito.",
+      "presentations": [],
+      "dilutionOptions": [],
+      "warnings": [],
+      "contraindicationWarnings": [],
+      "reassessmentInstruction": null,
+      "protocolStatus": "draft",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "Australian and New Zealand Committee on Resuscitation",
+          "documentTitle": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "documentFile": "06_ANZCOR_2026_Guideline_12_2_PALS.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "ANZCOR_2026",
+          "page": 32,
+          "section": "14.2 Pulseless Electrical Activity (PEA)",
+          "extractedTextSummary": "PEA may be due to poor intrinsic myocardial contractility or it may be secondary to a number of remediable causes (the \"4Hs and 4Ts\") including hypoxaemia, hypovolaemia, hypo/hyperthermia, hyperkalaemia, hypocalcaemia, severe acidosis, pericardial tamponade, tension pneumothorax, toxins or poisons or medications (including calcium channel blockers), or massive thrombotic or gaseous pulmonary embolism.",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-reversible-causes-list"]
+    },
+    {
       "id": "anzcor-2026-adrenaline-bradycardia",
       "profile": "ANZCOR_2026",
       "name": "Adrenaline (epinephrine) — bradicardia",
