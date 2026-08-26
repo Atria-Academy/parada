@@ -745,7 +745,7 @@
           "reviewedBy": null
         }
       ],
-      "conflictFlags": []
+      "conflictFlags": ["conflict-flumazenil-dose-and-cumulative-limit"]
     },
 
     {

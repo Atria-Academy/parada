@@ -13,7 +13,7 @@ Assinatura registrada nos campos `reviewedAt` e `reviewedBy` de cada `ClinicalRu
 
 ## 0. Antes de começar — bloqueios que travam tudo
 
-Estes seis itens bloqueiam a publicação de qualquer regra que dependa deles.
+Estes sete itens bloqueiam a publicação de qualquer regra que dependa deles.
 Detalhamento em `clinical-rule-conflicts.md`.
 
 - [ ] **Perfil de protocolo escolhido.** A instituição declarou por escrito se opera em
@@ -33,6 +33,8 @@ Detalhamento em `clinical-rule-conflicts.md`.
 - [ ] **Naloxona.** Definida a estratégia: reversão plena (UpToDate, 0,1 mg/kg até 2 mg) ou
       titulada (CREDD, 10 microg/kg até 400 microg). São condutas para cenários diferentes e
       diferem por um fator de 10 — o aplicativo não pode mostrar um número sem a indicação.
+- [ ] **Flumazenil.** Definida a dose (5 ou 10 microg/kg) e o teto cumulativo (1 ou 2 mg), e as
+      contraindicações estão na tela antes de qualquer número.
 
 ---
 
@@ -86,7 +88,7 @@ Para **cada** `ClinicalRule`:
 ## 4. Correções obrigatórias no protótipo
 
 Divergências já identificadas entre `src/Calculadora_Pediatrica.dc.html` e o pacote de fontes
-(seção 13 de `clinical-rule-conflicts.md`). Cada uma precisa de correção ou de fonte institucional própria.
+(seção 14 de `clinical-rule-conflicts.md`). Cada uma precisa de correção ou de fonte institucional própria.
 
 Ordem de grandeza — corrigir primeiro:
 
@@ -94,8 +96,10 @@ Ordem de grandeza — corrigir primeiro:
       para coma e depressão respiratória; CREDD 10 microg/kg (máx 400 microg) para reversão
       titulada. O protótipo já reproduz o UpToDate — o que falta é a **indicação na tela** e a
       decisão institucional entre as duas condutas. Ver conflito 12.
-- [ ] **Flumazenil**: protótipo 0,01 mg/kg (10 microg/kg) · CREDD 5 microg/kg. **2×**, sem fonte
-      no pacote que sustente o valor do protótipo.
+- [ ] **Flumazenil**: escolher entre 5 microg/kg (CREDD) e 0,01 mg/kg (UpToDate), e entre teto
+      cumulativo de 2 mg (CREDD) e 1 mg (UpToDate). O protótipo já reproduz o UpToDate. Mais
+      urgente que a dose: a tela não diz que o flumazenil **não reverte de forma consistente a
+      depressão respiratória**, nem carrega as contraindicações. Ver conflito 13.
 
 Concentração e dose:
 
@@ -164,7 +168,7 @@ Via aérea:
 | `AHA_2025` | 8 | todas `draft` |
 | `ANZCOR_2026` | 11 | todas `draft` |
 | `INSTITUCIONAL_DRAFT` | 14 | todas `pending_review` (1 regra de bolus + 13 suplementares do CREDD) |
-| `UPTODATE_2026` | 1 | `pending_review` — naloxona na intoxicação opioide |
+| `UPTODATE_2026` | 2 | `pending_review` — naloxona e flumazenil |
 | **Aprovadas** | **0** | — |
 
 Verificação automática: `node --test clinical/engine.test.mjs`.

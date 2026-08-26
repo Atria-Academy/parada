@@ -100,19 +100,19 @@ dist/calculadora-pediatrica.html     arquivo único offline, abre do disco
 Extraída das fontes clínicas (AHA 2025, ANZCOR 2026, CREDD 3rd Edition, UpToDate), com
 página e trecho literal registrados para cada valor. **Os números do protótipo em
 `src/` ainda são fictícios e não foram substituídos** — a comparação entre os dois
-está na seção 13 do relatório de conflitos.
+está na seção 14 do relatório de conflitos.
 
 ```
 clinical-source-inventory.json        os 10 documentos, escopo e o que cada um gerou
-clinical-rule-conflicts.md            13 divergências, nenhuma resolvida por média
+clinical-rule-conflicts.md            14 divergências, nenhuma resolvida por média
 clinical-rules.aha-2025.json          9 regras (draft)
 clinical-rules.anzcor-2026.json       12 regras (draft)
 clinical-rules.institutional-draft.json  14 regras (pending_review)
-clinical-rules.uptodate-2026.json      1 regra (pending_review) — naloxona
+clinical-rules.uptodate-2026.json      2 regras (pending_review) — naloxona e flumazenil
 clinical-rule-review-checklist.md     caminho até approved, com assinaturas
 schema.ts                             o modelo de dados
 engine.mjs                            cálculo de dose/volume/energia e seleção por perfil
-engine.test.mjs                       49 testes
+engine.test.mjs                       54 testes
 ```
 
 Duas garantias que o motor sustenta e os testes cobrem:

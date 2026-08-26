@@ -687,6 +687,92 @@ test("naloxona UpToDate: doses fixas por cenário e limite cumulativo preservado
   assert.equal(utd.cumulativeLimit.unit, "mg");
 });
 
+test("flumazenil: CREDD e UpToDate concordam no teto por dose e divergem no resto", () => {
+  const credd = selectRule(db, "credd-flumazenil-benzodiazepine-reversal", "INSTITUCIONAL_DRAFT");
+  const utd = selectRule(db, "uptodate-2026-flumazenil-benzodiazepine-reversal", "UPTODATE_2026");
+
+  const doseCredd = computeDose(stepOf(credd), 12);
+  const doseUtd = computeDose(stepOf(utd), 12);
+
+  close(doseCredd.value, 60); // 5 microg/kg
+  close(doseUtd.value, 0.12); // 0,01 mg/kg
+  close(convert(doseUtd.value, "mg", "microgram") / doseCredd.value, 2);
+
+  // Teto por dose: os dois dizem 200 microg.
+  close(convert(stepOf(credd).maxDose, stepOf(credd).maxDoseUnit, "microgram"), 200);
+  close(convert(stepOf(utd).maxDose, stepOf(utd).maxDoseUnit, "microgram"), 200);
+
+  // Teto cumulativo: o CREDD permite o dobro.
+  close(convert(stepOf(credd).maxTotalDose, stepOf(credd).maxTotalDoseUnit, "mg"), 2);
+  close(utd.cumulativeLimit.value, 1);
+});
+
+test("flumazenil: o teto de 200 microg trava as duas fontes na criança grande", () => {
+  const credd = selectRule(db, "credd-flumazenil-benzodiazepine-reversal", "INSTITUCIONAL_DRAFT");
+  const utd = selectRule(db, "uptodate-2026-flumazenil-benzodiazepine-reversal", "UPTODATE_2026");
+
+  // Acima de 40 kg a dose por kg do CREDD atinge o teto; a do UpToDate já atinge em 20 kg.
+  const c = computeDose(stepOf(credd), 50);
+  const u = computeDose(stepOf(utd), 50);
+  assert.equal(c.cappedByMax, true);
+  assert.equal(u.cappedByMax, true);
+  close(convert(c.value, c.unit, "microgram"), 200);
+  close(convert(u.value, u.unit, "microgram"), 200);
+});
+
+test("flumazenil UpToDate: as três redações do teto cumulativo estão preservadas", () => {
+  const utd = selectRule(db, "uptodate-2026-flumazenil-benzodiazepine-reversal", "UPTODATE_2026");
+  assert.equal(utd.cumulativeLimit.statements.length, 3);
+  const arquivos = new Set(utd.cumulativeLimit.statements.map((s) => s.documentFile));
+  assert.equal(arquivos.size, 2, "as três redações vêm de dois documentos");
+  assert.ok(utd.cumulativeLimit.statements.some((s) => /0.05 mg\/kg/.test(s.text)));
+  assert.ok(utd.cumulativeLimit.statements.some((s) => /whichever is lower/.test(s.text)));
+  close(utd.cumulativeLimit.alternativePerKg, 0.05);
+});
+
+test("flumazenil UpToDate: aviso de depressão respiratória e contraindicações registrados", () => {
+  const utd = selectRule(db, "uptodate-2026-flumazenil-benzodiazepine-reversal", "UPTODATE_2026");
+
+  // O aviso mais importante do tópico não pode se perder.
+  assert.ok(
+    utd.warnings.some((w) => /não reverte de forma consistente a depressão respiratória/i.test(w)),
+    "falta o aviso de que não reverte a depressão respiratória"
+  );
+
+  const contra = utd.contraindicationWarnings.join(" ").toLowerCase();
+  for (const termo of [
+    "ingestão desconhecida",
+    "crônico",
+    "estado de mal epiléptico",
+    "pró-convulsivante",
+    "transtorno convulsivo"
+  ]) {
+    assert.ok(contra.includes(termo), `contraindicação ausente: ${termo}`);
+  }
+  assert.ok(utd.contraindicationWarnings.length >= 7);
+  assert.ok(utd.pediatricSafetyNote.length > 80);
+});
+
+test("flumazenil UpToDate: intoxicação e sedação procedural dão a mesma dose por kg", () => {
+  const utd = selectRule(db, "uptodate-2026-flumazenil-benzodiazepine-reversal", "UPTODATE_2026");
+  const intox = utd.doseSteps.find((s) => /Intoxicação por benzodiazepínico/.test(s.step));
+  const proc = utd.doseSteps.find((s) => /sedação procedural/.test(s.step));
+
+  close(intox.dosePerKg, proc.dosePerKg);
+  close(intox.maxDose, proc.maxDose);
+  // O que muda é o tempo de administração e o intervalo de repetição.
+  assert.notEqual(intox.administration, proc.administration);
+  assert.match(proc.administration, /15 segundos/);
+  assert.match(intox.administration, /1 a 2 minutos/);
+
+  // A dose de repetição da intoxicação é uma faixa que engloba o valor do CREDD.
+  const rep = utd.doseSteps.find((s) => /doses de repetição/.test(s.step));
+  const dose = computeDose(rep, 12);
+  assert.equal(dose.kind, "range");
+  close(dose.low, 0.06);
+  close(dose.high, 0.12);
+});
+
 test("perfil UPTODATE_2026: proprietário, marcado para revisão e sem regra aprovada", () => {
   const bundle = db.UPTODATE_2026;
   assert.equal(bundle.profileNotes.volumeRounding, null);

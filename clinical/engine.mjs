@@ -388,7 +388,8 @@ const BLOCKING_CONFLICTS = new Set([
   "conflict-calcium-gluconate-unit",
   "conflict-anzcor-epinephrine-interval",
   "conflict-airway-formulas-vs-prototype",
-  "conflict-naloxone-dose-strategy"
+  "conflict-naloxone-dose-strategy",
+  "conflict-flumazenil-dose-and-cumulative-limit"
 ]);
 
 /** Uma regra só é publicável se estiver aprovada e sem conflito bloqueante. */

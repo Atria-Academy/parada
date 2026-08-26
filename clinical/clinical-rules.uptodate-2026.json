@@ -192,6 +192,164 @@
         }
       ],
       "conflictFlags": ["conflict-naloxone-dose-strategy"]
+    },
+
+    {
+      "id": "uptodate-2026-flumazenil-benzodiazepine-reversal",
+      "profile": "UPTODATE_2026",
+      "name": "Flumazenil — reversão de benzodiazepínico",
+      "indication": "Intoxicação por benzodiazepínico em cenário selecionado; e reversão de sedação procedural",
+      "clinicalContext": ["benzodiazepine-poisoning", "procedural-sedation-reversal", "antidote"],
+      "recommendationType": "positive",
+      "doseSteps": [
+        {
+          "step": "Intoxicação por benzodiazepínico — dose inicial",
+          "dosePerKg": 0.01,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 0.2,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "maxTotalDose": 1,
+          "maxTotalDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV",
+          "interval": "Repetir a cada minuto (ou mais) até o efeito desejado",
+          "administration": "Push IV lento em 1 a 2 minutos",
+          "note": "O tópico de intoxicação acrescenta até quatro doses de repetição de 0,005 a 0,01 mg/kg (máximo 0,2 mg) por dose."
+        },
+        {
+          "step": "Intoxicação — doses de repetição",
+          "dosePerKg": null,
+          "dosePerKgRange": [0.005, 0.01],
+          "doseUnit": "mg/kg",
+          "maxDose": 0.2,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "maxTotalDose": 1,
+          "maxTotalDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV",
+          "interval": "A cada um minuto ou mais, até quatro repetições ou até o efeito desejado",
+          "administration": "Push IV lento",
+          "note": null
+        },
+        {
+          "step": "Reversão de sedação procedural ou anestesia geral — dose inicial",
+          "dosePerKg": 0.01,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 0.2,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "maxTotalDose": 1,
+          "maxTotalDoseUnit": "mg",
+          "minDose": null,
+          "route": "IV",
+          "interval": "Repetir a mesma dose após 45 segundos e depois a cada minuto, se necessário",
+          "administration": "Administrar em 15 segundos",
+          "note": "Indicação diferente da intoxicação, mas a fonte declara a mesma dose por kg e o mesmo teto por dose. Dose total habitual 0,08 a 1 mg (média 0,65 mg)."
+        }
+      ],
+      "cumulativeLimit": {
+        "value": 1,
+        "unit": "mg",
+        "alternativePerKg": 0.05,
+        "alternativePerKgUnit": "mg/kg",
+        "rule": "o menor dos dois",
+        "statements": [
+          {
+            "documentFile": "652057a0-Benzodiazepine_poisoning__UpToDate.pdf",
+            "page": 11,
+            "text": "The maximum dose should not exceed 1 mg total or 0.05 mg/kg; the lower dose is preferable."
+          },
+          {
+            "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf",
+            "page": 4,
+            "text": "may repeat every minute if needed to a maximum cumulative dose of 1 mg total"
+          },
+          {
+            "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf",
+            "page": 5,
+            "text": "to a maximum cumulative dose of 0.05 mg/kg or 1 mg total, whichever is lower"
+          }
+        ],
+        "note": "As três redações do mesmo publicador convergem: teto de 1 mg ou 0,05 mg/kg, o menor. Nenhuma foi descartada."
+      },
+      "infusionOption": {
+        "rate": "0,005 a 0,01 mg/kg/hora",
+        "context": "Relatada como alternativa às doses intermitentes",
+        "source": { "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf", "page": 4 },
+        "caution": "O tópico de intoxicação sugere preferir dose intermitente ou consultar toxicologista antes de infusão contínua, pelo risco aumentado de efeitos adversos."
+      },
+      "presentations": [],
+      "presentationsNote": "Nenhum dos dois documentos declara a concentração da apresentação a ser usada no cálculo de volume. O volume fica indisponível até cadastro institucional.",
+      "dilutionOptions": [],
+      "warnings": [
+        "O flumazenil NÃO reverte de forma consistente a depressão respiratória causada por overdose de benzodiazepínico.",
+        "Ressedação é esperada: a meia-vida de eliminação do flumazenil (0,7 a 1,3 hora) é menor que a de benzodiazepínicos de ação longa ou de uma overdose grande.",
+        "Consultar toxicologista clínico ou centro de intoxicações para seleção do paciente e dose. O papel do flumazenil no paciente intoxicado, sobretudo em coma ou intoxicação mista, permanece controverso.",
+        "Não usar como parte de \"coma cocktail\" rotineiro em todo paciente com rebaixamento indiferenciado."
+      ],
+      "contraindicationWarnings": [
+        "Ingestão desconhecida.",
+        "Uso crônico de benzodiazepínico ou dependência fisiológica.",
+        "Paciente recebendo benzodiazepínico para tratar condição ameaçadora à vida (controle de pressão intracraniana, estado de mal epiléptico).",
+        "Coingestão de pró-convulsivante (por exemplo, antidepressivo tricíclico ou bupropiona), ou sinais de overdose por antidepressivo cíclico.",
+        "História de transtorno convulsivo.",
+        "Convulsão presenciada ou suspeitada.",
+        "Criança que usa benzodiazepínico para transtorno convulsivo, ou com toxicidade iatrogênica por tratamento de estado de mal epiléptico.",
+        "Hipersensibilidade ao flumazenil, a benzodiazepínicos ou a qualquer componente da formulação."
+      ],
+      "pediatricSafetyNote": "Crianças de até cinco anos têm menor probabilidade de complicações que adultos, porque em geral não usam benzodiazepínico cronicamente — a preocupação com convulsão precipitada vem de dados de adultos. Ainda assim as contraindicações acima valem. Crianças de até dois anos são mais suscetíveis à depressão respiratória pelos próprios benzodiazepínicos.",
+      "adultDosingNote": "As duas fontes também trazem dose de adulto (inicial 0,2 mg IV, subsequentes 0,3 e 0,5 mg até 1 mg cumulativo; 0,1 mg inicial em tolerante ao benzodiazepínico). Não extraída aqui: este é um aplicativo pediátrico.",
+      "reassessmentInstruction": "Em caso de ressedação, repetir o esquema até o efeito desejado, respeitando o teto cumulativo. Nenhuma fonte deste par autoriza ultrapassar 1 mg total em pediatria.",
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "UpToDate, Inc.",
+          "documentTitle": "Benzodiazepine poisoning",
+          "documentFile": "652057a0-Benzodiazepine_poisoning__UpToDate.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "UPTODATE_2026",
+          "page": 11,
+          "section": "Role of antidote (flumazenil) > Use in young children",
+          "extractedTextSummary": "In children, the initial dose is 0.01 mg/kg given by slow IV push over one to two minutes (maximum dose 0.2 mg). Repeat the initial dose at one-minute (or longer) intervals with up to four repeat doses of 0.005 to 0.01 mg/kg (maximum 0.2 mg) per dose or until the desired effect is achieved. The maximum dose should not exceed 1 mg total or 0.05 mg/kg; the lower dose is preferable. Na mesma página: flumazenil does not consistently reverse respiratory depression caused by BZD overdose.",
+          "topicLastUpdated": "2025-08-20",
+          "literatureReviewCurrentThrough": "2026-07",
+          "accessedAt": "2026-08-26",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "UpToDate, Inc.",
+          "documentTitle": "Flumazenil: Drug information",
+          "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "UPTODATE_2026",
+          "page": 4,
+          "section": "Dosing: Pediatric > Benzodiazepine intoxication/overdose",
+          "extractedTextSummary": "Infants, Children, and Adolescents: IV: Initial dose: 0.01 mg/kg; maximum dose: 0.2 mg/dose; may repeat every minute if needed to a maximum cumulative dose of 1 mg total. Continuous IV infusion: 0.005 to 0.01 mg/kg/hour has been reported as an alternative to intermittent doses. Flumazenil should not be used with unknown ingestions or in patients with chronic maintenance with or physiologic dependence on benzodiazepines, receiving a benzodiazepine to treat a life-threatening condition, coingestion of a proconvulsant, or history of an underlying seizure disorder.",
+          "accessedAt": "2026-08-26",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "UpToDate, Inc.",
+          "documentTitle": "Flumazenil: Drug information",
+          "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "UPTODATE_2026",
+          "page": 5,
+          "section": "Dosing: Pediatric > Benzodiazepine reversal, procedural sedation or general anesthesia",
+          "extractedTextSummary": "Infants, Children, and Adolescents: IV: Initial dose: 0.01 mg/kg; maximum dose: 0.2 mg/dose; given over 15 seconds; if needed, may repeat same dose after 45 seconds, and then every minute to a maximum cumulative dose of 0.05 mg/kg or 1 mg total, whichever is lower; usual total dose: 0.08 to 1 mg (mean: 0.65 mg).",
+          "accessedAt": "2026-08-26",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-flumazenil-dose-and-cumulative-limit"]
     }
   ]
 }

@@ -17,8 +17,21 @@
       "protocolProfile": "AHA_2025",
       "pages": 1,
       "textLayer": true,
-      "scope": ["parada cardíaca", "epinefrina", "amiodarona", "lidocaína", "desfibrilação", "RCP de alta qualidade"],
-      "extractedSections": ["Drug Therapy", "Shock Energy for Defibrillation", "High Quality CPR", "Advanced Airway", "Reversible Causes"],
+      "scope": [
+        "parada cardíaca",
+        "epinefrina",
+        "amiodarona",
+        "lidocaína",
+        "desfibrilação",
+        "RCP de alta qualidade"
+      ],
+      "extractedSections": [
+        "Drug Therapy",
+        "Shock Energy for Defibrillation",
+        "High Quality CPR",
+        "Advanced Airway",
+        "Reversible Causes"
+      ],
       "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics. Usar como fonte clínica; não reproduzir gráficos, texto integral ou identidade visual no aplicativo sem verificar permissão.",
       "rulesDerived": [
         "aha-2025-epinephrine-cardiac-arrest",
@@ -35,8 +48,15 @@
       "protocolProfile": "AHA_2025",
       "pages": 1,
       "textLayer": true,
-      "scope": ["bradicardia com pulso", "epinefrina", "atropina"],
-      "extractedSections": ["Doses/Details", "Possible Causes"],
+      "scope": [
+        "bradicardia com pulso",
+        "epinefrina",
+        "atropina"
+      ],
+      "extractedSections": [
+        "Doses/Details",
+        "Possible Causes"
+      ],
       "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics.",
       "rulesDerived": [
         "aha-2025-epinephrine-bradycardia",
@@ -52,8 +72,16 @@
       "pages": 1,
       "textLayer": false,
       "extractionNote": "PDF sem camada de texto (imagem escaneada). A página foi renderizada em 200 dpi e lida visualmente. Os valores do quadro 'Doses/Details' foram transcritos literalmente e conferidos contra a imagem.",
-      "scope": ["taquiarritmia com pulso", "TSV", "adenosina", "cardioversão sincronizada"],
-      "extractedSections": ["Doses/Details", "Probable Supraventricular Tachycardia"],
+      "scope": [
+        "taquiarritmia com pulso",
+        "TSV",
+        "adenosina",
+        "cardioversão sincronizada"
+      ],
+      "extractedSections": [
+        "Doses/Details",
+        "Probable Supraventricular Tachycardia"
+      ],
       "copyrightNote": "© 2025 American Heart Association and American Academy of Pediatrics.",
       "rulesDerived": [
         "aha-2025-adenosine-svt",
@@ -68,8 +96,22 @@
       "protocolProfile": "AHA_2025",
       "pages": 1,
       "textLayer": true,
-      "scope": ["cuidados pós-parada", "normoxia e normocapnia", "TTM", "glicemia", "prognóstico"],
-      "extractedSections": ["Ensure normoxia and normocapnia", "Optimize cardiac function and end organ perfusion", "Targeted temperature management (TTM)", "Neuromonitoring", "Glucose", "Prevent agitation and pain", "Prognosis"],
+      "scope": [
+        "cuidados pós-parada",
+        "normoxia e normocapnia",
+        "TTM",
+        "glicemia",
+        "prognóstico"
+      ],
+      "extractedSections": [
+        "Ensure normoxia and normocapnia",
+        "Optimize cardiac function and end organ perfusion",
+        "Targeted temperature management (TTM)",
+        "Neuromonitoring",
+        "Glucose",
+        "Prevent agitation and pain",
+        "Prognosis"
+      ],
       "rulesDerived": [],
       "usageNote": "Documento de metas e itens de checagem. Não contém doses em mg/kg nem concentrações. Não gerou nenhuma ClinicalRule de dose. O único item quantitativo relevante é a meta de SpO2 94-98% e a faixa de TTM (32-34 °C seguida de 36-37,5 °C, ou apenas 36-37,5 °C, por até 5 dias); ambos são metas de cuidado, não cálculos do aplicativo."
     },
@@ -81,8 +123,14 @@
       "protocolProfile": "AHA_2025",
       "pages": 26,
       "textLayer": true,
-      "scope": ["simulação", "choque séptico", "bolus de cristaloide isotônico"],
-      "extractedSections": ["Septic shock scenario — Immediate actions (p. 22)"],
+      "scope": [
+        "simulação",
+        "choque séptico",
+        "bolus de cristaloide isotônico"
+      ],
+      "extractedSections": [
+        "Septic shock scenario — Immediate actions (p. 22)"
+      ],
       "rulesDerived": [],
       "usageNote": "Material de treinamento/simulação, não tabela universal de doses. Citado apenas como contexto do bolus de cristaloide no cenário de choque séptico: 'Give 10 to 20 mL/kg boluses of isotonic crystalloid over 5 to 20 minutes because of signs of septic shock; reassess after each bolus' (p. 22). Não foi convertido em regra de dose por decisão explícita do pacote de fontes.",
       "cautionNote": "A página 19 descreve um cenário de bradicardia em adulto com 'atropine IV dose, 1 mg bolus'. É roteiro de simulação de outro cenário e NÃO deve ser usado como dose pediátrica."
@@ -95,7 +143,14 @@
       "protocolProfile": "ANZCOR_2026",
       "pages": 44,
       "textLayer": true,
-      "scope": ["PALS", "parada cardíaca", "desfibrilação", "antiarrítmicos", "fluidos", "bicarbonato"],
+      "scope": [
+        "PALS",
+        "parada cardíaca",
+        "desfibrilação",
+        "antiarrítmicos",
+        "fluidos",
+        "bicarbonato"
+      ],
       "extractedSections": [
         "12.2 Fluid therapy (p. 27)",
         "12.3 Adrenaline (epinephrine) (p. 27-28)",
@@ -125,7 +180,12 @@
       "protocolProfile": "ANZCOR_2026",
       "pages": 10,
       "textLayer": true,
-      "scope": ["adenosina", "cardioversão sincronizada", "atropina", "arritmias com pulso"],
+      "scope": [
+        "adenosina",
+        "cardioversão sincronizada",
+        "atropina",
+        "arritmias com pulso"
+      ],
       "extractedSections": [
         "2.1 Bradycardia — adrenaline and atropine (p. 3)",
         "1.1 Supraventricular Tachycardia (p. 4-5)",
@@ -151,7 +211,13 @@
       "license": "CC BY-SA 3.0 AU",
       "licenseNote": "Licenciado sob Creative Commons Attribution-ShareAlike 3.0 Australia. É permitido copiar, comunicar e adaptar desde que se atribua a Children's Health Queensland (CHQ) Hospital and Health Service e se distribua sob a mesma licença. A obrigação de ShareAlike deve ser analisada juridicamente antes de qualquer redistribuição do aplicativo.",
       "controlledCopyNote": "A versão online é a cópia controlada do CREDD; cópias baixadas e impressas são não controladas.",
-      "scope": ["tabela de doses", "diluição e concentração final", "dose máxima", "arredondamento", "equipamentos"],
+      "scope": [
+        "tabela de doses",
+        "diluição e concentração final",
+        "dose máxima",
+        "arredondamento",
+        "equipamentos"
+      ],
       "extractedSections": [
         "Rounding rules (p. 5)",
         "Table 2. References to support medication recommendations (p. 7-9)",
@@ -182,7 +248,14 @@
       "pages": 286,
       "textLayer": true,
       "license": "CC BY-SA 3.0 AU",
-      "scope": ["doses por peso", "preparo", "concentração final", "volume final", "equipamentos", "infusões"],
+      "scope": [
+        "doses por peso",
+        "preparo",
+        "concentração final",
+        "volume final",
+        "equipamentos",
+        "infusões"
+      ],
       "structure": "Indexado por peso, aproximadamente 7 páginas por faixa de peso (Ressuscitação, Reversores/Respiratório/Neurologia, Infusões, Antimicrobianos, entre outras).",
       "extractedSections": [
         "12 kg — Resuscitation (p. 112)",
@@ -201,7 +274,9 @@
       "protocolProfile": "AHA_2025",
       "pages": 3,
       "textLayer": true,
-      "scope": ["errata do manual"],
+      "scope": [
+        "errata do manual"
+      ],
       "rulesDerived": [],
       "usageNote": "Errata conferida integralmente (3 páginas). Todas as correções são de rótulos de figura, referências cruzadas entre partes do manual, redação da tabela de RCP de alta qualidade e meta de fração de compressão torácica (CCF de 80% para 60%, com nota de que sistemas de alto desempenho miram ao menos 60% e frequentemente 80% ou mais). NENHUMA correção altera dose, concentração, energia ou limite usados nas regras deste pacote.",
       "verifiedAgainstRules": true
@@ -234,16 +309,79 @@
       "pages": 47,
       "textLayer": true,
       "sourceType": "terciária",
-      "scope": ["intoxicação opioide pediátrica", "naloxona", "descontaminação", "toxicidade recorrente"],
+      "scope": [
+        "intoxicação opioide pediátrica",
+        "naloxona",
+        "descontaminação",
+        "toxicidade recorrente"
+      ],
       "extractedSections": [
         "Naloxone — Dosing and administration > Dose (p. 13-14)",
         "Route of administration; Treatment of recurrent toxicity (p. 14)",
         "Adverse effects (p. 15)",
         "Table 6 — Management of opioid intoxication (p. 38-39)"
       ],
-      "rulesDerived": ["uptodate-2026-naloxone-opioid-intoxication"],
+      "rulesDerived": [
+        "uptodate-2026-naloxone-opioid-intoxication"
+      ],
       "copyrightNote": "© 2026 UpToDate, Inc. and/or its affiliates. All Rights Reserved. Conteúdo proprietário por assinatura — as demais fontes do pacote são abertas. Os valores de dose são fatos e podem embasar regra citada; o texto do tópico não pode ser reproduzido no aplicativo. Confirmar com a instituição se a assinatura cobre o uso pretendido antes de publicar.",
       "profileNote": "Motivou a criação do perfil UPTODATE_2026. O pacote original previa três perfis; manter esta fonte dentro do INSTITUCIONAL_DRAFT colocaria duas regras concorrentes de naloxona no mesmo perfil, contrariando a regra de não misturar organizações."
+    },
+    {
+      "organization": "UpToDate, Inc.",
+      "publicationYear": 2026,
+      "accessedAt": "2026-08-26",
+      "addedAt": "2026-08-26",
+      "protocolProfile": "UPTODATE_2026",
+      "textLayer": true,
+      "sourceType": "terciária",
+      "copyrightNote": "© 2026 UpToDate, Inc. and/or its affiliates. All Rights Reserved. Conteúdo proprietário por assinatura. Os valores de dose embasam a regra com citação; o texto do tópico não pode ser reproduzido no aplicativo.",
+      "documentFile": "652057a0-Benzodiazepine_poisoning__UpToDate.pdf",
+      "documentTitle": "Benzodiazepine poisoning",
+      "topicLastUpdated": "2025-08-20",
+      "literatureReviewCurrentThrough": "2026-07",
+      "pages": 28,
+      "scope": [
+        "intoxicação por benzodiazepínico",
+        "flumazenil",
+        "indicações e contraindicações do antídoto"
+      ],
+      "extractedSections": [
+        "Role of antidote (flumazenil) — Commonly accepted indications, Controversial indications, Contraindications (p. 9)",
+        "Adult dosing; Use in young children (p. 10-11)",
+        "Precipitated BZD withdrawal or seizures (p. 11)"
+      ],
+      "rulesDerived": [
+        "uptodate-2026-flumazenil-benzodiazepine-reversal"
+      ]
+    },
+    {
+      "organization": "UpToDate, Inc.",
+      "publicationYear": 2026,
+      "accessedAt": "2026-08-26",
+      "addedAt": "2026-08-26",
+      "protocolProfile": "UPTODATE_2026",
+      "textLayer": true,
+      "sourceType": "terciária",
+      "copyrightNote": "© 2026 UpToDate, Inc. and/or its affiliates. All Rights Reserved. Conteúdo proprietário por assinatura. Os valores de dose embasam a regra com citação; o texto do tópico não pode ser reproduzido no aplicativo.",
+      "documentFile": "46e4b1c4-Flumazenil__Drug_information__UpToDate.pdf",
+      "documentTitle": "Flumazenil: Drug information",
+      "pages": 16,
+      "scope": [
+        "dose pediátrica de flumazenil",
+        "intoxicação e reversão de sedação procedural",
+        "contraindicações",
+        "efeitos adversos"
+      ],
+      "extractedSections": [
+        "Dosing: Pediatric > Benzodiazepine intoxication/overdose (p. 4)",
+        "Dosing: Pediatric > Benzodiazepine reversal, procedural sedation or general anesthesia (p. 5)",
+        "Contraindications (p. 6)"
+      ],
+      "rulesDerived": [
+        "uptodate-2026-flumazenil-benzodiazepine-reversal"
+      ],
+      "note": "Traz duas entradas pediátricas com indicações distintas e a mesma dose por kg e o mesmo teto por dose."
     }
   ],
   "documentsWithoutDoseRules": [

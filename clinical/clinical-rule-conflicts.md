@@ -301,7 +301,53 @@ nunca de uma dose média entre elas.
 
 ---
 
-## 13. Divergências entre o protótipo atual e as fontes
+## 13. Flumazenil — dose por kg e teto cumulativo
+
+**ID:** `conflict-flumazenil-dose-and-cumulative-limit` · **Status:** `BLOQUEIA_PUBLICACAO`
+
+| | CREDD (doc 08, p. 8) | UpToDate (intoxicação p. 11; drug information p. 4 e 5) |
+|---|---|---|
+| Dose inicial | **5 microg/kg** (0,005 mg/kg) | **0,01 mg/kg** (10 microg/kg) |
+| Máximo por dose | **200 microg** | **0,2 mg** (200 microg) |
+| Teto cumulativo | **2 mg** | **1 mg**, ou 0,05 mg/kg — o menor |
+| Repetição | a cada 60 s | a cada 1 min; até quatro repetições de 0,005 a 0,01 mg/kg |
+| Concentração | 100 microg/mL | não declarada |
+
+**Concordam no teto por dose (200 microg) e divergem em dois pontos:** a dose inicial por
+kg (fator de 2) e o teto cumulativo, onde o CREDD permite o dobro. Curiosamente, a dose de
+**repetição** do UpToDate (0,005 a 0,01 mg/kg) engloba o valor inicial do CREDD — o que
+sugere estratégias com pontos de partida diferentes, não desacordo sobre a faixa útil.
+
+O UpToDate diz a mesma coisa em três lugares — tópico de intoxicação, drug information para
+intoxicação e drug information para reversão de sedação procedural. As três redações do teto
+cumulativo estão preservadas na regra, sem escolha entre elas.
+
+**Correção de um registro anterior deste relatório.** A seção 14 marcava o flumazenil do
+protótipo (0,01 mg/kg, máx 0,2 mg) como "❌ 2× a dose do CREDD, sem fonte". A comparação
+estava certa, a conclusão não — pelo mesmo motivo da naloxona: o CREDD era a única fonte
+disponível. O valor do protótipo reproduz o UpToDate exatamente. A linha foi corrigida.
+
+**O que continua faltando no protótipo, e é mais grave que a dose.** As fontes são
+enfáticas em pontos que a tela não mostra:
+
+- O flumazenil **não reverte de forma consistente a depressão respiratória** causada por
+  overdose de benzodiazepínico. Um antídoto listado numa calculadora de emergência sem essa
+  frase sugere uma segurança que ele não dá.
+- Contraindicações que vão além do alerta atual do protótipo: ingestão desconhecida,
+  benzodiazepínico usado para condição ameaçadora à vida (pressão intracraniana, estado de
+  mal epiléptico), convulsão presenciada ou suspeitada, e uso como parte de "coma cocktail".
+- Ressedação é esperada — a meia-vida do flumazenil é menor que a dos benzodiazepínicos de
+  ação longa.
+
+**Bloqueio:** a instituição precisa escolher entre 5 e 10 microg/kg e entre 1 e 2 mg de teto
+cumulativo, e a tela precisa carregar as contraindicações antes de mostrar qualquer número.
+
+**Implementado como:** `credd-flumazenil-benzodiazepine-reversal` (INSTITUCIONAL_DRAFT) e
+`uptodate-2026-flumazenil-benzodiazepine-reversal` (UPTODATE_2026).
+
+---
+
+## 14. Divergências entre o protótipo atual e as fontes
 
 **Status:** `BLOQUEIA_PUBLICACAO` para toda linha marcada ❌
 
@@ -325,14 +371,15 @@ antes de qualquer uso.
 | Cetamina (indução) | 1,5 mg/kg, máx 150 mg, 50 mg/mL | idem acima | ❌ idem |
 | Rocurônio | **1 mg/kg** | CREDD: **1,2 mg/kg** | ❌ dose |
 | Naloxona | **0,1 mg/kg**, máx **2 mg** | UpToDate: **0,1 mg/kg** (< 20 kg), máx 2 mg · CREDD: 10 microg/kg | ✅ confere com o UpToDate (ver conflito 12) |
-| Flumazenil | **0,01 mg/kg** (10 microg/kg), máx 0,2 mg | CREDD: **5 microg/kg**, máx 200 microg, total até 2 mg | ❌ **2× a dose do CREDD** |
+| Flumazenil | **0,01 mg/kg**, máx 0,2 mg | UpToDate: **0,01 mg/kg**, máx 0,2 mg · CREDD: 5 microg/kg | ✅ confere com o UpToDate; faltam as contraindicações (conflito 13) |
 | Desfibrilação | 2 / 4 / 4–10 J/kg, teto 200 J | AHA doc 01 | ✅ confere com AHA (não com ANZCOR) |
 | Cardioversão | 0,5–1 / 2 J/kg | AHA doc 03 | ✅ confere com AHA (não com ANZCOR) |
 | Atropina | **ausente** | AHA doc 02 e ANZCOR doc 07 | ⚠️ falta no app |
 | Lidocaína | **ausente** | AHA doc 01 e ANZCOR doc 06 | ⚠️ falta no app |
 
-O **flumazenil** segue como divergência aberta: 10 microg/kg no protótipo contra 5 microg/kg
-no CREDD, sem nenhuma outra fonte no pacote que sustente o valor do protótipo.
+O **flumazenil** saiu desta lista pelo mesmo caminho da naloxona: com os dois documentos do
+UpToDate, o valor do protótipo passou a ter fonte e reproduz aquela conduta. O que resta não é
+erro de dose — é a ausência das contraindicações na tela. Ver o conflito 13.
 
 A **naloxona** saiu desta lista. Ela estava marcada aqui como erro de 10×; com o tópico do
 UpToDate, o valor do protótipo passou a ter fonte e reproduz aquela conduta. O que resta não
@@ -356,5 +403,6 @@ UpToDate, o valor do protótipo passou a ter fonte e reproduz aquela conduta. O 
 | `conflict-airway-formulas-vs-prototype` | BLOQUEIA_PUBLICACAO | `credd-airway-equipment` |
 | `conflict-reversible-causes-list` | SEPARAR_POR_PERFIL | `aha-2025-reversible-causes`, `anzcor-2026-reversible-causes` |
 | `conflict-naloxone-dose-strategy` | BLOQUEIA_PUBLICACAO | `credd-naloxone-opioid-reversal`, `uptodate-2026-naloxone-opioid-intoxication` |
+| `conflict-flumazenil-dose-and-cumulative-limit` | BLOQUEIA_PUBLICACAO | `credd-flumazenil-benzodiazepine-reversal`, `uptodate-2026-flumazenil-benzodiazepine-reversal` |
 
 Nenhuma regra deste pacote está com `protocolStatus: "approved"`.
