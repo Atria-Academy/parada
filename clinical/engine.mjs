@@ -15,12 +15,18 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-export const PROFILES = ["AHA_2025", "ANZCOR_2026", "INSTITUCIONAL_DRAFT"];
+export const PROFILES = [
+  "AHA_2025",
+  "ANZCOR_2026",
+  "INSTITUCIONAL_DRAFT",
+  "UPTODATE_2026"
+];
 
 const PROFILE_FILES = {
   AHA_2025: "clinical-rules.aha-2025.json",
   ANZCOR_2026: "clinical-rules.anzcor-2026.json",
-  INSTITUCIONAL_DRAFT: "clinical-rules.institutional-draft.json"
+  INSTITUCIONAL_DRAFT: "clinical-rules.institutional-draft.json",
+  UPTODATE_2026: "clinical-rules.uptodate-2026.json"
 };
 
 /** Fatores para a unidade base de cada dimensão. Não há ponte entre dimensões. */
@@ -204,8 +210,67 @@ function capAndFloor(rawValue, unit, step) {
  * Dose para um peso. Devolve sempre na unidade escrita na fonte.
  * Faixas (dosePerKgRange) devolvem { low, high }; valor único devolve { value }.
  */
+/**
+ * Etapas de uma regra aplicáveis a um peso.
+ * Etapa sem `appliesToWeightKg` vale para qualquer peso (é selecionada por cenário
+ * clínico, não por peso). Os comparadores são os impressos na fonte — se a fonte
+ * escreve "<20 kg" e ">20 kg", 20 kg fica sem faixa, e a lacuna aparece aqui em vez
+ * de ser fechada por conta própria.
+ */
+export function stepsForWeight(rule, weightKg) {
+  if (!(weightKg > 0)) throw new RangeError("peso deve ser maior que zero");
+  return (rule.doseSteps ?? []).filter((s) => {
+    const band = s.appliesToWeightKg;
+    if (!band) return true;
+    if (band.max != null) {
+      const ok = band.comparator === "<=" ? weightKg <= band.max : weightKg < band.max;
+      if (!ok) return false;
+    }
+    if (band.min != null) {
+      const ok = band.comparator === ">=" ? weightKg >= band.min : weightKg > band.min;
+      if (!ok) return false;
+    }
+    return true;
+  });
+}
+
+/** Só as etapas que declaram faixa de peso — usada para achar lacunas entre faixas. */
+export function weightBandedSteps(rule) {
+  return (rule.doseSteps ?? []).filter((s) => s.appliesToWeightKg);
+}
+
 export function computeDose(step, weightKg) {
   if (!(weightKg > 0)) throw new RangeError("peso deve ser maior que zero");
+
+  // Dose fixa: declarada em massa, não por kg, e não escala com o peso.
+  if (step.fixedDose != null || step.fixedDoseRange) {
+    const fixedUnit = step.fixedDoseUnit;
+    const dimension = unitInfo(fixedUnit).dimension;
+    if (step.fixedDoseRange) {
+      const [lo, hi] = step.fixedDoseRange;
+      return {
+        kind: "range",
+        unit: fixedUnit,
+        low: lo,
+        high: hi,
+        cappedByMax: false,
+        raisedToMin: false,
+        dimension,
+        weightIndependent: true
+      };
+    }
+    return {
+      kind: "single",
+      unit: fixedUnit,
+      value: step.fixedDose,
+      cappedByMax: false,
+      raisedToMin: false,
+      dimension,
+      comparator: step.fixedDoseComparator ?? null,
+      weightIndependent: true
+    };
+  }
+
   const unit = amountUnitOf(step.doseUnit);
 
   if (step.dosePerKgRange) {
@@ -322,7 +387,8 @@ const BLOCKING_CONFLICTS = new Set([
   "conflict-sodium-bicarbonate-indication",
   "conflict-calcium-gluconate-unit",
   "conflict-anzcor-epinephrine-interval",
-  "conflict-airway-formulas-vs-prototype"
+  "conflict-airway-formulas-vs-prototype",
+  "conflict-naloxone-dose-strategy"
 ]);
 
 /** Uma regra só é publicável se estiver aprovada e sem conflito bloqueante. */

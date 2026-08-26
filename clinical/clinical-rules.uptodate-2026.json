@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "UPTODATE_2026",
+  "generatedAt": "2026-08-26",
+  "profileNotes": {
+    "why": "O pacote original definia três perfis. Este é um quarto, criado quando uma quarta organização entrou nas fontes. A regra central da base é não misturar valores de organizações diferentes; manter o UpToDate junto do CREDD no INSTITUCIONAL_DRAFT criaria duas regras concorrentes de naloxona no mesmo perfil, que é exatamente a ambiguidade que os perfis existem para impedir.",
+    "scope": "Somente o que está no tópico carregado: intoxicação opioide em crianças e adolescentes. Não é um perfil de PALS completo e não deve ser usado como tal.",
+    "precedence": "Não sobrescreve AHA_2025 nem ANZCOR_2026. Para naloxona, concorre com a regra do CREDD — ver conflict-naloxone-dose-strategy.",
+    "volumeRounding": null,
+    "volumeRoundingNote": "O tópico não declara regra de arredondamento de volume.",
+    "copyright": {
+      "holder": "UpToDate, Inc. and/or its affiliates",
+      "notice": "© 2026 UpToDate, Inc. and/or its affiliates. All Rights Reserved.",
+      "access": "Conteúdo proprietário, por assinatura — diferente das demais fontes do pacote, que são abertas.",
+      "usage": "Os valores de dose são fatos clínicos e podem embasar uma regra com citação. O texto do tópico NÃO pode ser reproduzido no aplicativo. Os trechos em extractedTextSummary são curtos e existem só para rastrear a procedência.",
+      "reviewNote": "Antes de publicar qualquer tela baseada neste perfil, confirmar com a instituição se a assinatura do UpToDate cobre o uso pretendido."
+    }
+  },
+  "rules": [
+    {
+      "id": "uptodate-2026-naloxone-opioid-intoxication",
+      "profile": "UPTODATE_2026",
+      "name": "Naloxona — intoxicação opioide grave",
+      "indication": "Coma profundo e depressão respiratória por intoxicação opioide",
+      "clinicalContext": ["opioid-intoxication", "respiratory-depression", "coma", "antidote"],
+      "recommendationType": "positive",
+      "doseSteps": [
+        {
+          "step": "Criança abaixo de 20 kg",
+          "dosePerKg": 0.1,
+          "dosePerKgRange": null,
+          "doseUnit": "mg/kg",
+          "maxDose": 2,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "minDose": null,
+          "appliesToWeightKg": { "max": 20, "comparator": "<" },
+          "route": "IV/IO",
+          "interval": "Repetir a cada poucos minutos até melhora da depressão respiratória",
+          "administration": null,
+          "note": "Exceto neonatos — a naloxona na sala de parto é tratada em outro tópico.",
+          "excludes": ["neonates"]
+        },
+        {
+          "step": "Criança acima de 20 kg",
+          "dosePerKg": null,
+          "dosePerKgRange": null,
+          "doseUnit": "mg",
+          "fixedDose": 2,
+          "fixedDoseUnit": "mg",
+          "maxDose": 2,
+          "maxDoseUnit": "mg",
+          "maxDoseScope": "per-dose",
+          "minDose": null,
+          "appliesToWeightKg": { "min": 20, "comparator": ">" },
+          "route": "IV/IO",
+          "interval": "Repetir a cada poucos minutos até melhora da depressão respiratória",
+          "administration": null,
+          "note": "Dose fixa, não por kg."
+        },
+        {
+          "step": "Adolescente com suspeita de dependência de opioide, ventilando espontaneamente",
+          "dosePerKg": null,
+          "dosePerKgRange": null,
+          "doseUnit": "mg",
+          "fixedDose": null,
+          "fixedDoseRange": [0.04, 0.08],
+          "fixedDoseUnit": "mg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "appliesToWeightKg": null,
+          "route": "IV",
+          "interval": "Repetir a cada poucos minutos, titulando pela resposta até frequência respiratória ≥ 12",
+          "administration": "Diluir 1 mL da apresentação 0,4 mg/mL em 9 mL de soro fisiológico ou água para injeção (10 mL a 0,04 mg/mL) e administrar alíquotas de 1 a 2 mL",
+          "note": "Dose baixa e incremental é a principal forma de evitar abstinência iatrogênica. O texto do tópico cita dose inicial de 0,04 mg; a tabela 6 cita 0,04 a 0,08 mg por dose.",
+          "requiresExpertAdvice": false
+        },
+        {
+          "step": "Adolescente apneico",
+          "dosePerKg": null,
+          "dosePerKgRange": null,
+          "doseUnit": "mg",
+          "fixedDose": null,
+          "fixedDoseRange": [0.2, 1],
+          "fixedDoseUnit": "mg",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "appliesToWeightKg": null,
+          "route": "IV",
+          "interval": null,
+          "administration": null,
+          "note": "Doses iniciais mais altas que as do adolescente que ventila espontaneamente."
+        },
+        {
+          "step": "Parada cardiorrespiratória após possível overdose de opioide",
+          "dosePerKg": null,
+          "dosePerKgRange": null,
+          "doseUnit": "mg",
+          "fixedDose": 2,
+          "fixedDoseUnit": "mg",
+          "fixedDoseComparator": ">=",
+          "maxDose": null,
+          "maxDoseUnit": null,
+          "minDose": null,
+          "appliesToWeightKg": null,
+          "route": "IV",
+          "interval": null,
+          "administration": null,
+          "note": "Mínimo de 2 mg."
+        }
+      ],
+      "weightBandGapNote": "O texto do tópico diz \"Children ≥ 20 kg\" e a tabela 6 diz \"Children over 20 kg\". A diferença só importaria exatamente em 20 kg, onde as duas leituras dão 2 mg (0,1 mg/kg × 20 kg = 2 mg). Registrada como está, sem escolher entre as duas redações.",
+      "cumulativeLimit": {
+        "value": 10,
+        "unit": "mg",
+        "window": "primeira meia hora",
+        "statement": "Cumulative doses of naloxone great than 10 mg in the first half hour are unlikely to yield additional benefit.",
+        "diagnosticNote": "Se a depressão respiratória de causa desconhecida não melhorar com dose cumulativa de 10 mg, intoxicação opioide isolada é improvável."
+      },
+      "infusionForRecurrentToxicity": {
+        "rate": "2/3 da dose total de naloxona necessária para restaurar a ventilação, por hora",
+        "onRelapse": "Bolus de metade da dose eficaz original, repetido se necessário até ventilação adequada, e então aumentar a velocidade da infusão",
+        "onWithdrawal": "Suspender a infusão; se a depressão respiratória voltar, reiniciar na metade da velocidade original",
+        "rationale": "A naloxona tem duração de ação menor (meia a uma hora) que a da maioria dos opioides."
+      },
+      "presentations": [
+        {
+          "description": "Naloxona 0,4 mg/mL",
+          "concentrationValue": 0.4,
+          "concentrationUnit": "mg/mL",
+          "verbatim": "dilute 1 mL of a naloxone 0.4 mg/mL formulation with 9 mL of normal saline or sterile water for injection",
+          "requiresInstitutionalReview": true
+        }
+      ],
+      "dilutionOptions": [
+        {
+          "instruction": "Diluir 1 mL de 0,4 mg/mL em 9 mL de soro fisiológico ou água para injeção",
+          "finalConcentrationValue": 0.04,
+          "finalConcentrationUnit": "mg/mL",
+          "source": { "documentFile": "35741736-Opioid_intoxication_in_children_and_adolescents__UpToDate.pdf", "page": 14 }
+        }
+      ],
+      "routes": {
+        "preferred": "IV",
+        "alternatives": ["intranasal", "IM", "subcutânea", "endotraqueal", "intralingual", "IO"],
+        "verbatim": "Naloxone is preferably administered intravenously. However, it can also be administered intranasally, intramuscularly, subcutaneously, endotracheally, or intralingually (ie, injected into the sublingual vein) as well as via an intraosseous needle."
+      },
+      "warnings": [
+        "A precipitação de abstinência é o efeito adverso mais comum; pacientes em abstinência aguda podem ficar agitados ou violentos.",
+        "Em suspeita de transtorno por uso de opioide, a dose baixa e incremental é a principal forma de evitar abstinência.",
+        "Pode ser necessária dose maior que a habitual para opioides com afinidade de receptor maior que a da morfina (codeína, difenoxilato-atropina, metadona, fentanil e análogos, entre outros)."
+      ],
+      "contraindicationWarnings": [
+        "Neonatos estão explicitamente fora desta regra — a naloxona na sala de parto é assunto de outro tópico."
+      ],
+      "reassessmentInstruction": "Repetir a cada poucos minutos até melhora da depressão respiratória. Toxicidade recorrente pode exigir bolus repetidos ou infusão contínua até a metabolização completa do opioide.",
+      "protocolStatus": "pending_review",
+      "requiresInstitutionalReview": true,
+      "sources": [
+        {
+          "organization": "UpToDate, Inc.",
+          "documentTitle": "Opioid intoxication in children and adolescents",
+          "documentFile": "35741736-Opioid_intoxication_in_children_and_adolescents__UpToDate.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "UPTODATE_2026",
+          "page": 14,
+          "section": "Naloxone — Dosing and administration > Dose",
+          "extractedTextSummary": "Children <20 kg should receive naloxone 0.1 mg/kg IV (maximum 2 mg per dose). Children ≥ 20 kg should receive naloxone 2 mg IV. Adolescents suspected of opioid dependence who are breathing spontaneously should receive an initial dose of 0.04 mg IV, titrated upward every few minutes until the respiratory rate is 12 or greater. Apneic adolescents should receive higher initial doses (0.2 to 1 mg); cardiorespiratory arrest following possible opioid overdose, a minimum of 2 mg.",
+          "author": "Shan Yin, MD, MPH",
+          "topicLastUpdated": "2026-07-06",
+          "literatureReviewCurrentThrough": "2026-07",
+          "accessedAt": "2026-08-26",
+          "reviewedAt": null,
+          "reviewedBy": null
+        },
+        {
+          "organization": "UpToDate, Inc.",
+          "documentTitle": "Opioid intoxication in children and adolescents",
+          "documentFile": "35741736-Opioid_intoxication_in_children_and_adolescents__UpToDate.pdf",
+          "publicationYear": 2026,
+          "protocolProfile": "UPTODATE_2026",
+          "page": 38,
+          "section": "Table 6 — Management of opioid intoxication (Treatment)",
+          "extractedTextSummary": "Give naloxone for deep coma and respiratory depression as follows: Children <20 kg: 0.1 mg/kg IV or IO (maximum 2 mg per dose) except neonates. Children over 20 kg: 2 mg IV or IO. Adolescents with suspected opioid dependence and spontaneous ventilation: 0.04 to 0.08 mg per dose repeated every few minutes and titrated to patient response. If no effect, repeat the naloxone dose every one to two minutes to a maximum total dose of 10 mg.",
+          "author": "Shan Yin, MD, MPH",
+          "topicLastUpdated": "2026-07-06",
+          "accessedAt": "2026-08-26",
+          "reviewedAt": null,
+          "reviewedBy": null
+        }
+      ],
+      "conflictFlags": ["conflict-naloxone-dose-strategy"]
+    }
+  ]
+}

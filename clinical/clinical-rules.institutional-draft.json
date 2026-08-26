@@ -687,7 +687,7 @@
           "reviewedBy": null
         }
       ],
-      "conflictFlags": []
+      "conflictFlags": ["conflict-naloxone-dose-strategy"]
     },
 
     {

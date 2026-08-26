@@ -207,6 +207,45 @@
       "verifiedAgainstRules": true
     }
   ],
+  "documentsAddedLater": [
+    {
+      "documentFile": "634252c3-credd.pdf",
+      "documentTitle": "CREDD 3rd Edition — How to Use and References",
+      "organization": "Children's Health Queensland Hospital and Health Service",
+      "publicationYear": 2024,
+      "addedAt": "2026-08-26",
+      "pages": 18,
+      "duplicateOf": "08_CREDD_3rd_Edition_How_to_Use_and_References.pdf",
+      "verification": "Conteúdo conferido contra a cópia já extraída: idêntico linha a linha (só os cabeçalhos de página do extrator diferem). A linha da naloxona bate exatamente — 'Naloxone | Opioid reversal | 10 microg/kg | 400 microg/mL | 400 microg | IV/IM | AMH, QCH'. Serviu para confirmar a extração anterior; não gerou regra nova."
+    },
+    {
+      "documentFile": "35741736-Opioid_intoxication_in_children_and_adolescents__UpToDate.pdf",
+      "documentTitle": "Opioid intoxication in children and adolescents",
+      "organization": "UpToDate, Inc.",
+      "author": "Shan Yin, MD, MPH",
+      "sectionEditor": "Michele M Burns, MD, MPH",
+      "deputyEditor": "Michael Ganetsky, MD",
+      "publicationYear": 2026,
+      "topicLastUpdated": "2026-07-06",
+      "literatureReviewCurrentThrough": "2026-07",
+      "accessedAt": "2026-08-26",
+      "addedAt": "2026-08-26",
+      "protocolProfile": "UPTODATE_2026",
+      "pages": 47,
+      "textLayer": true,
+      "sourceType": "terciária",
+      "scope": ["intoxicação opioide pediátrica", "naloxona", "descontaminação", "toxicidade recorrente"],
+      "extractedSections": [
+        "Naloxone — Dosing and administration > Dose (p. 13-14)",
+        "Route of administration; Treatment of recurrent toxicity (p. 14)",
+        "Adverse effects (p. 15)",
+        "Table 6 — Management of opioid intoxication (p. 38-39)"
+      ],
+      "rulesDerived": ["uptodate-2026-naloxone-opioid-intoxication"],
+      "copyrightNote": "© 2026 UpToDate, Inc. and/or its affiliates. All Rights Reserved. Conteúdo proprietário por assinatura — as demais fontes do pacote são abertas. Os valores de dose são fatos e podem embasar regra citada; o texto do tópico não pode ser reproduzido no aplicativo. Confirmar com a instituição se a assinatura cobre o uso pretendido antes de publicar.",
+      "profileNote": "Motivou a criação do perfil UPTODATE_2026. O pacote original previa três perfis; manter esta fonte dentro do INSTITUCIONAL_DRAFT colocaria duas regras concorrentes de naloxona no mesmo perfil, contrariando a regra de não misturar organizações."
+    }
+  ],
   "documentsWithoutDoseRules": [
     "04_AHA_2025_Pediatric_Post_Cardiac_Arrest_Checklist.pdf",
     "05_AHA_2026_Mock_Code_Training_Guide.pdf",

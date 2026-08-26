@@ -262,7 +262,46 @@ exibe hoje a lista da AHA (6 H e 5 T), que é a do perfil `AHA_2025`.
 
 ---
 
-## 12. Divergências entre o protótipo atual e as fontes
+## 12. Naloxona — duas estratégias de dose, não um erro
+
+**ID:** `conflict-naloxone-dose-strategy` · **Status:** `BLOQUEIA_PUBLICACAO`
+
+| | CREDD (doc 08, p. 8) | UpToDate (tópico de intoxicação opioide, p. 14 e tabela 6) |
+|---|---|---|
+| Indicação escrita | "Opioid reversal" | Coma profundo e depressão respiratória por intoxicação opioide |
+| Dose | **10 microg/kg** (0,01 mg/kg) | **0,1 mg/kg** (< 20 kg), **2 mg fixos** (> 20 kg) |
+| Máximo por dose | **400 microg** | **2 mg** |
+| Concentração | 400 microg/mL | 0,4 mg/mL, com diluição a 0,04 mg/mL para titular |
+| Repetição | a cada 2–3 min | a cada poucos minutos; > 10 mg cumulativos na primeira meia hora dificilmente ajudam |
+| Estratégia | dose baixa única | reversão plena, com esquema separado de titulação para adolescente com suspeita de dependência |
+
+**Fator de 10 entre as duas — e as duas estão certas no que se propõem.** O CREDD dosa
+para reverter sem precipitar abstinência; o UpToDate dosa para reverter apneia e coma, e
+traz separadamente o esquema incremental (0,04 a 0,08 mg por dose, titulado até
+frequência respiratória ≥ 12) justamente para o cenário em que a abstinência é o risco.
+
+Não é uma divergência que se resolva escolhendo o número maior ou o menor: **depende de
+quem é o paciente.** Uma criança pequena apneica por opioide e um adolescente com
+dependência conhecida que respira sozinho recebem doses que diferem por mais de uma
+ordem de grandeza, nas duas fontes.
+
+**Correção de um registro anterior deste relatório.** A seção 13 marcava a naloxona do
+protótipo (0,1 mg/kg, máx 2 mg) como "❌ 10× a dose do CREDD". A comparação estava certa,
+a conclusão não: naquele momento o CREDD era a única fonte do pacote, e o valor do
+protótipo aparecia sem procedência. Com o UpToDate, o valor tem fonte e reproduz a
+conduta dele exatamente — inclusive acima de 20 kg, onde o teto de 2 mg faz a fórmula por
+kg coincidir com a dose fixa. A linha da seção 13 foi corrigida.
+
+**Bloqueio:** o aplicativo não pode exibir "Naloxona" com um número só. Precisa da
+indicação atrelada e, se as duas estratégias forem oferecidas, de perfis separados —
+nunca de uma dose média entre elas.
+
+**Implementado como:** `credd-naloxone-opioid-reversal` (INSTITUCIONAL_DRAFT) e
+`uptodate-2026-naloxone-opioid-intoxication` (UPTODATE_2026).
+
+---
+
+## 13. Divergências entre o protótipo atual e as fontes
 
 **Status:** `BLOQUEIA_PUBLICACAO` para toda linha marcada ❌
 
@@ -285,16 +324,19 @@ antes de qualquer uso.
 | Cetamina | 1 mg/kg, máx 100 mg, **50 mg/mL** | CREDD: **1–2 mg/kg**, máx **200 mg**, **10 mg/mL** | ❌ máximo e concentração |
 | Cetamina (indução) | 1,5 mg/kg, máx 150 mg, 50 mg/mL | idem acima | ❌ idem |
 | Rocurônio | **1 mg/kg** | CREDD: **1,2 mg/kg** | ❌ dose |
-| Naloxona | **0,1 mg/kg** (100 microg/kg), máx **2 mg** | CREDD: **10 microg/kg**, máx **400 microg** | ❌ **10× a dose do CREDD** |
+| Naloxona | **0,1 mg/kg**, máx **2 mg** | UpToDate: **0,1 mg/kg** (< 20 kg), máx 2 mg · CREDD: 10 microg/kg | ✅ confere com o UpToDate (ver conflito 12) |
 | Flumazenil | **0,01 mg/kg** (10 microg/kg), máx 0,2 mg | CREDD: **5 microg/kg**, máx 200 microg, total até 2 mg | ❌ **2× a dose do CREDD** |
 | Desfibrilação | 2 / 4 / 4–10 J/kg, teto 200 J | AHA doc 01 | ✅ confere com AHA (não com ANZCOR) |
 | Cardioversão | 0,5–1 / 2 J/kg | AHA doc 03 | ✅ confere com AHA (não com ANZCOR) |
 | Atropina | **ausente** | AHA doc 02 e ANZCOR doc 07 | ⚠️ falta no app |
 | Lidocaína | **ausente** | AHA doc 01 e ANZCOR doc 06 | ⚠️ falta no app |
 
-Duas linhas merecem destaque por serem erros de ordem de grandeza em antídotos:
-**naloxona a 10×** e **flumazenil a 2×** a dose do CREDD. São exatamente o tipo de valor que não
-pode sobreviver a uma revisão, mesmo em um protótipo rotulado como fictício.
+O **flumazenil** segue como divergência aberta: 10 microg/kg no protótipo contra 5 microg/kg
+no CREDD, sem nenhuma outra fonte no pacote que sustente o valor do protótipo.
+
+A **naloxona** saiu desta lista. Ela estava marcada aqui como erro de 10×; com o tópico do
+UpToDate, o valor do protótipo passou a ter fonte e reproduz aquela conduta. O que resta não
+é erro de dose, é ausência de indicação na tela — ver o conflito 12.
 
 ---
 
@@ -313,5 +355,6 @@ pode sobreviver a uma revisão, mesmo em um protótipo rotulado como fictício.
 | `conflict-anzcor-epinephrine-interval` | BLOQUEIA_PUBLICACAO | `anzcor-2026-adrenaline-cardiac-arrest` |
 | `conflict-airway-formulas-vs-prototype` | BLOQUEIA_PUBLICACAO | `credd-airway-equipment` |
 | `conflict-reversible-causes-list` | SEPARAR_POR_PERFIL | `aha-2025-reversible-causes`, `anzcor-2026-reversible-causes` |
+| `conflict-naloxone-dose-strategy` | BLOQUEIA_PUBLICACAO | `credd-naloxone-opioid-reversal`, `uptodate-2026-naloxone-opioid-intoxication` |
 
 Nenhuma regra deste pacote está com `protocolStatus: "approved"`.

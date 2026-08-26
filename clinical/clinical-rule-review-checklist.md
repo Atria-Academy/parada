@@ -13,7 +13,7 @@ Assinatura registrada nos campos `reviewedAt` e `reviewedBy` de cada `ClinicalRu
 
 ## 0. Antes de começar — bloqueios que travam tudo
 
-Estes cinco itens bloqueiam a publicação de qualquer regra que dependa deles.
+Estes seis itens bloqueiam a publicação de qualquer regra que dependa deles.
 Detalhamento em `clinical-rule-conflicts.md`.
 
 - [ ] **Perfil de protocolo escolhido.** A instituição declarou por escrito se opera em
@@ -30,6 +30,9 @@ Detalhamento em `clinical-rule-conflicts.md`.
       decisão local.
 - [ ] **Via aérea.** Definida a fonte das fórmulas de tubo, profundidade, dreno e cateter.
       As fórmulas hoje no protótipo não têm lastro no pacote.
+- [ ] **Naloxona.** Definida a estratégia: reversão plena (UpToDate, 0,1 mg/kg até 2 mg) ou
+      titulada (CREDD, 10 microg/kg até 400 microg). São condutas para cenários diferentes e
+      diferem por um fator de 10 — o aplicativo não pode mostrar um número sem a indicação.
 
 ---
 
@@ -83,12 +86,16 @@ Para **cada** `ClinicalRule`:
 ## 4. Correções obrigatórias no protótipo
 
 Divergências já identificadas entre `src/Calculadora_Pediatrica.dc.html` e o pacote de fontes
-(seção 11 de `clinical-rule-conflicts.md`). Cada uma precisa de correção ou de fonte institucional própria.
+(seção 13 de `clinical-rule-conflicts.md`). Cada uma precisa de correção ou de fonte institucional própria.
 
 Ordem de grandeza — corrigir primeiro:
 
-- [ ] **Naloxona**: protótipo 0,1 mg/kg (100 microg/kg), máx 2 mg · CREDD 10 microg/kg, máx 400 microg. **10×**
-- [ ] **Flumazenil**: protótipo 0,01 mg/kg (10 microg/kg) · CREDD 5 microg/kg. **2×**
+- [ ] **Naloxona**: escolher a estratégia, não o número. UpToDate 0,1 mg/kg (< 20 kg, máx 2 mg)
+      para coma e depressão respiratória; CREDD 10 microg/kg (máx 400 microg) para reversão
+      titulada. O protótipo já reproduz o UpToDate — o que falta é a **indicação na tela** e a
+      decisão institucional entre as duas condutas. Ver conflito 12.
+- [ ] **Flumazenil**: protótipo 0,01 mg/kg (10 microg/kg) · CREDD 5 microg/kg. **2×**, sem fonte
+      no pacote que sustente o valor do protótipo.
 
 Concentração e dose:
 
@@ -140,6 +147,9 @@ Via aérea:
 - [ ] **Licença**: uso do CREDD exige atribuição a Children's Health Queensland e distribuição
       sob CC BY-SA 3.0 AU. O efeito da cláusula ShareAlike sobre o aplicativo foi analisado
       juridicamente. *(pendente — não é decisão clínica)*
+- [ ] **Licença UpToDate**: conteúdo proprietário por assinatura. Confirmado que a assinatura
+      da instituição cobre o uso pretendido e que nenhum texto do tópico foi reproduzido na
+      interface — só os valores de dose, com citação. *(pendente — não é decisão clínica)*
 - [ ] **Direitos autorais AHA**: os algoritmos foram usados como fonte clínica; nenhum gráfico,
       texto integral ou identidade visual da AHA foi reproduzido na interface.
 - [ ] Erratas conferidas. A revisão de 19/12/2025 do manual PALS não altera nenhum valor deste
@@ -154,6 +164,7 @@ Via aérea:
 | `AHA_2025` | 8 | todas `draft` |
 | `ANZCOR_2026` | 11 | todas `draft` |
 | `INSTITUCIONAL_DRAFT` | 14 | todas `pending_review` (1 regra de bolus + 13 suplementares do CREDD) |
+| `UPTODATE_2026` | 1 | `pending_review` — naloxona na intoxicação opioide |
 | **Aprovadas** | **0** | — |
 
-Verificação automática: `node --test clinical/engine.test.mjs` (40 testes).
+Verificação automática: `node --test clinical/engine.test.mjs`.

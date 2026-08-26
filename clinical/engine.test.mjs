@@ -18,6 +18,8 @@ import {
   selectRule,
   listRules,
   assertNoCrossProfileDuplicates,
+  stepsForWeight,
+  weightBandedSteps,
   computeDose,
   computeVolumeMl,
   computeEnergyJoules,
@@ -590,6 +592,111 @@ test("causas reversíveis: as listas AHA e ANZCOR não foram fundidas", () => {
     () => selectRule(db, "aha-2025-reversible-causes", "ANZCOR_2026"),
     ProfileIsolationError
   );
+});
+
+// ---------------------------------------------------------------------------
+// Naloxona — duas estratégias de dose em perfis separados
+// ---------------------------------------------------------------------------
+
+test("naloxona: CREDD e UpToDate diferem por um fator de 10 e vivem em perfis distintos", () => {
+  const credd = selectRule(db, "credd-naloxone-opioid-reversal", "INSTITUCIONAL_DRAFT");
+  const utd = selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "UPTODATE_2026");
+
+  const doseCredd = computeDose(stepOf(credd), 12);
+  const doseUtd = computeDose(stepsForWeight(utd, 12)[0], 12);
+
+  close(doseCredd.value, 120); // 10 microg/kg
+  close(doseUtd.value, 1.2); // 0,1 mg/kg
+  close(convert(doseUtd.value, "mg", "microgram") / doseCredd.value, 10);
+
+  // Nenhum dos dois perfis entrega a regra do outro.
+  assert.throws(
+    () => selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "INSTITUCIONAL_DRAFT"),
+    ProfileIsolationError
+  );
+  assert.throws(
+    () => selectRule(db, "credd-naloxone-opioid-reversal", "UPTODATE_2026"),
+    ProfileIsolationError
+  );
+  for (const r of [credd, utd]) {
+    assert.ok(r.conflictFlags.includes("conflict-naloxone-dose-strategy"), r.id);
+    assert.ok(blockingConflictsOf(r).includes("conflict-naloxone-dose-strategy"), r.id);
+  }
+});
+
+test("naloxona UpToDate: faixas de peso escolhem a etapa certa", () => {
+  const utd = selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "UPTODATE_2026");
+
+  const abaixo = stepsForWeight(utd, 12).filter((s) => s.appliesToWeightKg);
+  assert.equal(abaixo.length, 1);
+  close(computeDose(abaixo[0], 12).value, 1.2);
+
+  const acima = stepsForWeight(utd, 30).filter((s) => s.appliesToWeightKg);
+  assert.equal(acima.length, 1);
+  const doseAcima = computeDose(acima[0], 30);
+  close(doseAcima.value, 2); // dose fixa, não escala com o peso
+  assert.equal(doseAcima.weightIndependent, true);
+  close(computeDose(acima[0], 70).value, 2);
+
+  // Etapas por cenário (adolescente, parada) não têm faixa e valem em qualquer peso.
+  assert.equal(stepsForWeight(utd, 12).length, stepsForWeight(utd, 70).length);
+});
+
+test("naloxona UpToDate: a lacuna em 20 kg é da fonte e não muda o número", () => {
+  const utd = selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "UPTODATE_2026");
+  // A tabela 6 escreve "<20 kg" e "over 20 kg"; exatamente 20 kg não cai em faixa nenhuma.
+  assert.equal(stepsForWeight(utd, 20).filter((s) => s.appliesToWeightKg).length, 0);
+  assert.ok(utd.weightBandGapNote, "a lacuna precisa estar documentada na regra");
+
+  // As duas leituras possíveis dão o mesmo valor em 20 kg, então a lacuna é inócua.
+  const porKg = weightBandedSteps(utd).find((s) => s.dosePerKg != null);
+  const fixa = weightBandedSteps(utd).find((s) => s.fixedDose != null);
+  close(computeDose(porKg, 20).value, 2);
+  close(computeDose(fixa, 20).value, 2);
+});
+
+test("naloxona UpToDate: a fórmula por kg com teto reproduz as duas faixas em todo peso", () => {
+  const utd = selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "UPTODATE_2026");
+  const porKg = weightBandedSteps(utd).find((s) => s.dosePerKg != null);
+  const fixa = weightBandedSteps(utd).find((s) => s.fixedDose != null);
+
+  for (const kg of [3, 8, 15, 19, 20, 21, 25, 40, 60]) {
+    const bandado = kg < 20 ? computeDose(porKg, kg).value : fixa.fixedDose;
+    const formula = Math.min(0.1 * kg, 2); // o que o protótipo calcula hoje
+    close(formula, bandado, 1e-9);
+  }
+});
+
+test("naloxona UpToDate: doses fixas por cenário e limite cumulativo preservados", () => {
+  const utd = selectRule(db, "uptodate-2026-naloxone-opioid-intoxication", "UPTODATE_2026");
+  const porCenario = utd.doseSteps.filter((s) => !s.appliesToWeightKg);
+  assert.equal(porCenario.length, 3);
+
+  const titulacao = porCenario.find((s) => /dependência/.test(s.step));
+  const dose = computeDose(titulacao, 60);
+  assert.equal(dose.kind, "range");
+  close(dose.low, 0.04);
+  close(dose.high, 0.08);
+  assert.equal(dose.weightIndependent, true);
+
+  const parada = porCenario.find((s) => /Parada/.test(s.step));
+  assert.equal(computeDose(parada, 60).comparator, ">=");
+  close(computeDose(parada, 60).value, 2);
+
+  assert.equal(utd.cumulativeLimit.value, 10);
+  assert.equal(utd.cumulativeLimit.unit, "mg");
+});
+
+test("perfil UPTODATE_2026: proprietário, marcado para revisão e sem regra aprovada", () => {
+  const bundle = db.UPTODATE_2026;
+  assert.equal(bundle.profileNotes.volumeRounding, null);
+  assert.match(bundle.profileNotes.copyright.notice, /UpToDate/);
+  assert.ok(bundle.profileNotes.copyright.usage.length > 40);
+  for (const rule of listRules(db, "UPTODATE_2026")) {
+    assert.equal(rule.protocolStatus, "pending_review", rule.id);
+    assert.equal(rule.requiresInstitutionalReview, true, rule.id);
+    assert.equal(isPublishable(rule), false, rule.id);
+  }
 });
 
 test("via aérea: só a fórmula do tubo sem cuff tem fórmula declarada", () => {

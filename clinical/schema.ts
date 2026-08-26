@@ -8,11 +8,16 @@
 //
 // Regra geral: campo sem valor declarado na fonte é `null` + `requiresInstitutionalReview`.
 
-export type ProtocolProfile = "AHA_2025" | "ANZCOR_2026" | "INSTITUCIONAL_DRAFT";
+export type ProtocolProfile =
+  | "AHA_2025"
+  | "ANZCOR_2026"
+  | "INSTITUCIONAL_DRAFT"
+  /** Quarto perfil, criado quando uma quarta organização entrou nas fontes. */
+  | "UPTODATE_2026";
 
 export type ProtocolStatus = "draft" | "pending_review" | "approved" | "archived";
 
-export type TherapyType = "medication" | "electrical" | "equipment";
+export type TherapyType = "medication" | "electrical" | "equipment" | "checklist";
 
 /** Unidades aceitas pelo motor. Não há conversão entre dimensões diferentes. */
 export type MassUnit = "microgram" | "mg" | "g";
@@ -62,6 +67,21 @@ export interface DoseStep {
   minDose: number | null;
   minDoseUnit?: AmountUnit | null;
   minDoseNote?: string | null;
+
+  /** Dose fixa, em massa, que não escala com o peso (ex.: 2 mg acima de 20 kg). */
+  fixedDose?: number | null;
+  fixedDoseRange?: [number, number] | null;
+  fixedDoseUnit?: AmountUnit | null;
+  fixedDoseComparator?: ">=" | "<=" | null;
+  /** Faixa de peso em que a etapa vale. Ausente = etapa escolhida por cenário clínico. */
+  appliesToWeightKg?: {
+    min?: number;
+    max?: number;
+    /** Comparador como impresso na fonte: "<" e ">" deixam lacuna na fronteira. */
+    comparator?: "<" | "<=" | ">" | ">=";
+  } | null;
+  /** Populações explicitamente fora da etapa (ex.: neonatos). */
+  excludes?: string[];
 
   route: string | null;
   interval: string | null;
@@ -139,6 +159,13 @@ export interface ClinicalRule {
   developmentInterfaceBadge?: string;
   supplementarySource?: string;
   sources: ClinicalRuleSource[];
+  /** Itens de lista de memorização (causas reversíveis). Só nomes, sem conduta. */
+  checklistItems?: Array<{
+    order: number;
+    group?: "H" | "T";
+    verbatim: string;
+    pt: string;
+  }>;
   /** Ids dos conflitos em clinical-rule-conflicts.md. */
   conflictFlags: string[];
 }
