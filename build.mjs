@@ -37,9 +37,14 @@ const swSource = read("src/sw.js");
 const react = read("vendor/react.production.min.js");
 const reactDom = read("vendor/react-dom.production.min.js");
 
+// Exatamente uma ocorrência: as trocas abaixo usam String.replace, que atinge só a
+// primeira. Com duas ocorrências o build passaria e a segunda ficaria para trás.
 for (const [tag, name] of [[SUPPORT_TAG, "support.js"], [VIEWPORT_TAG, "viewport"]]) {
-  if (!source.includes(tag)) {
-    throw new Error(`não achei a tag de ${name} em src/Calculadora_Pediatrica.dc.html`);
+  const n = source.split(tag).length - 1;
+  if (n !== 1) {
+    throw new Error(
+      `esperava 1 tag de ${name} em src/Calculadora_Pediatrica.dc.html, encontrei ${n}`
+    );
   }
 }
 
@@ -160,7 +165,14 @@ const offline = render({ web: false });
 
 writeFileSync(resolve(dist, "index.html"), site);
 writeFileSync(resolve(dist, "calculadora-pediatrica.html"), offline);
-writeFileSync(resolve(dist, "sw.js"), swSource.replace("__BUILD_ID__", buildId));
+// replaceAll, não replace: com uma única troca sobraria o marcador real se ele
+// aparecesse depois de qualquer outra menção no arquivo, e o cache do service
+// worker passaria a ter sempre o mesmo nome — nunca invalidando entre deploys.
+const sw = swSource.replaceAll("__BUILD_ID__", buildId);
+if (sw.includes("__BUILD_ID__") || !sw.includes(buildId)) {
+  throw new Error("sw.js: marcador de versão não foi substituído — o cache não invalidaria entre deploys");
+}
+writeFileSync(resolve(dist, "sw.js"), sw);
 
 const publicDir = resolve(root, "public");
 for (const file of readdirSync(publicDir)) {

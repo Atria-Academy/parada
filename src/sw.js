@@ -1,5 +1,6 @@
-// Service worker. __BUILD_ID__ é substituído pelo build.mjs a cada geração, então
-// um deploy novo cria um cache novo e o antigo é descartado no activate.
+// Service worker. O marcador de versão abaixo é trocado pelo build.mjs a cada
+// geração, então um deploy novo cria um cache novo e o antigo é descartado no
+// activate. Não repita esse marcador em comentário: o build confere que ele sumiu.
 //
 // Estratégia: rede primeiro para a navegação (o app inteiro está no index.html, e um
 // index velho preso em cache é justamente o que não se pode ter numa calculadora de
